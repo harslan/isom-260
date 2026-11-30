@@ -99,8 +99,9 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
     <div class="btns"><button class="btn" id="dl-config" disabled>⬇ opencode.json</button></div>
     <ol style="margin-top:.5rem">
       <li>Move the downloaded <code>opencode.json</code> <strong>into your project folder</strong>, next to your notebook</li>
-      <li>Close the folder in OpenCode and open it again</li>
+      <li><b>Quit OpenCode completely and reopen it</b>, then open the folder again. Closing the folder on its own is not enough</li>
       <li>In the model picker, choose <strong>Gemini 3.5 Flash-Lite (class pass)</strong></li>
+      <li>Says <b>unavailable</b>? Download this file again - it was updated at 1:05 for the newer OpenCode - replace the old one, and quit and reopen. Still unavailable: pick a free model and carry on, the build is the same</li>
     </ol>
     <p class="note">Your pass is inside that file, so do not share it. Each step the agent takes is one call on your class pass, and a coding agent takes a lot of steps - so do not leave it running on something you do not care about.</p>
   </div>
@@ -181,12 +182,31 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
   const $ = (id) => document.getElementById(id);
 
   // ── Plan B: class pass config ──
+  // Written for BOTH OpenCode schemas: v1 uses provider/npm/options, v2 uses providers/package/settings.
+  // Whichever version is installed reads its own block and ignores the other.
+  const BASE = "https://sawyer-ai-sandbox.vercel.app/api/openai/v1";
+  const MODEL = "gemini-3.5-flash-lite";
+  const LABEL = "Gemini 3.5 Flash-Lite (class pass)";
   const config = (pass) => JSON.stringify({
     "$schema": "https://opencode.ai/config.json",
-    model: "sawyer/gemini-3.5-flash-lite", small_model: "sawyer/gemini-3.5-flash-lite",
-    provider: { sawyer: { npm: "@ai-sdk/openai-compatible", name: "Sawyer AI Sandbox",
-      options: { baseURL: "https://sawyer-ai-sandbox.vercel.app/api/openai/v1", apiKey: pass },
-      models: { "gemini-3.5-flash-lite": { name: "Gemini 3.5 Flash-Lite (class pass)", limit: { context: 1000000, output: 8192 } } } } }
+    model: "sawyer/" + MODEL,
+    small_model: "sawyer/" + MODEL,
+    provider: {
+      sawyer: {
+        npm: "@ai-sdk/openai-compatible",
+        name: "Sawyer AI Sandbox",
+        options: { baseURL: BASE, apiKey: pass },
+        models: { [MODEL]: { name: LABEL, limit: { context: 1000000, output: 8192 } } },
+      },
+    },
+    providers: {
+      sawyer: {
+        name: "Sawyer AI Sandbox",
+        package: "aisdk:@ai-sdk/openai-compatible",
+        settings: { baseURL: BASE, apiKey: pass },
+        models: { [MODEL]: { modelID: MODEL, name: LABEL } },
+      },
+    },
   }, null, 2) + "\n";
   $("pass").addEventListener("input", () => {
     const p = $("pass").value.trim(), ok = /^[^:\s]+:\s*\S/.test(p);
