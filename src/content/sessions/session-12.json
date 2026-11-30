@@ -243,6 +243,15 @@
       "linkText": "Open Break It"
     },
     {
+      "title": "🧰 Session 4 starter notebook · the safety net",
+      "url": "https://colab.research.google.com/github/harslan/isom-260/blob/master/public/session-04/ISOM260_Session4_Build_Your_First_Agent_Gemini.ipynb",
+      "description": "If OpenCode will not install, or you are starting from nothing: this is the agent loop, already built, on your class pass. Get one run working today, then build your front door on top of it.",
+      "icon": "notebook",
+      "badge": "Catch Up",
+      "badgeType": "code",
+      "linkText": "Open in Colab"
+    },
+    {
       "title": "🎪 The Demo Fair · how Demo Day works",
       "url": "/project#demo-day",
       "description": "Your day and wave, what happens at your station, the schedule for both days, and the four questions classmates will vote on. A–H Mon Dec 7, I–Z Wed Dec 9.",
