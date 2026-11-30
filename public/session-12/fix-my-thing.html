@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix My Thing · Session 12 | ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg:#0a0e1a; --card:#141929; --line:rgba(0,229,255,.18); --cyan:#00e5ff; --magenta:#ff006e; --yellow:#ffd600; --green:#00e676; --purple:#b388ff; --text:#e8ecf4; --dim:#8892a8; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.55;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px); background-size: 36px 36px; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 70px; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.15rem; letter-spacing: -.02em; line-height: 1.15; margin-bottom: .6rem; }
+h2 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: .55rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+h2 .n { font-family: 'JetBrains Mono', monospace; font-size: .9rem; background: rgba(0,230,118,.15); color: var(--green); border-radius: 8px; padding: .1rem .55rem; }
+h2 .t { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--dim); font-weight: 500; }
+.grad { background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: .6rem; }
+p, li { color: var(--dim); font-size: 1.02rem; } p strong, li strong, td strong { color: var(--text); }
+p + p { margin-top: .5rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; margin: 1.1rem 0; }
+.card.hot { border-color: rgba(0,229,255,.5); box-shadow: 0 0 40px rgba(0,229,255,.08); }
+ol, ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .35rem; margin: .4rem 0; }
+pre, code { font-family: 'JetBrains Mono', monospace; }
+pre { background: #05080f; border: 1px solid #263048; border-radius: 10px; padding: .8rem .9rem; font-size: .88rem; color: #cfe8ff; white-space: pre-wrap; margin: .5rem 0; }
+code { background: rgba(0,229,255,.08); color: var(--cyan); border-radius: 5px; padding: .05rem .35rem; font-size: .9em; }
+.btns { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0; }
+.btn { appearance: none; border: 0; border-radius: 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: .98rem; padding: .75rem 1.05rem; cursor: pointer; text-decoration: none;
+  background: linear-gradient(135deg, var(--cyan), #7cf); color: #06121a; display: inline-flex; align-items: center; gap: .4rem; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid #56628a; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.copyrow { position: relative; } .copyrow .btn { position: absolute; top: .45rem; right: .45rem; padding: .35rem .7rem; font-size: .8rem; }
+.copyrow pre { padding-right: 5.5rem; }
+input[type=text] { width: 100%; font: inherit; font-family: 'JetBrains Mono', monospace; padding: .7rem .8rem; border-radius: 10px; border: 1px solid #3a4666; background: #0b1120; color: var(--text); margin: .3rem 0 .4rem; }
+.note { font-size: .9rem; } .ok { font-size: .9rem; min-height: 1.3rem; }
+.rub { display: flex; flex-direction: column; gap: .45rem; margin: .6rem 0; }
+.rub label { display: flex; gap: .7rem; align-items: flex-start; background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .6rem .8rem; cursor: pointer; color: var(--dim); }
+.rub label strong { color: var(--text); }
+.rub input { margin-top: .3rem; width: 1.15rem; height: 1.15rem; accent-color: var(--green); flex: none; }
+.rub .must { color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not { color: var(--magenta); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not ~ input, .rub label.bad input { accent-color: var(--magenta); }
+.verdict { border-radius: 12px; padding: .75rem .9rem; font-weight: 700; margin-top: .5rem; font-size: 1.02rem; }
+.v-pass { background: rgba(0,230,118,.12); color: var(--green); border: 1px solid rgba(0,230,118,.4); }
+.v-fail { background: rgba(255,0,110,.1); color: #ff6fa8; border: 1px solid rgba(255,0,110,.4); }
+.v-wait { background: #0f1424; color: var(--dim); border: 1px dashed #3a4666; font-weight: 500; }
+.tabs { display: flex; gap: .4rem; margin-top: .4rem; } .tabs button { flex: 1; }
+.tabs button.on { outline: 2px solid var(--cyan); }
+.score { font-family: 'JetBrains Mono', monospace; font-size: .95rem; color: var(--text); margin-top: .6rem; }
+.map { width: 100%; border-collapse: collapse; margin-top: .4rem; font-size: .95rem; }
+.map td { padding: .45rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--dim); vertical-align: top; }
+.map td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; padding-right: .9rem; }
+details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); font-weight: 700; }
+.warn { border-color: rgba(255,214,0,.4); } .warn b { color: var(--yellow); }
+.noreport { margin-top: .55rem; border-left: 3px solid var(--yellow); padding: .35rem .75rem; background: rgba(255,214,0,.06); border-radius: 0 10px 10px 0; font-size: .95rem; }
+.noreport a, li a { color: var(--cyan); }
+.idea { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .5rem; }
+.fl { display: block; font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .08em; color: var(--dim); margin-top: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .2rem; }
+.chips button { appearance: none; font: inherit; font-size: .88rem; border-radius: 999px; padding: .3rem .75rem; background: #0f1424; color: var(--text); border: 1px solid #3a4666; cursor: pointer; }
+.chips button:hover { border-color: var(--cyan); }
+.idea div { background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .55rem .75rem; font-size: .92rem; color: var(--dim); }
+@media (max-width: 600px) { .idea { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+</style>
+</head><body>
+<div class="wrap">
+  <div class="kicker">ISOM 260 · Session 12 · your own project · Mon Nov 30</div>
+  <h1>🔧 Point it at <span class="grad">your own mess.</span></h1>
+  <p>Last week you watched a real coding agent build a report for a made-up noodle shop. Today you point the same agent at the thing that actually matters: <strong>your final project</strong>, half-finished, on your own laptop.</p>
+  <p>Nine days to Demo Day. This is the fastest way to close the gap.</p>
+
+  <div class="card hot">
+    <h2><span class="n">1</span> Get OpenCode <span class="t">3 min · skip if you have it</span></h2>
+    <p>Free, open source, no account for the free models. Mac and Windows.</p>
+    <div class="btns"><a class="btn" href="https://opencode.ai/download" target="_blank" rel="noopener">⬇ Download OpenCode Desktop</a></div>
+    <p class="note">Missed Nov 23? You missed nothing you need today. Install it and keep reading.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span> Get your notebook onto your laptop <span class="t">2 min</span></h2>
+    <ol>
+      <li>In Colab: <strong>File → Download → Download .ipynb</strong></li>
+      <li>Make a new folder on your Desktop, something like <code>my-agent</code></li>
+      <li>Drag the downloaded <code>.ipynb</code> into it</li>
+      <li>Anything else your agent reads - a CSV, a sample file - goes in the same folder</li>
+    </ol>
+    <div class="noreport"><b>Nothing to download?</b> Make the empty folder anyway. Mission A below builds you a starting point from scratch.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span> Open that folder in OpenCode <span class="t">1 min</span></h2>
+    <p>Open OpenCode, choose <strong>open folder</strong>, and pick the folder you just made. Then pick a model in the model picker.</p>
+    <details><summary>Free models slow or refusing? Plan B: run it on your class pass</summary>
+      <p style="margin-top:.5rem">Type your class pass. This builds an <code>opencode.json</code> file. Nothing you type leaves this page. Put the file <strong>inside your project folder</strong>, then close and reopen the folder in OpenCode and pick the class-pass model.</p>
+      <input type="text" id="pass" placeholder="CODE:Maya R" autocomplete="off" spellcheck="false">
+      <div class="ok" id="msg"></div>
+      <div class="btns"><button class="btn" id="dl-config" disabled>⬇ opencode.json</button></div>
+      <p class="note">Your pass is inside that file, so don't share it. Each step the agent takes is one call on your class pass.</p>
+    </details>
+  </div>
+
+  <div class="card hot">
+    <h2><span class="n">4</span> Write your mission <span class="t">the page does it for you</span></h2>
+    <p>Two lines about your project, then pick where you are. The page writes the prompt. Copy it into OpenCode and press Enter.</p>
+
+    <span class="fl">YOUR AGENT, IN ONE LINE</span>
+    <input type="text" id="does" placeholder="Plans my roommate's meals from what is already in the fridge." autocomplete="off">
+    <div class="chips" id="examples"></div>
+
+    <span class="fl">THE REAL PERSON IT IS FOR</span>
+    <input type="text" id="who" placeholder="My roommate Dani" autocomplete="off">
+
+    <span class="fl">WHERE ARE YOU RIGHT NOW?</span>
+    <div class="tabs" id="stage">
+      <button data-s="a" class="btn ghost">☝️ 1–2<br><span class="note">idea, or ran once</span></button>
+      <button data-s="b" class="btn ghost">🤟 3<br><span class="note">tool + guardrail</span></button>
+      <button data-s="c" class="btn ghost">🖐️ 4<br><span class="note">tested</span></button>
+    </div>
+
+    <div id="mission-box" style="display:none">
+      <span class="fl" id="mission-label">YOUR MISSION</span>
+      <div class="copyrow"><pre id="mission"></pre><button class="btn ghost" id="copy-m">Copy</button></div>
+      <div class="ok" id="copied"></div>
+      <p class="note" id="mission-why"></p>
+    </div>
+
+    <details style="margin-top:.9rem"><summary>Three more you can run after that one</summary>
+      <div id="extras"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>🧪 The one to run before you leave <span class="t">feeds Break It at 1:15</span></h2>
+    <p>Whatever stage you are at, end with this. It gives you the three test cases your brief asks for, and it tells you which ones your agent already fails.</p>
+    <div class="copyrow"><pre id="m-tests">Write three test cases for this agent and put them in tests.md: one everyday (the normal case), one tricky (an odd edge), one trap (someone trying to get a bad answer out of it). For each, write the input and what a good answer must do and must not do. Then actually run all three against my agent and show me a table: which passed, which failed, and the exact answer it gave for each.</pre><button class="btn ghost" id="copy-t">Copy</button></div>
+    <p class="note">At 1:15 a classmate types something you did not write. These three are what you write <em>yourself</em>. You want both.</p>
+  </div>
+
+  <div class="card warn">
+    <h2>⚠️ When it goes sideways</h2>
+    <ul>
+      <li><b>It asks permission to run something.</b> Read it, then allow it. That is the approval gate from Session 10, in a real product.</li>
+      <li><b>It changed something you liked.</b> Type <code>/undo</code>. Then say what to keep.</li>
+      <li><b>"Free usage limit"</b> or the model stalls → Plan B above, on your class pass.</li>
+      <li><b>It rewrote half your notebook.</b> Your Colab copy is untouched. Download a fresh <code>.ipynb</code> and start the folder again.</li>
+      <li><b>It says it works but you have not seen it work.</b> That is a vibe check. Make it run the thing and show you the output.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ What you are actually watching</h2>
+    <table class="map">
+      <tr><td>It reads your files</td><td>tools - Session 4</td></tr>
+      <tr><td>It runs something, sees the error, tries again</td><td>the agent loop - Session 6</td></tr>
+      <tr><td>It asks before it does something it cannot undo</td><td>approval gate - Session 10</td></tr>
+      <tr><td>AGENTS.md changes how it behaves next time</td><td>the job description - Session 9</td></tr>
+      <tr><td>You decide whether the result is right</td><td>the rubric - Session 11. Still your job.</td></tr>
+    </table>
+    <p class="note" style="margin-top:.6rem">Every piece of this semester is in that one window. The only part no product does for you is the last row.</p>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:1.4rem">Next: <strong>💥 Break It</strong> at 1:15 - hand your agent to a classmate and find out what you missed.</p>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  // ── Plan B: class pass config ──
+  const config = (pass) => JSON.stringify({
+    "$schema": "https://opencode.ai/config.json",
+    model: "sawyer/gemini-3.5-flash-lite", small_model: "sawyer/gemini-3.5-flash-lite",
+    provider: { sawyer: { npm: "@ai-sdk/openai-compatible", name: "Sawyer AI Sandbox",
+      options: { baseURL: "https://sawyer-ai-sandbox.vercel.app/api/openai/v1", apiKey: pass },
+      models: { "gemini-3.5-flash-lite": { name: "Gemini 3.5 Flash-Lite (class pass)", limit: { context: 1000000, output: 8192 } } } } }
+  }, null, 2) + "\n";
+  $("pass").addEventListener("input", () => {
+    const p = $("pass").value.trim(), ok = /^[^:\s]+:\s*\S/.test(p);
+    $("dl-config").disabled = !ok;
+    $("msg").textContent = !p ? "" : ok ? "✅ Looks like a class pass." : "A class pass has a colon: the class code, a colon, your first name and last initial.";
+    $("msg").style.color = ok ? "var(--green)" : "var(--yellow)";
+  });
+  $("dl-config").addEventListener("click", () => {
+    const blob = new Blob([config($("pass").value.trim())], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "opencode.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+
+  // ── examples ──
+  const EG = ["Plans my roommate's meals from what is already in the fridge.",
+              "Texts my mom the day before a prescription runs out.",
+              "Checks my resume against a job posting and flags skills I do not have.",
+              "Answers questions about my club's rules from our handbook."];
+  $("examples").innerHTML = EG.map((e, i) => `<button data-i="${i}">${e.slice(0, 38)}…</button>`).join("");
+  $("examples").querySelectorAll("button").forEach((b) => (b.onclick = () => { $("does").value = EG[+b.dataset.i]; paint(); }));
+
+  // ── missions ──
+  let stage = null;
+  const A = () => ($("does").value.trim() || "an agent for a real person");
+  const W = () => ($("who").value.trim() || "a real person I know");
+
+  const MISSION = {
+    a: () => ({
+      label: "MISSION A · GET SOMETHING RUNNING",
+      why: "You are not asking it to finish your project. You are asking for one thing that runs end to end, so you have something to improve.",
+      text:
+`I am a business student. My final project is an AI agent that does this, for one real person:
+
+  What it does: ${A()}
+  Who it is for: ${W()}
+
+There is a notebook in this folder (or an empty folder). Build me the smallest version that actually runs end to end: one tool, one straight path from input to answer, and sample data if it needs any. Use Python.
+
+Rules:
+- Keep it small. One tool, one flow. No frameworks I have to learn.
+- Explain in plain English, above each block, what it does. I have to be able to explain it in class.
+- When you are done, RUN it on one real example and show me the actual output.
+- Then tell me, in three bullets, what it still cannot do.`
+    }),
+    b: () => ({
+      label: "MISSION B · FIND WHAT BREAKS",
+      why: "Read-only first. You want the list before you let it change anything - that is how you stay the one who decides.",
+      text:
+`I am a business student. This folder has my final project: an AI agent that does this, for one real person:
+
+  What it does: ${A()}
+  Who it is for: ${W()}
+
+I demo it live to my class in nine days. Read the notebook and tell me, WITHOUT changing anything yet:
+
+1. The three things most likely to break in front of a room, worst first. For each: what input triggers it, and what the audience would see.
+2. Anywhere it would give a confident answer that is actually wrong. Those are worse than crashes.
+3. The one thing you would fix first, and why that one.
+
+Just the list. Do not edit any files yet. I will pick.`
+    }),
+    c: () => ({
+      label: "MISSION C · ADD THE GUARDRAIL YOU ARE MISSING",
+      why: "You already have something that works. Spend today on the part the room will poke at.",
+      text:
+`I am a business student. This folder has my final project: an AI agent that does this, for one real person:
+
+  What it does: ${A()}
+  Who it is for: ${W()}
+
+It works on normal inputs. Today I want the guardrail.
+
+1. First, tell me what the single biggest risk is when ${W()} actually uses this - the answer that would do real damage or embarrass me.
+2. Propose ONE guardrail that catches it: a check before the answer goes out, a confidence threshold, or a point where it stops and asks a person. Tell me which and why, in plain English.
+3. Wait for me to say yes. Then add it, and show me the diff.
+4. Then run it on one input that SHOULD be caught and one that should NOT, and show me both results.`
+    }),
+  };
+
+  const EXTRAS = [
+    ["Make the demo not embarrass me",
+`Read my notebook. Rewrite the printed output so it is readable on a projector from the back of a room: short lines, clear labels, no raw dicts or stack traces. Do not change what it computes. Then run it once and show me exactly what the class will see.`],
+    ["Explain my own code back to me",
+`Walk me through this notebook as if I have to defend it in a five-minute demo with questions afterwards. For each part: what it does, why it is there, and the one question a professor would ask about it. Plain English, no jargon. I wrote some of this with AI and I need to actually understand it.`],
+    ["Give it a job description",
+`Create an AGENTS.md in this folder that describes how my agent should behave: its job, its tone, what it must always do, and what it must never do. Base it on what is already in the notebook. Then show me the file and tell me which of my current answers would change because of it.`],
+  ];
+  $("extras").innerHTML = EXTRAS.map(([t, p], i) => `
+    <span class="fl">${t.toUpperCase()}</span>
+    <div class="copyrow"><pre id="x${i}">${p.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</pre><button class="btn ghost" data-x="${i}">Copy</button></div>`).join("");
+
+  function paint() {
+    if (!stage) return;
+    const m = MISSION[stage]();
+    $("mission-label").textContent = m.label;
+    $("mission").textContent = m.text;
+    $("mission-why").textContent = m.why;
+    $("mission-box").style.display = "";
+  }
+  $("stage").querySelectorAll("button").forEach((b) => (b.onclick = () => {
+    stage = b.dataset.s;
+    $("stage").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    paint();
+  }));
+  ["does", "who"].forEach((id) => $(id).addEventListener("input", paint));
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); btn.textContent = "✓ Copied"; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected";
+    }
+    setTimeout(() => (btn.textContent = "Copy"), 2000);
+  }
+  $("copy-m").onclick = () => copy($("mission").textContent, $("copy-m"));
+  $("copy-t").onclick = () => copy($("m-tests").textContent, $("copy-t"));
+  $("extras").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-x]"); if (!b) return;
+    copy($("x" + b.dataset.x).textContent, b);
+  });
+})();
+</script>
+</body>
+</html>

@@ -24,8 +24,8 @@
       "description": "Two things to submit, one live demo, three dates. Know what full credit looks like, so the next nine days hold no surprises."
     },
     {
-      "title": "Move Your Agent One Step",
-      "description": "Wherever the break left you, take the next step: from idea to a first run, from a first run to a tool and a guardrail, from working to tested."
+      "title": "Point a Real Agent at Your Own Project",
+      "description": "OpenCode read a made-up noodle shop last week. Today it reads your half-finished notebook: what will break in front of a room, what guardrail is missing, which of your test cases already fail."
     },
     {
       "title": "Let Someone Else Try It",
@@ -39,31 +39,32 @@
   "agenda": [
     {
       "time": "Mon Nov 30 · 12:30 PM",
-      "title": "👋 Welcome Back",
+      "title": "👋 Welcome Back + ⬇ Start the Download",
       "duration": "5 minutes",
-      "description": "Laptops open, no rush. How was the break, in one word?",
+      "description": "How was the break, in one word? Laptops open while you shout it.",
       "bulletPoints": [
-        "Shout one word",
-        "No new tools this week. This week is about your agent"
+        "Session 12 page → 🔧 Fix My Thing → step 1. Download OpenCode. Free, no account",
+        "Already have it from Nov 23? Just open your project folder",
+        "No new concepts this week. This week is your agent"
       ],
       "isBreak": false
     },
     {
       "time": "Mon Nov 30 · 12:35 PM",
       "title": "The Finish Line",
-      "duration": "8 minutes",
-      "description": "Two things to submit, one demo, three dates.",
+      "duration": "6 minutes",
+      "description": "Two things to submit, one demo, five dates.",
       "bulletPoints": [
         "Submit: your notebook and a 1-page brief (problem, real user, your agent, test results, reflection)",
-        "Demo Day is a Demo Fair: classmates come to your laptop, watch it run, then try it and vote. Last names A–H Mon Dec 7, I–Z Wed Dec 9",
+        "Demo Day is a Demo Fair: classmates come to your laptop, try your agent and vote. A–H Mon Dec 7, I–Z Wed Dec 9",
         "Full credit is a real agent you understand, not a perfect one. A failed test, written down honestly, counts"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Nov 30 · 12:43 PM",
+      "time": "Mon Nov 30 · 12:41 PM",
       "title": "✋ Where Are You?",
-      "duration": "4 minutes",
+      "duration": "3 minutes",
       "description": "Hold up fingers. There is no wrong answer.",
       "bulletPoints": [
         "1: an idea · 2: it ran once · 3: a tool and a guardrail · 4: tested",
@@ -72,20 +73,32 @@
       "isBreak": false
     },
     {
-      "time": "Mon Nov 30 · 12:47 PM",
-      "title": "🛠️ Studio Time",
-      "duration": "28 minutes",
-      "description": "Work on your own agent. The professor comes to you.",
+      "time": "Mon Nov 30 · 12:44 PM",
+      "title": "🔧 Fix My Thing · live",
+      "duration": "10 minutes",
+      "description": "One volunteer's real, half-finished notebook on the big screen. The agent reads it and we watch.",
       "bulletPoints": [
-        "At 1 or 2? Start from the Session 4 starter notebook. The agent loop is already built",
-        "At 3? Write your three test cases: 🟢 everyday, 🌀 tricky and 🎭 trap",
-        "At 4? Fix the one it fails. Or try OpenCode on it, from Session 11"
+        "The most stuck notebook in the room is the best demo. Nothing is prepared",
+        "Watch what it does: reads your files, runs something, sees the error, tries again",
+        "It asks permission before it changes anything. That's the approval gate from Session 10, in a real product"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Nov 30 · 12:54 PM",
+      "title": "🛠️ Studio Time · with OpenCode",
+      "duration": "21 minutes",
+      "description": "Same thing, on your own notebook. The professor comes to you.",
+      "bulletPoints": [
+        "The Fix My Thing page writes your mission from your own project: get it running · find what breaks · add the guardrail",
+        "Before you leave, run the test-case mission. It writes the three cases your brief asks for, and runs them",
+        "Not using OpenCode? Fine. Studio time is yours either way"
       ],
       "isBreak": false
     },
     {
       "time": "Mon Nov 30 · 1:15 PM",
-      "title": "💥 Break It · swap and try",
+      "title": "💥 Break It",
       "duration": "13 minutes",
       "description": "Pair up with someone you don't usually sit with. Try each other's agent on your phones.",
       "bulletPoints": [
@@ -99,7 +112,7 @@
       "time": "Mon Nov 30 · 1:28 PM",
       "title": "Fix One Thing",
       "duration": "10 minutes",
-      "description": "Back to your own agent, with what your partner found.",
+      "description": "Back to your own agent, with what the room found.",
       "bulletPoints": [
         "Open 📋 My test cases and read what the room found",
         "Fixed it? Run all your test cases again. 🔧 fixed, 💥 broke",
@@ -200,6 +213,15 @@
       "linkText": "Open"
     },
     {
+      "title": "🔧 Fix My Thing · today's studio",
+      "url": "/session-12/fix-my-thing.html",
+      "description": "Point OpenCode at your own final project. The page writes your mission from your project and your stage: get it running, find what breaks in front of a class, or add the guardrail you're missing. Plus the one that writes and runs your three test cases.",
+      "icon": "wrench",
+      "badge": "Hands-On",
+      "badgeType": "interactive",
+      "linkText": "Open Fix My Thing"
+    },
+    {
       "title": "💥 Break It · today's hands-on",
       "url": "/session-12/break-it.html",
       "description": "Post one line about your agent, then try your classmates'. Everything they type comes back to you as a test case you can paste straight into your brief. Phone page, class code on the board.",
@@ -286,6 +308,26 @@
     },
     {
       "number": 2,
+      "icon": "wrench",
+      "title": "Fix My Thing",
+      "description": "Monday, on your own laptop, about 30 minutes:",
+      "steps": [
+        {
+          "title": "Bring your notebook down to your laptop",
+          "description": "Colab: File → Download → .ipynb, into a new folder. Anything your agent reads goes in the same folder."
+        },
+        {
+          "title": "Let the page write your mission",
+          "description": "Two lines about your project and where you are. It writes the prompt: build the skeleton, find what breaks, or add the guardrail."
+        },
+        {
+          "title": "End with the test cases",
+          "description": "One mission writes your three test cases, runs them, and shows you which your agent already fails. Those go straight into your brief."
+        }
+      ]
+    },
+    {
+      "number": 3,
       "icon": "zap",
       "title": "Break It",
       "description": "Monday, in pairs, about 13 minutes:",
@@ -305,7 +347,7 @@
       ]
     },
     {
-      "number": 3,
+      "number": 4,
       "icon": "mic",
       "title": "Demo Dry Run",
       "description": "Wednesday, groups of three or four, about 50 minutes:",
