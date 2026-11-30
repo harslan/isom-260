@@ -2,7 +2,7 @@
   "number": 12,
   "slug": "session-12",
   "title": "Final Project Workshop",
-  "subtitle": "From notebook to product, from prototype to pitch — teams form, scope locks, and building begins",
+  "subtitle": "Welcome back. No new tools this week. Your agent, your time, and a clear road to Demo Day.",
   "heroTitle": "Final Project <span class=\"bg-gradient-to-br from-accent-cyan to-accent-purple bg-clip-text text-transparent\">Workshop</span>",
   "duration": "2 meetings · 75 min",
   "meetings": [
@@ -13,199 +13,328 @@
   "tags": [
     "Workshop",
     "Final Project",
-    "Team Formation",
-    "Prototyping",
-    "Architecture"
+    "Studio Time",
+    "Test Cases",
+    "Demo Prep",
+    "Dry Run"
   ],
   "objectives": [
     {
-      "title": "Form Teams & Lock Scope",
-      "description": "Teams of 2-3 (or solo) form around a shared problem. Scope is locked by end of class — no more pivoting after today."
+      "title": "Know the Finish Line",
+      "description": "Two things to submit, one live demo, three dates. Know what full credit looks like, so the next nine days hold no surprises."
     },
     {
-      "title": "Design Agent Architecture",
-      "description": "Sketch the full system: agent roles, tools, data sources, guardrails, and human review gates. Get feedback from instructor and peers."
+      "title": "Move Your Agent One Step",
+      "description": "Wherever the break left you, take the next step: from idea to a first run, from a first run to a tool and a guardrail, from working to tested."
     },
     {
-      "title": "Build a Skeleton Notebook",
-      "description": "Leave class with a working skeleton: agent loop running, at least one tool connected, basic test framework in place."
+      "title": "Let Someone Else Try It",
+      "description": "A classmate sends your agent a message you didn't write. Whatever happens is your next test case."
     },
     {
-      "title": "Plan Your Demo",
-      "description": "Outline the 5-minute demo: what you'll show, what questions you'll answer, and how you'll prove it works with live data."
+      "title": "Rehearse the Demo",
+      "description": "Wednesday: run your 5-minute demo for a small group, with a timer and a friendly audience. Leave with one thing to keep and one thing to fix."
     }
   ],
   "agenda": [
     {
-      "time": "5:00 PM - 5:15 PM",
-      "title": "Part 1: Final Project Overview",
-      "duration": "15 minutes",
-      "description": "What's expected, how you'll be graded, and what makes a great final project.",
+      "time": "Mon Nov 30 · 12:30 PM",
+      "title": "👋 Welcome Back",
+      "duration": "5 minutes",
+      "description": "Laptops open, no rush. How was the break, in one word?",
       "bulletPoints": [
-        "Deliverables: Working agent (50%) + Test suite (20%) + Business case pitch (30%)",
-        "Working agent: Must run live in Colab during demo. Real tools, real data, visible reasoning.",
-        "Test suite: 20+ test cases, automated runner, LLM-as-judge scores, documented results",
-        "Business case: Who needs this? What's the ROI? What are the risks? Would you deploy it?",
-        "Timeline: Today = scope lock + skeleton. Next session = 5-min live demo + Q&A."
-      ]
+        "Shout one word",
+        "No new tools this week. This week is about your agent"
+      ],
+      "isBreak": false
     },
     {
-      "time": "5:15 PM - 5:40 PM",
-      "title": "Part 2: Team Formation & Problem Statements",
-      "duration": "25 minutes",
-      "description": "Form teams, choose problems, and write a crisp problem statement.",
+      "time": "Mon Nov 30 · 12:35 PM",
+      "title": "The Finish Line",
+      "duration": "8 minutes",
+      "description": "Two things to submit, one demo, three dates.",
       "bulletPoints": [
-        "Team formation: 2-3 people or solo. Find teammates with complementary skills or shared interests.",
-        "Problem statement exercise: In 2 sentences — what problem does your agent solve? For whom?",
-        "Feasibility check: Can you build it in one session? Can you demo it live? Is the problem real?",
-        "Quick pitches: Each team shares their problem statement (30 seconds). Peer feedback on scope and feasibility."
-      ]
+        "Submit: your notebook and a 1-page brief (problem, real user, your agent, test results, reflection)",
+        "Demo Day: Mon Dec 7 or Wed Dec 9. 5 minutes live, then questions, with peer voting",
+        "Full credit is a real agent you understand, not a perfect one. A failed test, written down honestly, counts"
+      ],
+      "isBreak": false
     },
     {
-      "time": "5:40 PM - 6:25 PM",
-      "title": "Part 3: Architecture Sketch + Skeleton Build",
-      "duration": "45 minutes",
-      "description": "Design your system on paper, then start building the skeleton in Colab.",
+      "time": "Mon Nov 30 · 12:43 PM",
+      "title": "✋ Where Are You?",
+      "duration": "4 minutes",
+      "description": "Hold up fingers. There is no wrong answer.",
       "bulletPoints": [
-        "Architecture sketch (15 min): Draw your system — agent(s), tools, data sources, guardrails, human gates. Get instructor feedback.",
-        "Skeleton build (30 min): Open Colab. Get the agent loop running with at least 1 tool. Connect sample data. Start your test file.",
-        "Professor/TA circulate for scope and feasibility feedback — this is your chance to get expert guidance."
-      ]
+        "1: an idea · 2: it ran once · 3: a tool and a guardrail · 4: tested",
+        "Your job today: one finger more"
+      ],
+      "isBreak": false
     },
     {
-      "time": "6:25 PM - 6:35 PM",
-      "title": "Break",
+      "time": "Mon Nov 30 · 12:47 PM",
+      "title": "🛠️ Studio Time",
+      "duration": "28 minutes",
+      "description": "Work on your own agent. The professor comes to you.",
+      "bulletPoints": [
+        "At 1 or 2? Start from the Session 4 starter notebook. The agent loop is already built",
+        "At 3? Write your three test cases: 🟢 everyday, 🌀 tricky and 🎭 trap",
+        "At 4? Fix the one it fails. Or try OpenCode on it, from Session 11"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Nov 30 · 1:15 PM",
+      "title": "🔄 Swap and Try",
+      "duration": "13 minutes",
+      "description": "Pair up with someone you don't usually sit with. Try each other's agent.",
+      "bulletPoints": [
+        "Send their agent one message they didn't write",
+        "They write down what happened. That's a test case for their brief",
+        "Not running yet? Explain it in 60 seconds instead. Your partner asks one question"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Nov 30 · 1:28 PM",
+      "title": "Fix One Thing",
       "duration": "10 minutes",
-      "description": "You have a scope, a team, and a skeleton. The rest is execution.",
-      "isBreak": true
+      "description": "Back to your own agent, with what your partner found.",
+      "bulletPoints": [
+        "Fixed it? Run all your test cases again. 🔧 fixed, 💥 broke",
+        "Can't fix it today? Write it in your \"Test results\" paragraph. That counts too"
+      ],
+      "isBreak": false
     },
     {
-      "time": "6:35 PM - 7:15 PM",
-      "title": "Part 5: Build Sprint",
-      "duration": "40 minutes",
-      "description": "Dedicated build time with instructor support. Focus on getting the core agent working.",
+      "time": "Mon Nov 30 · 1:38 PM",
+      "title": "Wednesday and the Road to Demo Day",
+      "duration": "7 minutes",
+      "description": "Bring your agent to Wednesday, running.",
       "bulletPoints": [
-        "Priority: Get the core agent loop working with real tools. Don't worry about polish.",
-        "Second priority: Start your test suite — at least 10 test cases written (can automate later).",
-        "Ask for help: Professor and TA are here specifically to unblock you. Don't struggle alone.",
-        "Checkpoint: By 7:15, every team should have a running agent and a test plan."
-      ]
+        "Wed Dec 2: Demo Dry Run in small groups, 5 minutes each, with a timer",
+        "HW #11 Demo Dry Run due Thu Dec 3",
+        "Final Project due Wed Dec 9, 11:59 PM"
+      ],
+      "isBreak": false
     },
     {
-      "time": "7:15 PM - 7:30 PM",
-      "title": "Part 6: Demo Prep + Wrap-Up",
-      "duration": "15 minutes",
-      "description": "Plan your 5-minute demo and understand what happens next session.",
+      "time": "Wed Dec 2 · 12:30 PM",
+      "title": "What a Good Demo Looks Like",
+      "duration": "8 minutes",
+      "description": "Five minutes, live, in four parts.",
       "bulletPoints": [
-        "Demo format: 5 minutes live demo + 3 minutes Q&A. Must run the agent live (not slides).",
-        "Demo checklist: Problem statement → Live agent demo → Test results → Business case → Q&A",
-        "Peer voting categories: Does it work? Is the problem real? Would you trust it? Compelling demo?",
-        "Between now and next session: Finish building, run full test suite, prepare your pitch.",
-        "Remember: A simple agent that works perfectly beats a complex agent that crashes during demo."
-      ]
+        "The problem and the person (30 s) · the live run (3 min) · one test it passed and one it failed (30 s) · what you'd build with another week (1 min)",
+        "Run it live. Keep a screenshot ready in case the Wi-Fi isn't",
+        "The peer vote: Does it work? Is the problem real? Would you trust it? Is the demo compelling?"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 12:38 PM",
+      "title": "🎤 Dry Run Rounds",
+      "duration": "35 minutes",
+      "description": "Groups of three or four. Everyone demos once.",
+      "bulletPoints": [
+        "5 minutes with the timer on, then 2 minutes of questions",
+        "Your group's job: try to break it, kindly",
+        "Each demo gets one 🟢 keep and one 🔧 fix, written down"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 1:13 PM",
+      "title": "Fix It While It's Fresh",
+      "duration": "20 minutes",
+      "description": "Use the feedback now, while you remember it.",
+      "bulletPoints": [
+        "Fix the 🔧, or cut it from the demo",
+        "HW #11 Demo Dry Run: details on Canvas"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 1:33 PM",
+      "title": "Two on the Big Screen",
+      "duration": "7 minutes",
+      "description": "Two volunteers show their best 60 seconds.",
+      "bulletPoints": [
+        "The room says one thing that worked"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 1:40 PM",
+      "title": "See You on Demo Day",
+      "duration": "5 minutes",
+      "description": "Five days to go.",
+      "bulletPoints": [
+        "Demo Day: Mon Dec 7 and Wed Dec 9",
+        "Final Project due Wed Dec 9, 11:59 PM"
+      ],
+      "isBreak": false
     }
   ],
   "resources": [
     {
-      "title": "Final Project Page — Build Your Agent",
+      "title": "Final Project · Build Your Agent",
       "url": "/project",
-      "description": "All Final Project details for this semester: deliverables, problem ideas, starter resources, and FAQ. Submit your notebook + 1-page brief on Canvas by Wed Dec 9 at 11:59 PM.",
+      "description": "Everything for the finish line: what to submit, the five paragraphs of the 1-page brief, starter resources and the FAQ. Notebook and brief due Wed Dec 9, 11:59 PM on Canvas.",
       "icon": "rocket",
-      "badge": "Final Project",
-      "badgeType": "interactive",
-      "linkText": "Open project page"
+      "badge": "Project",
+      "badgeType": "reference",
+      "linkText": "Open"
     },
     {
-      "title": "All Session Resources",
-      "url": "/",
-      "description": "Review any session's materials — agent patterns (S6), RAG (S7), multi-agent (S8), industry agents (S9), guardrails (S10), evaluation (S11).",
-      "icon": "book-open",
-      "badge": "Review",
+      "title": "Slide Deck · Welcome Back (Mon Nov 30)",
+      "url": "/session-12/slides-meeting1.html",
+      "description": "Monday's class: the finish line, where you are, studio time, Swap and Try, and the road to Demo Day.",
+      "icon": "presentation",
+      "badge": "Slides",
+      "badgeType": "interactive",
+      "linkText": "Open slides"
+    },
+    {
+      "title": "🧪 The Exam · Colab Notebook (catch-up)",
+      "url": "https://colab.research.google.com/github/harslan/isom-260/blob/master/public/session-11/ISOM260_Session11_The_Exam.ipynb",
+      "description": "Didn't get to it over the break? About 35 minutes, on your class pass. It ends with three test cases for your own agent: everyday, tricky and trap.",
+      "icon": "microscope",
+      "badge": "Catch Up",
       "badgeType": "code",
-      "linkText": "Browse sessions"
+      "linkText": "Open in Colab"
+    },
+    {
+      "title": "🛠️ The OpenCode Lab (optional)",
+      "url": "/session-11/opencode.html",
+      "description": "Already have a working agent? Try OpenCode on it: write your test cases first, let it build, then grade what it builds.",
+      "icon": "terminal",
+      "badge": "Optional",
+      "badgeType": "tool",
+      "linkText": "Open the lab"
+    },
+    {
+      "title": "🎤 HW #11 · Demo Dry Run",
+      "url": "https://canvas.suffolk.edu/courses/17673/discussion_topics/202428",
+      "description": "Due Thu Dec 3, 11:59 PM. Details on Canvas. Wednesday's dry run in class gets you most of the way there.",
+      "icon": "mic",
+      "badge": "Homework",
+      "badgeType": "interactive",
+      "linkText": "Open on Canvas"
     },
     {
       "title": "Building Effective Agents (Anthropic)",
       "url": "https://www.anthropic.com/engineering/building-effective-agents",
-      "description": "The agent design guide you've been reading all semester. Revisit for architecture decisions and pattern selection.",
-      "icon": "bot",
-      "badge": "Guide",
-      "badgeType": "interactive",
-      "linkText": "Read guide"
+      "description": "Optional. Stuck on how to shape your agent? This guide says start simple and add steps only when they help.",
+      "icon": "book-open",
+      "badge": "Reading",
+      "badgeType": "reference",
+      "linkText": "Read"
     }
   ],
   "activities": [
     {
       "number": 1,
-      "icon": "wrench",
-      "title": "Final Project Workshop",
-      "description": "The entire session is a structured workshop. By the end, you have a team, a scope, and a working skeleton:",
+      "icon": "target",
+      "title": "Where Are You?",
+      "description": "Monday, on your own, about 30 minutes:",
       "steps": [
         {
-          "title": "Form Team & Write Problem Statement (15 min)",
-          "description": "Find teammates (2-3 or solo). Write a 2-sentence problem statement: What does your agent solve? For whom? Why does it matter?"
+          "title": "Count your fingers",
+          "description": "1: an idea. 2: it ran once. 3: it has a tool and a guardrail. 4: you tested it."
         },
         {
-          "title": "Architecture Sketch (15 min)",
-          "description": "Draw your system: agents, tools, data sources, guardrails, human gates. Get instructor feedback on feasibility and scope."
+          "title": "Take the next step",
+          "description": "Just one finger more. Not the whole project today."
         },
         {
-          "title": "Build Skeleton (30 min)",
-          "description": "Get the core agent loop running in Colab. Connect at least 1 real tool. Load sample data. Start test cases."
+          "title": "Ask early",
+          "description": "Stuck for more than five minutes? Raise your hand. That's what today is for."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "icon": "users",
+      "title": "Swap and Try",
+      "description": "Monday, in pairs, about 13 minutes:",
+      "steps": [
+        {
+          "title": "Swap laptops",
+          "description": "Pair up with someone you don't usually sit with."
         },
         {
-          "title": "Build Sprint (40 min)",
-          "description": "Dedicated build time. Get the core working. Start your test suite. Use instructor office hours for help."
+          "title": "One message they didn't write",
+          "description": "Type something a real user might send. Ordinary, odd, or a little sneaky."
         },
         {
-          "title": "Plan Your Demo (15 min)",
-          "description": "Outline the 5-min demo: problem → live demo → test results → business case → Q&A. A working demo beats perfect slides."
+          "title": "Write it down",
+          "description": "The owner notes what happened. It's a test case for the brief, whether it passed or not."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "mic",
+      "title": "Demo Dry Run",
+      "description": "Wednesday, groups of three or four, about 35 minutes:",
+      "steps": [
+        {
+          "title": "Five minutes, live",
+          "description": "The problem and the person, the live run, one test it passed and one it failed, what you'd build with another week."
+        },
+        {
+          "title": "Keep and fix",
+          "description": "Your group writes one 🟢 keep and one 🔧 fix for every demo."
+        },
+        {
+          "title": "Fix it while it's fresh",
+          "description": "Use the last 20 minutes on your 🔧, or cut it from the demo."
         }
       ]
     }
   ],
   "takeaways": [
     {
-      "icon": "wrench",
-      "text": "<strong>Scope is king.</strong> A simple agent that works perfectly in your demo beats a complex agent that crashes. Lock your scope today and focus on execution."
+      "icon": "check-circle",
+      "text": "<strong>Simple and finished beats big and broken.</strong> One tool, one flow, one real person. If a part won't be ready by Dec 7, cut it now."
     },
     {
-      "icon": "check-circle",
-      "text": "<strong>Build the tests first.</strong> Writing test cases before finishing your agent forces you to think about what 'working' actually means for your use case."
+      "icon": "eye",
+      "text": "<strong>A failed test, written down, beats a demo that hides it.</strong> Full credit is a real agent you understand, not a perfect one."
     },
     {
       "icon": "users",
-      "text": "<strong>Use the full stack.</strong> Your project should show what you learned: tool use, ReAct reasoning, domain knowledge, guardrails, and evaluation. That's the whole semester in one demo."
+      "text": "<strong>The best test case is the message you didn't write.</strong> Hand your agent to someone else and watch."
     },
     {
-      "icon": "trending-up",
-      "text": "<strong>Simple + polished > complex + broken.</strong> Demo day rewards agents that work reliably. Cut scope before you cut quality."
+      "icon": "timer",
+      "text": "<strong>Rehearse once, out loud, with a timer.</strong> Five minutes is shorter than it sounds."
     }
   ],
   "homework": [
     {
-      "label": "Build:",
-      "text": "Finish your agent implementation. All tools working, guardrails in place, test suite complete. The agent must run live in Colab."
+      "label": "This week:",
+      "text": "Move your agent one finger. Your three test cases (everyday, tricky and trap) go in your notebook and in the \"Test results\" paragraph of your brief."
     },
     {
-      "label": "Test:",
-      "text": "Run your full 20-case test suite. Document results: accuracy score, consistency score, failure modes, and fixes applied."
+      "label": "Next class:",
+      "text": "Wed Dec 2, part 2 of Session 12: Demo Dry Run. Bring your agent, running."
     },
     {
-      "label": "Pitch:",
-      "text": "Prepare your 5-minute demo: problem statement, live demo script, test results summary, and business case. Practice the timing."
+      "label": "HW #11 · due Thu Dec 3, 11:59 PM:",
+      "text": "Demo Dry Run. Details on Canvas."
     },
     {
-      "label": "Polish:",
-      "text": "Clean up your notebook — clear explanations, organized cells, visible reasoning. Someone should be able to read your notebook and understand what you built."
+      "label": "Final Project · due Wed Dec 9, 11:59 PM:",
+      "text": "Your notebook and 1-page brief on Canvas. Demo Day is Mon Dec 7 and Wed Dec 9."
     }
   ],
   "nextSession": {
     "title": "Session 13: Demo Day",
-    "description": "Ship it. Live demos, peer voting, and course celebration. Show the world what you built.",
+    "description": "Five minutes, live. The problem, the agent running, one test it passed and one it failed. Then questions and peer voting.",
     "tags": [
       "Demo Day",
-      "Presentations",
+      "Live Demos",
       "Peer Voting",
       "Celebration"
     ],
