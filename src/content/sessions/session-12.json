@@ -33,7 +33,7 @@
     },
     {
       "title": "Rehearse the Demo",
-      "description": "Wednesday: run your 5-minute demo for a small group, with a timer and a friendly audience. Leave with one thing to keep and one thing to fix."
+      "description": "Wednesday: write your first sentence, run your 5-minute demo for a small group with a timer, and record the 60 seconds that become HW #11."
     }
   ],
   "agenda": [
@@ -122,53 +122,66 @@
       "time": "Wed Dec 2 · 12:30 PM",
       "title": "What a Good Demo Looks Like",
       "duration": "8 minutes",
-      "description": "Five minutes, live, in four parts.",
+      "description": "Five minutes, live, then questions.",
       "bulletPoints": [
-        "The problem and the person (30 s) · the live run (3 min) · one test it passed and one it failed (30 s) · what you'd build with another week (1 min)",
-        "Run it live. Keep a screenshot ready in case the Wi-Fi isn't",
-        "The peer vote: Does it work? Is the problem real? Would you trust it? Is the demo compelling?"
+        "Your first sentence: the problem, and whose it is. Not \"my agent uses Gemini\"",
+        "Then the agent, live: the input, the agent working, the result. One test it passed, one it failed",
+        "Keep a screenshot ready in case the Wi-Fi isn't"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 2 · 12:38 PM",
+      "title": "✍️ Your First Sentence",
+      "duration": "5 minutes",
+      "description": "Write it, then say it to your neighbor.",
+      "bulletPoints": [
+        "The problem, and whose it is",
+        "If your neighbor can't say it back, make it shorter"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 12:43 PM",
       "title": "🎤 Dry Run Rounds",
-      "duration": "35 minutes",
+      "duration": "30 minutes",
       "description": "Groups of three or four. Everyone demos once.",
       "bulletPoints": [
         "5 minutes with the timer on, then 2 minutes of questions",
-        "Your group's job: try to break it, kindly",
-        "Each demo gets one 🟢 keep and one 🔧 fix, written down"
+        "Listeners: write down the one question you'd ask from the audience. Those are the questions you'll get",
+        "Each demo gets one 🟢 keep and one 🔧 fix"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 2 · 1:13 PM",
-      "title": "Fix It While It's Fresh",
-      "duration": "20 minutes",
-      "description": "Use the feedback now, while you remember it.",
+      "title": "🎬 Record Your 60 Seconds",
+      "duration": "17 minutes",
+      "description": "This is HW #11. Do it here, while your agent is running.",
       "bulletPoints": [
-        "Fix the 🔧, or cut it from the demo",
-        "HW #11 Demo Dry Run: details on Canvas"
+        "A 60-second screen recording (QuickTime, Loom, your phone) or three screenshots in order: the input, the agent working, the result",
+        "Post it on Canvas with your first sentence",
+        "Still broken? Fix the 🔧 first and record tonight"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:33 PM",
+      "time": "Wed Dec 2 · 1:30 PM",
       "title": "Two on the Big Screen",
-      "duration": "7 minutes",
-      "description": "Two volunteers show their best 60 seconds.",
+      "duration": "8 minutes",
+      "description": "Two volunteers play their 60 seconds.",
       "bulletPoints": [
-        "The room says one thing that worked"
+        "The room asks the one question it would ask on Demo Day"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:40 PM",
+      "time": "Wed Dec 2 · 1:38 PM",
       "title": "See You on Demo Day",
-      "duration": "5 minutes",
+      "duration": "7 minutes",
       "description": "Five days to go.",
       "bulletPoints": [
+        "Reply to two classmates' runs with the one question you'd ask. HW #11 Demo Dry Run due Thu Dec 3",
         "Demo Day: Mon Dec 7 and Wed Dec 9",
         "Final Project due Wed Dec 9, 11:59 PM"
       ],
@@ -215,7 +228,7 @@
     {
       "title": "🎤 HW #11 · Demo Dry Run",
       "url": "https://canvas.suffolk.edu/courses/17673/discussion_topics/202428",
-      "description": "Due Thu Dec 3, 11:59 PM. Details on Canvas. Wednesday's dry run in class gets you most of the way there.",
+      "description": "Due Thu Dec 3, 11:59 PM. A 60-second recording or three screenshots, your first sentence for Demo Day, and two replies with the question you'd ask. Most of it gets done in class on Wednesday.",
       "icon": "mic",
       "badge": "Homework",
       "badgeType": "interactive",
@@ -276,19 +289,19 @@
       "number": 3,
       "icon": "mic",
       "title": "Demo Dry Run",
-      "description": "Wednesday, groups of three or four, about 35 minutes:",
+      "description": "Wednesday, groups of three or four, about 50 minutes:",
       "steps": [
         {
+          "title": "Your first sentence",
+          "description": "The problem, and whose it is. Not \"my agent uses Gemini.\" Say it to your neighbor."
+        },
+        {
           "title": "Five minutes, live",
-          "description": "The problem and the person, the live run, one test it passed and one it failed, what you'd build with another week."
+          "description": "Your group times you, writes one 🟢 keep and one 🔧 fix, and asks the one question they'd ask from the audience."
         },
         {
-          "title": "Keep and fix",
-          "description": "Your group writes one 🟢 keep and one 🔧 fix for every demo."
-        },
-        {
-          "title": "Fix it while it's fresh",
-          "description": "Use the last 20 minutes on your 🔧, or cut it from the demo."
+          "title": "Record your 60 seconds",
+          "description": "A screen recording or three screenshots: the input, the agent working, the result. Post it with your first sentence. That's HW #11."
         }
       ]
     }
@@ -322,7 +335,7 @@
     },
     {
       "label": "HW #11 · due Thu Dec 3, 11:59 PM:",
-      "text": "Demo Dry Run. Details on Canvas."
+      "text": "Demo Dry Run, on Canvas: a 60-second screen recording or three screenshots in order (the input, the agent working, the result), plus your first sentence for Demo Day: the problem, and whose it is. Then reply to two classmates with the one question you'd ask from the audience. We start it in class on Wednesday."
     },
     {
       "label": "Final Project · due Wed Dec 9, 11:59 PM:",
