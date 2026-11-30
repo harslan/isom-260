@@ -44,8 +44,8 @@
   "keyDates": [
     { "date": "2026-10-19", "what": "Midterm Project assigned",  "note": "In class, Session 6 — build your first complete agent (20% of grade)" },
     { "date": "2026-10-21", "what": "Midterm Clinic",            "note": "The trust layer on your own agent — leave with a BLOCKED row" },
-    { "date": "2026-11-30", "what": "Final Project Workshop",    "note": "Scope locks, skeletons built — Session 12 (Mon Nov 30 & Wed Dec 2)" },
-    { "date": "2026-12-07", "what": "Demo Days",                 "note": "Live 5-minute demos + Q&A with peer voting — Session 13 (Mon Dec 7 & Wed Dec 9)" },
+    { "date": "2026-11-30", "what": "Final Project Workshop",    "note": "Studio time and a demo dry run — Session 12 (Mon Nov 30 & Wed Dec 2)" },
+    { "date": "2026-12-07", "what": "Demo Days",                 "note": "The Demo Fair: classmates try your agent at your laptop and vote — Session 13 (Mon Dec 7 & Wed Dec 9)" },
     { "date": "2026-12-15", "what": "Final exam slot",           "note": "Reserved per the university schedule" }
   ]
 }

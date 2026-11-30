@@ -165,7 +165,7 @@ const faqs = [
   },
   {
     question: 'Is this the Final Project for the course?',
-    answer: 'Yes — this Build Your Agent assignment is the Final Project for ISOM 260 this semester. It synthesizes what you\'ve learned across the course: tools, real APIs, ReAct, RAG (optional), guardrails, and testing — applied to a problem you actually care about. You\'ll demo it live in class on one of the two Demo Days (Mon Dec 7 or Wed Dec 9 — 5 minutes + Q&A, with peer voting), and submit your notebook + 1-page brief on Canvas by Wed Dec 9 at 11:59 PM.',
+    answer: 'Yes — this Build Your Agent assignment is the Final Project for ISOM 260 this semester. It synthesizes what you\'ve learned across the course: tools, real APIs, ReAct, RAG (optional), guardrails, and testing — applied to a problem you actually care about. You\'ll demo it live in class on one of the two Demo Days (Mon Dec 7 or Wed Dec 9, by last name — a Demo Fair: classmates come to your laptop in small groups, watch it run, try it themselves, ask questions and vote), and submit your notebook + 1-page brief on Canvas by Wed Dec 9 at 11:59 PM.',
   },
 ];
 ---
@@ -199,7 +199,7 @@ const faqs = [
       </div>
       <div class="bg-bg-card border border-border-subtle rounded-xl p-5">
         <div class="font-mono text-[0.7rem] text-accent-cyan tracking-[2px] uppercase mb-2">Demo Days</div>
-        <div class="text-sm text-text-primary leading-snug">Live in class &middot; Mon Dec 7 or Wed Dec 9</div>
+        <div class="text-sm text-text-primary leading-snug"><a href="#demo-day" class="text-text-primary hover:text-accent-cyan">Demo Fair in class &middot; Mon Dec 7 (A–H) or Wed Dec 9 (I–Z)</a></div>
       </div>
     </div>
 
@@ -296,9 +296,90 @@ const faqs = [
     </div>
   </section>
 
+  <!-- Demo Day -->
+  <section id="demo-day" class="py-12 px-8 max-w-[1100px] mx-auto">
+    <SectionHeader number="03" label="Demo Day" title="The Demo Fair" description="Mon Dec 7 and Wed Dec 9, in class. No stage. Your classmates come to your laptop, watch your agent run, and then try it themselves." />
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-bg-card border border-border-subtle rounded-2xl p-6 fade-in">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 flex items-center justify-center mb-4">
+          <Icon name="calendar" class="w-6 h-6 text-accent-cyan" />
+        </div>
+        <h3 class="font-bold text-lg mb-3">Your day and wave</h3>
+        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+          <li><strong class="text-text-primary">Last names A–H: Mon Dec 7.</strong> Wave A: A–C. Wave B: D–H.</li>
+          <li><strong class="text-text-primary">Last names I–Z: Wed Dec 9.</strong> Wave A: I–M. Wave B: N–Z.</li>
+          <li>Need the other day? Swap with a classmate and tell Prof. Arslan by Wed Dec 2.</li>
+          <li>When it isn't your wave, or your day, you visit and vote.</li>
+        </ul>
+      </div>
+      <div class="bg-bg-card border border-border-subtle rounded-2xl p-6 fade-in">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 flex items-center justify-center mb-4">
+          <Icon name="play-circle" class="w-6 h-6 text-accent-cyan" />
+        </div>
+        <h3 class="font-bold text-lg mb-3">At your station</h3>
+        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+          <li>A small group of about three comes to you every <strong class="text-text-primary">5 minutes</strong>.</li>
+          <li>For each group: say your <strong class="text-text-primary">first sentence</strong> (the problem, and whose it is), run your agent once, then <strong class="text-text-primary">hand them the keyboard</strong>.</li>
+          <li>Answer their questions. If it fails on their message, say what it did. That's a test result.</li>
+          <li>Laptop charged, notebook already running, your HW #11 recording ready in case the Wi-Fi isn't.</li>
+        </ul>
+      </div>
+      <div class="bg-bg-card border border-border-subtle rounded-2xl p-6 fade-in">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 flex items-center justify-center mb-4">
+          <Icon name="users" class="w-6 h-6 text-accent-cyan" />
+        </div>
+        <h3 class="font-bold text-lg mb-3">When you visit</h3>
+        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+          <li>Listen to the first sentence and watch it run.</li>
+          <li><strong class="text-text-primary">Try it yourself:</strong> type one message the builder didn't write. Ordinary, odd, or a little sneaky.</li>
+          <li>Ask your one question, then vote on your phone.</li>
+          <li>Move to the next station when the chime sounds.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-bg-card border border-border-subtle rounded-2xl p-8 fade-in">
+        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+          <Icon name="clock" class="w-5 h-5 text-accent-purple" />
+          Both days, 12:30–1:45
+        </h3>
+        <ul class="space-y-3 text-sm text-text-secondary">
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">12:30</span><span>Set up your station. How the fair works</span></li>
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">12:38</span><span><strong class="text-text-primary">Wave A presents</strong>, everyone else visits (22 min)</span></li>
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">1:00</span><span>Switch</span></li>
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">1:03</span><span><strong class="text-text-primary">Wave B presents</strong>, everyone else visits (22 min)</span></li>
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">1:25</span><span><strong class="text-text-primary">Spotlight:</strong> the top three by vote, on the big screen</span></li>
+          <li class="flex gap-4"><span class="font-mono text-accent-cyan w-14 shrink-0">1:40</span><span>Wrap</span></li>
+        </ul>
+      </div>
+      <div class="bg-bg-card border border-border-subtle rounded-2xl p-8 fade-in">
+        <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+          <Icon name="check-circle" class="w-5 h-5 text-accent-purple" />
+          The voting rubric
+        </h3>
+        <p class="text-text-secondary text-sm mb-4 leading-relaxed">For every station you visit, on your phone, 1 to 5:</p>
+        <ul class="space-y-3">
+          <li class="pl-3 border-l-2 border-accent-cyan/40 text-sm text-text-secondary"><strong class="text-text-primary">Does it work?</strong> It ran, and it answered your message.</li>
+          <li class="pl-3 border-l-2 border-accent-cyan/40 text-sm text-text-secondary"><strong class="text-text-primary">Is the problem real?</strong> A real person has this problem.</li>
+          <li class="pl-3 border-l-2 border-accent-cyan/40 text-sm text-text-secondary"><strong class="text-text-primary">Would you trust it?</strong> After you tried it yourself.</li>
+          <li class="pl-3 border-l-2 border-accent-cyan/40 text-sm text-text-secondary"><strong class="text-text-primary">Is the demo compelling?</strong> You would tell a friend about it.</li>
+        </ul>
+        <p class="text-text-secondary text-sm mt-4 leading-relaxed">The votes pick each day's Spotlight.</p>
+      </div>
+    </div>
+
+    <div class="p-6 bg-bg-tertiary/30 border-l-4 border-accent-purple rounded-r-lg">
+      <p class="text-text-secondary leading-relaxed">
+        <strong class="text-text-primary">A good station is simple.</strong> One sentence before anything else. A short input that shows your agent working. Then let them try it. A simple agent that runs beats a big one that crashes.
+      </p>
+    </div>
+  </section>
+
   <!-- Suggested Problems -->
   <section class="py-12 px-8 max-w-[1100px] mx-auto">
-    <SectionHeader number="03" label="Problem Ideas" title="Eight Categories to Adapt" description="Not prescriptive — pick one as a starting point or invent your own. The constraint that matters: real problem, real user." />
+    <SectionHeader number="04" label="Problem Ideas" title="Eight Categories to Adapt" description="Not prescriptive — pick one as a starting point or invent your own. The constraint that matters: real problem, real user." />
     <div class="grid md:grid-cols-2 gap-6">
       {problemIdeas.map((cat) => (
         <div class="bg-bg-card border border-border-subtle rounded-2xl p-6 fade-in">
@@ -318,7 +399,7 @@ const faqs = [
 
   <!-- Starter Resources -->
   <section class="py-12 px-8 max-w-[1100px] mx-auto">
-    <SectionHeader number="04" label="Starter Resources" title="Where to Begin" description="If you\'re extending earlier homework, you have most of this already. If you\'re starting fresh, these sessions have what you need." />
+    <SectionHeader number="05" label="Starter Resources" title="Where to Begin" description="If you\'re extending earlier homework, you have most of this already. If you\'re starting fresh, these sessions have what you need." />
     <div class="grid md:grid-cols-2 gap-4">
       {startResources.map((r) => (
         <a href={r.href} class="flex gap-4 bg-bg-card border border-border-subtle rounded-xl p-6 transition-all duration-300 no-underline hover:border-accent-cyan/30 hover:translate-x-1 fade-in">
@@ -337,7 +418,7 @@ const faqs = [
 
   <!-- FAQ -->
   <section class="py-12 px-8 max-w-[900px] mx-auto">
-    <SectionHeader number="05" label="FAQ" title="Common Questions" />
+    <SectionHeader number="06" label="FAQ" title="Common Questions" />
     <div class="space-y-4">
       {faqs.map((faq) => (
         <details class="group bg-bg-card border border-border-subtle rounded-xl overflow-hidden fade-in">

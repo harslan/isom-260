@@ -55,7 +55,7 @@
       "description": "Two things to submit, one demo, three dates.",
       "bulletPoints": [
         "Submit: your notebook and a 1-page brief (problem, real user, your agent, test results, reflection)",
-        "Demo Day: Mon Dec 7 or Wed Dec 9. 5 minutes live, then questions, with peer voting",
+        "Demo Day is a Demo Fair: classmates come to your laptop, watch it run, then try it and vote. Last names A–H Mon Dec 7, I–Z Wed Dec 9",
         "Full credit is a real agent you understand, not a perfect one. A failed test, written down honestly, counts"
       ],
       "isBreak": false
@@ -122,11 +122,11 @@
       "time": "Wed Dec 2 · 12:30 PM",
       "title": "What a Good Demo Looks Like",
       "duration": "8 minutes",
-      "description": "Five minutes, live, then questions.",
+      "description": "Five minutes at your station, the way the Demo Fair works.",
       "bulletPoints": [
         "Your first sentence: the problem, and whose it is. Not \"my agent uses Gemini\"",
-        "Then the agent, live: the input, the agent working, the result. One test it passed, one it failed",
-        "Keep a screenshot ready in case the Wi-Fi isn't"
+        "Run it once: the input, the agent working, the result",
+        "Then hand them the keyboard. They type a message you didn't write, and ask their question"
       ],
       "isBreak": false
     },
@@ -147,7 +147,7 @@
       "duration": "30 minutes",
       "description": "Groups of three or four. Everyone demos once.",
       "bulletPoints": [
-        "5 minutes with the timer on, then 2 minutes of questions",
+        "5 minutes each, timer on: first sentence, run it once, then hand your group the keyboard",
         "Listeners: write down the one question you'd ask from the audience. Those are the questions you'll get",
         "Each demo gets one 🟢 keep and one 🔧 fix"
       ],
@@ -182,7 +182,7 @@
       "description": "Five days to go.",
       "bulletPoints": [
         "Reply to two classmates' runs with the one question you'd ask. HW #11 Demo Dry Run due Thu Dec 3",
-        "Demo Day: Mon Dec 7 and Wed Dec 9",
+        "The Demo Fair: last names A–H Mon Dec 7, I–Z Wed Dec 9",
         "Final Project due Wed Dec 9, 11:59 PM"
       ],
       "isBreak": false
@@ -192,7 +192,7 @@
     {
       "title": "Final Project · Build Your Agent",
       "url": "/project",
-      "description": "Everything for the finish line: what to submit, the five paragraphs of the 1-page brief, starter resources and the FAQ. Notebook and brief due Wed Dec 9, 11:59 PM on Canvas.",
+      "description": "Everything for the finish line: what to submit, the five paragraphs of the 1-page brief, and the Demo Fair (your day, your wave, the voting rubric). Notebook and brief due Wed Dec 9, 11:59 PM on Canvas.",
       "icon": "rocket",
       "badge": "Project",
       "badgeType": "reference",
@@ -297,7 +297,7 @@
         },
         {
           "title": "Five minutes, live",
-          "description": "Your group times you, writes one 🟢 keep and one 🔧 fix, and asks the one question they'd ask from the audience."
+          "description": "Your group times you. Run it once, then hand them the keyboard: they type a message you didn't write. They give you one 🟢 keep, one 🔧 fix and the one question they'd ask."
         },
         {
           "title": "Record your 60 seconds",
@@ -339,15 +339,15 @@
     },
     {
       "label": "Final Project · due Wed Dec 9, 11:59 PM:",
-      "text": "Your notebook and 1-page brief on Canvas. Demo Day is Mon Dec 7 and Wed Dec 9."
+      "text": "Your notebook and 1-page brief on Canvas. The Demo Fair is Mon Dec 7 (last names A–H) and Wed Dec 9 (I–Z)."
     }
   ],
   "nextSession": {
     "title": "Session 13: Demo Day",
-    "description": "Five minutes, live. The problem, the agent running, one test it passed and one it failed. Then questions and peer voting.",
+    "description": "The Demo Fair. Classmates come to your laptop, watch your agent run, then try it themselves and vote.",
     "tags": [
       "Demo Day",
-      "Live Demos",
+      "Demo Fair",
       "Peer Voting",
       "Celebration"
     ],
