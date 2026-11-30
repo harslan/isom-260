@@ -29,7 +29,7 @@
     },
     {
       "title": "Let Someone Else Try It",
-      "description": "A classmate sends your agent a message you didn't write. Whatever happens is your next test case."
+      "description": "A classmate sends your agent a message you didn't write, and files what happened. You leave class with real test cases in your pocket, not a vague memory."
     },
     {
       "title": "Rehearse the Demo",
@@ -85,13 +85,13 @@
     },
     {
       "time": "Mon Nov 30 · 1:15 PM",
-      "title": "🔄 Swap and Try",
+      "title": "💥 Break It · swap and try",
       "duration": "13 minutes",
-      "description": "Pair up with someone you don't usually sit with. Try each other's agent.",
+      "description": "Pair up with someone you don't usually sit with. Try each other's agent on your phones.",
       "bulletPoints": [
-        "Send their agent one message they didn't write",
-        "They write down what happened. That's a test case for their brief",
-        "Not running yet? Explain it in 60 seconds instead. Your partner asks one question"
+        "Open the Break It page, type the class code on the board, and post one line about your agent",
+        "Try a classmate's agent: pick 🟢 everyday, 🌀 tricky or 🎭 trap, type the message you sent and what it did",
+        "It lands on their phone as a test case, ready to paste into their brief. The wall shows what the room broke"
       ],
       "isBreak": false
     },
@@ -101,8 +101,9 @@
       "duration": "10 minutes",
       "description": "Back to your own agent, with what your partner found.",
       "bulletPoints": [
+        "Open 📋 My test cases and read what the room found",
         "Fixed it? Run all your test cases again. 🔧 fixed, 💥 broke",
-        "Can't fix it today? Write it in your \"Test results\" paragraph. That counts too"
+        "Can't fix it today? Tap Copy for my brief and paste it into \"Test results\". That counts too"
       ],
       "isBreak": false
     },
@@ -199,6 +200,15 @@
       "linkText": "Open"
     },
     {
+      "title": "💥 Break It · today's hands-on",
+      "url": "/session-12/break-it.html",
+      "description": "Post one line about your agent, then try your classmates'. Everything they type comes back to you as a test case you can paste straight into your brief. Phone page, class code on the board.",
+      "icon": "zap",
+      "badge": "Hands-On",
+      "badgeType": "interactive",
+      "linkText": "Open Break It"
+    },
+    {
       "title": "🎪 The Demo Fair · how Demo Day works",
       "url": "/project#demo-day",
       "description": "Your day and wave, what happens at your station, the schedule for both days, and the four questions classmates will vote on. A–H Mon Dec 7, I–Z Wed Dec 9.",
@@ -276,21 +286,21 @@
     },
     {
       "number": 2,
-      "icon": "users",
-      "title": "Swap and Try",
+      "icon": "zap",
+      "title": "Break It",
       "description": "Monday, in pairs, about 13 minutes:",
       "steps": [
         {
-          "title": "Swap laptops",
-          "description": "Pair up with someone you don't usually sit with."
+          "title": "Post your one line",
+          "description": "What your agent does, so a classmate knows what to type at it. No agent running yet? Write what it will do, then go try someone else's."
         },
         {
-          "title": "One message they didn't write",
-          "description": "Type something a real user might send. Ordinary, odd, or a little sneaky."
+          "title": "Try theirs, pick the kind",
+          "description": "🟢 everyday, 🌀 tricky or 🎭 trap. Type the message you sent and what the agent did. Session 11's three kinds, on a real agent."
         },
         {
-          "title": "Write it down",
-          "description": "The owner notes what happened. It's a test case for the brief, whether it passed or not."
+          "title": "Collect your cases",
+          "description": "What people typed lands on your phone as test cases, with a Copy button for the \"Test results\" paragraph of your brief."
         }
       ]
     },
@@ -326,7 +336,7 @@
     },
     {
       "icon": "users",
-      "text": "<strong>The best test case is the message you didn't write.</strong> Hand your agent to someone else and watch."
+      "text": "<strong>The best test case is the message you didn't write.</strong> You can't think of your own blind spot. That's what the room is for."
     },
     {
       "icon": "timer",
@@ -336,7 +346,7 @@
   "homework": [
     {
       "label": "This week:",
-      "text": "Move your agent one finger. Your three test cases (everyday, tricky and trap) go in your notebook and in the \"Test results\" paragraph of your brief."
+      "text": "Move your agent one finger. The test cases the room found today are already on your phone: paste them into the \"Test results\" paragraph of your brief, with what you changed."
     },
     {
       "label": "Next class:",

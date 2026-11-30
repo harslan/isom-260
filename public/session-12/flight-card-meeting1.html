@@ -40,8 +40,8 @@
             <tr><td class="t">12:40</td><td>7 · Say it slowly: "A real agent you understand. Not a perfect one." A failed test, written down, counts · <span class="cut">CUT 12:43</span></td></tr>
             <tr><td class="t">12:43</td><td>8 · <span class="hl">✋ FINGERS</span>. 1 idea · 2 ran once · 3 tool + guardrail · 4 tested. Note who held up 1 or 2: you visit them first. "Your job today: one finger more" (4 min)</td></tr>
             <tr><td class="t">12:47</td><td>9 · <span class="hl">🛠️ STUDIO TIME</span>. Walk the room, 1s and 2s first. Ask each one: "Who is the real person? What's the one tool?" · <span class="cut">STOP 1:15</span></td></tr>
-            <tr><td class="t">1:15</td><td>10 · <span class="hl">🔄 SWAP AND TRY</span>. Pairs, someone they don't usually sit with, swap laptops. One message the owner didn't write. Owner writes down what happened. Not running? 60-second explain instead (13 min)</td></tr>
-            <tr><td class="t">1:28</td><td>11 · <span class="hl">FIX ONE THING</span>. Fix it and rerun all tests (🔧 / 💥), or write it in "Test results" · <span class="cut">STOP 1:38</span></td></tr>
+            <tr><td class="t">1:15</td><td>10 · <span class="hl">💥 BREAK IT</span>. QR on the slide, class code on the board. "Post your one line, then go try somebody else's." Put <b>the wall</b> on the big screen and call out the first 💥. Not running? They write what it <i>will</i> do and still go try others (13 min)</td></tr>
+            <tr><td class="t">1:28</td><td>11 · <span class="hl">FIX ONE THING</span>. "Open 📋 My test cases." Fix one and rerun (🔧 / 💥), or tap <b>Copy for my brief</b> · <span class="cut">STOP 1:38</span></td></tr>
             <tr><td class="t">1:38</td><td>12–14 · Five minutes at your station (sentence · run · their keyboard · their question) · this week · "One finger more." See you Wednesday (7 min)</td></tr>
         </table>
 
@@ -49,8 +49,18 @@
         <ul>
             <li>First Monday after Thanksgiving. <b>No new tools, no new concept, no game.</b> Half the hour is their own work, with you walking the room</li>
             <li>Everything students need is already on the site: <b>/project</b> (deliverables, the five brief prompts, FAQ), the Session 4 starter notebook, 🧪 The Exam (Session 11), the OpenCode lab (optional)</li>
-            <li>The only new idea is a habit: <b>the best test case is the message you didn't write</b> (Swap and Try). It feeds their "Test results" paragraph</li>
+            <li>The only new idea is a habit: <b>the best test case is the message you didn't write</b>. Break It turns it into something they can paste</li>
             <li>Final project: all 22 pitches are solo. Demo Day is a <b>Demo Fair</b> (Project page, new section 03): stations, two waves of 22 min, visitors try each agent and vote 1–5 on four questions, top three by vote on the big screen. A–H Mon Dec 7 (14 students), I–Z Wed Dec 9 (13). Swaps by Wed Dec 2</li>
+        </ul>
+
+        <h2>💥 Break It · the 1:15 block</h2>
+        <ul>
+            <li><b>Students:</b> <code>/session-12/break-it.html</code>, or the QR on slide 10. <b>Write the class code on the board</b> (both codes are in your chat with Claude, not in this file)</li>
+            <li><b>The wall:</b> <code>/session-12/break-it-wall.html</code>. The class code opens it read-only; your admin code adds <b>Close the room</b> and <b>Clear the room</b></li>
+            <li><b>How it runs:</b> each student posts one line about their agent, then tries classmates'. They pick 🟢 everyday / 🌀 tricky / 🎭 trap, type the message and what happened. It lands on the owner's phone as a test case with a <b>Copy for my brief</b> button</li>
+            <li><b>Put the wall on the big screen at 1:18.</b> Counts, a feed of what broke, and <b>"Nobody has tried these yet"</b> — that list tells you exactly where to send people</li>
+            <li><b>Say the first 💥 out loud.</b> That's the moment the room wakes up. "Who wrote that one?"</li>
+            <li>Nothing to install, no class pass, no AI call. It works even if the Sandbox is down</li>
         </ul>
 
         <h2>Wednesday Dec 2 · Demo Dry Run = HW #11 in class</h2>
@@ -77,18 +87,18 @@
         <h2>⚠️ Before class · 10 minutes</h2>
         <ul>
             <li><b>HW #10:</b> 16 posts so far (snapshot on the left). Whoever didn't post is probably at 1 or 2</li>
-            <li><b>Test the Sandbox with a plain "hello" from a notebook.</b> Three HW #10 posts got 400 INVALID_ARGUMENT on everything. If it still fails, the studio time stalls for anyone on the class pass</li>
-            <li><b>Demo Fair is on the Project page now</b> (day, wave, voting rubric), so HW #11's line is true. Still open: does Peer Evaluation (10%) come from these votes? The page only says the votes pick the Spotlight</li>
+            <li><b>Confirm the Sandbox shows Fixed · Gemini 3.5 Flash-Lite</b> in the control room. The 400 INVALID_ARGUMENT three students hit was Google retiring gemini-2.5-flash, which the gateway passes straight through in as_requested mode. Fixed mode ignores the model the notebook asks for, so nothing in the notebooks needs changing</li>
+            <li><b>Demo Fair is on the Project page</b> (day, wave, voting rubric), so HW #11's line is true. Peer Evaluation (10%) counts taking part - visiting, trying, asking, voting - not votes received. The Fair Board lists who voted</li>
             <li>Sandbox control room open, class code on the board, for anyone running The Exam or another class-pass notebook</li>
-            <li>Deck: <b>/session-12/slides-meeting1.html</b>, press F. QR on slide 3 goes to the Session 12 page. Slide 5 is the Demo Fair</li>
+            <li>Deck: <b>/session-12/slides-meeting1.html</b>, press F. QR on slide 3 goes to the Session 12 page. Slide 5 is the Demo Fair, slide 10 is Break It</li>
         </ul>
 
         <h2>If…</h2>
         <ul>
-            <li><b>The room is half empty or sleepy</b> → fine. Studio time works with any number. Run Swap and Try with whoever is there</li>
+            <li><b>The room is half empty or sleepy</b> → fine. Studio time works with any number. Run Break It with whoever is there</li>
             <li><b>Someone is at zero</b> (no idea yet) → three questions, two minutes: who is the real person (yourself counts), what is the one tool, what is the one guardrail. Suggest growing their midterm agent: the FAQ says that's the shorter road</li>
             <li><b>A notebook won't run</b> → if it's a 400 or a timeout on the class pass, try another model (<code>gemini-3.0-flash</code>, <code>gemini-3.5-flash-lite</code>). Otherwise the Session 4 starter notebook. Get one run today, fix the rest later</li>
-            <li><b>Everyone is at 3 or 4</b> → start Swap and Try at 1:05 and do two rounds with new partners</li>
+            <li><b>Everyone is at 3 or 4</b> → start Break It at 1:05 and let them do three or four agents each</li>
             <li><b>Someone asks "is my project too small?"</b> → "Small and finished beats big and broken. Can you demo it live in three minutes?"</li>
             <li><b>Someone asks about grading</b> → Project page FAQ: a real agent you understand gets full credit; a failure written down honestly is part of it</li>
         </ul>
@@ -105,7 +115,7 @@
         <h2>If behind</h2>
         <ul>
             <li>Never cut studio time. It is the class today</li>
-            <li>Behind at 1:20: Swap and Try becomes 8 minutes, Fix One Thing becomes "tonight"</li>
+            <li>Behind at 1:20: Break It becomes 8 minutes, Fix One Thing becomes "tonight, from your phone"</li>
             <li>Slides 12–13 can be one sentence: "Wednesday, bring it running. We do most of HW #11 in class"</li>
         </ul>
     </div>
