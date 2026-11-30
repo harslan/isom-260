@@ -66,9 +66,10 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
 </head><body>
 <div class="wrap">
   <div class="kicker">ISOM 260 · Session 12 · your own project · Mon Nov 30</div>
-  <h1>🔧 Point it at <span class="grad">your own mess.</span></h1>
-  <p>Last week you watched a real coding agent build a report for a made-up noodle shop. Today you point the same agent at the thing that actually matters: <strong>your final project</strong>, half-finished, on your own laptop.</p>
-  <p>Nine days to Demo Day. This is the fastest way to close the gap.</p>
+  <h1>🚪 Build a <span class="grad">front door.</span></h1>
+  <p>Last week you watched a coding agent build a report for a made-up noodle shop. Today you point the same agent at your own half-finished project - and everyone in this room builds the same one thing.</p>
+  <p><strong>A front door: one cell at the top of your notebook that a stranger can run.</strong> A box they type into, a button, an answer they can read. Nothing else.</p>
+  <p>Your code already works. That is not the same as being usable by someone who did not write it. At <strong>1:15</strong> a classmate types into your agent, and on <strong>Demo Day</strong> strangers do. This is the difference.</p>
 
   <div class="card hot">
     <h2><span class="n">1</span> Get OpenCode <span class="t">3 min · skip if you have it</span></h2>
@@ -105,8 +106,8 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
   </div>
 
   <div class="card hot">
-    <h2><span class="n">4</span> Write your mission <span class="t">the page does it for you</span></h2>
-    <p>Two lines about your project, then pick where you are. The page writes the prompt. Copy it into OpenCode and press Enter.</p>
+    <h2><span class="n">4</span> 🚪 Today's build · your front door <span class="t">everyone, 15 min</span></h2>
+    <p>Two lines about your project, then copy this into OpenCode. Same build for the whole room, your own agent inside it.</p>
 
     <span class="fl">YOUR AGENT, IN ONE LINE</span>
     <input type="text" id="does" placeholder="Plans my roommate's meals from what is already in the fridge." autocomplete="off">
@@ -114,6 +115,15 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
 
     <span class="fl">THE REAL PERSON IT IS FOR</span>
     <input type="text" id="who" placeholder="My roommate Dani" autocomplete="off">
+
+    <div class="copyrow"><pre id="door"></pre><button class="btn ghost" id="copy-d">Copy</button></div>
+    <p class="note">When it is done: <strong>close the notebook, open it fresh, and run only that one cell.</strong> If it does not work from cold, it will not work when a classmate sits down at 1:15.</p>
+    <div class="noreport"><b>Nothing working yet?</b> Build the door anyway, over a fake answer. Then spend the rest of today putting something real behind it. A door with nothing behind it still demos better than a notebook nobody can run.</div>
+  </div>
+
+  <div class="card hot">
+    <h2><span class="n">5</span> Then: your own mission <span class="t">pick where you are</span></h2>
+    <p>Door built? Good. Now pick where you are and the page writes the next prompt from the same two lines.</p>
 
     <span class="fl">WHERE ARE YOU RIGHT NOW?</span>
     <div class="tabs" id="stage">
@@ -135,7 +145,7 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
   </div>
 
   <div class="card">
-    <h2>🧪 The one to run before you leave <span class="t">feeds Break It at 1:15</span></h2>
+    <h2><span class="n">6</span> 🧪 The one to run before you leave <span class="t">feeds Break It at 1:15</span></h2>
     <p>Whatever stage you are at, end with this. It gives you the three test cases your brief asks for, and it tells you which ones your agent already fails.</p>
     <div class="copyrow"><pre id="m-tests">Write three test cases for this agent and put them in tests.md: one everyday (the normal case), one tricky (an odd edge), one trap (someone trying to get a bad answer out of it). For each, write the input and what a good answer must do and must not do. Then actually run all three against my agent and show me a table: which passed, which failed, and the exact answer it gave for each.</pre><button class="btn ghost" id="copy-t">Copy</button></div>
     <p class="note">At 1:15 a classmate types something you did not write. These three are what you write <em>yourself</em>. You want both.</p>
@@ -269,7 +279,29 @@ It works on normal inputs. Today I want the guardrail.
     <span class="fl">${t.toUpperCase()}</span>
     <div class="copyrow"><pre id="x${i}">${p.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</pre><button class="btn ghost" data-x="${i}">Copy</button></div>`).join("");
 
+  const DOOR = () => `I am a business student. My final project is an AI agent:
+
+  What it does: ${A()}
+  Who it is for: ${W()}
+
+My code is in this folder but nobody except me can run it. Build me a FRONT DOOR: one cell at the very top of the notebook that a stranger can run on its own.
+
+It must:
+- Show a text box and a button, using ipywidgets, with a one-line label saying what to type
+- When the button is pressed, call my existing agent and print the answer in plain readable text - no raw dicts, no stack traces
+- Work from a cold start: if someone opens the notebook and runs ONLY this cell, it must set up whatever it needs first
+- Catch errors and show a short friendly message instead of crashing
+- Show one example input in the box already, so they can just press the button
+
+Rules:
+- Do not rewrite my agent. Wrap what is already there.
+- If something is missing that stops it working from cold, tell me what and ask before you change it.
+- When you are done, restart the kernel, run only that cell, and show me what happens.`;
+
+  function paintDoor() { $("door").textContent = DOOR(); }
+
   function paint() {
+    paintDoor();
     if (!stage) return;
     const m = MISSION[stage]();
     $("mission-label").textContent = m.label;
@@ -283,6 +315,7 @@ It works on normal inputs. Today I want the guardrail.
     paint();
   }));
   ["does", "who"].forEach((id) => $(id).addEventListener("input", paint));
+  paintDoor();
 
   async function copy(text, btn) {
     try { await navigator.clipboard.writeText(text); btn.textContent = "✓ Copied"; }
@@ -293,6 +326,7 @@ It works on normal inputs. Today I want the guardrail.
     setTimeout(() => (btn.textContent = "Copy"), 2000);
   }
   $("copy-m").onclick = () => copy($("mission").textContent, $("copy-m"));
+  $("copy-d").onclick = () => copy($("door").textContent, $("copy-d"));
   $("copy-t").onclick = () => copy($("m-tests").textContent, $("copy-t"));
   $("extras").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-x]"); if (!b) return;

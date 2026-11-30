@@ -39,7 +39,7 @@
             <tr><td class="t">12:46</td><td>5–7 · <span class="hl">THE FINISH LINE</span>: five dates · 🎪 the Demo Fair (A–H Mon Dec 7, I–Z Wed Dec 9; Project page) · two things in one upload (6 min)</td></tr>
             <tr><td class="t">12:50</td><td>8 · Say it slowly: "A real agent you understand. Not a perfect one." A failed test, written down, counts · <span class="cut">CUT 12:52</span></td></tr>
             <tr><td class="t">12:52</td><td>9 · <span class="hl">✋ FINGERS</span>. 1 idea · 2 ran once · 3 tool + guardrail · 4 tested. Note who holds up 1 or 2: visit them first (3 min)</td></tr>
-            <tr><td class="t">12:55</td><td>10 · <span class="hl">🛠️ STUDIO TIME</span>. Mission A / B / C by fingers. Walk the room, 1s and 2s first. "Run the test-case mission before you leave" · <span class="cut">STOP 1:15</span></td></tr>
+            <tr><td class="t">12:55</td><td>10 · <span class="hl">🚪 STUDIO: BUILD YOUR FRONT DOOR</span>. Same build for all 27: a cell a stranger can run. Then mission A/B/C by fingers. Walk the room · <span class="cut">STOP 1:15</span></td></tr>
             <tr><td class="t">1:15</td><td>11 · <span class="hl">💥 BREAK IT</span>. QR on the slide, class code on the board. "Post your one line, then go try somebody else's." Put <b>the wall</b> on the big screen and call out the first 💥 (13 min)</td></tr>
             <tr><td class="t">1:28</td><td>12 · <span class="hl">TWO KINDS OF EXAM</span>. The one you wrote finds what you expected. The one they wrote finds your blind spot. "Companies pay for the second one. It's called user testing" (2 min)</td></tr>
             <tr><td class="t">1:30</td><td>13 · <span class="hl">FIX ONE THING</span>. "Open 📋 My test cases." Fix one and rerun (🔧 / 💥), or tap <b>Copy for my brief</b> · <span class="cut">STOP 1:38</span></td></tr>
@@ -118,11 +118,20 @@
             <li><b>Someone asks about grading</b> → Project page FAQ: a real agent you understand gets full credit; a failure written down honestly is part of it</li>
         </ul>
 
+        <h2>🚪 Today's build · the front door</h2>
+        <ul>
+            <li><b>Everyone builds the same one thing:</b> a cell at the top of their notebook that a stranger can run. A box, a button, a readable answer. OpenCode wraps what they already have, it does not rewrite it</li>
+            <li><b>Why it is the right target:</b> Break It at 1:15 only works if a classmate can actually use their agent, and most Colab notebooks need you to know the order to press things in. Demo Day needs exactly the same thing. And "build me a front door" is a far smaller ask than "build me an agent" for the students at 1 or 2</li>
+            <li><b>The test that matters:</b> restart the notebook, run only that cell. Say this out loud twice. If it needs three other cells first, it dies at 1:15</li>
+            <li><b>The idea to name while they work:</b> working code is not a product until someone else can use it. That is the whole gap between a notebook and a thing</li>
+            <li><b>ipywidgets</b> is what the prompt asks for, and it is already in Colab. If a student is running locally and it is missing, a plain <code>input()</code> loop is fine - do not let that eat their fifteen minutes</li>
+        </ul>
+
         <h2>🚶 Walking the room · 12:55–1:15</h2>
         <ul>
             <li><b>Two minutes each, then move.</b> Ten students, not three. If one needs longer, say "I'll come back" and come back</li>
-            <li><b>At 1 or 2, do not discuss. Start them.</b> "Open Fix My Thing. Type these two lines. Pick 1–2. Copy. Paste. Enter." Watch the first response land, then leave. The agent does the rest</li>
-            <li><b>At 3 or 4, make them show you.</b> "Run it. Now, while I'm standing here." Describing is not running</li>
+            <li><b>At 1 or 2, do not discuss. Start them.</b> "Open Fix My Thing. Type these two lines. Copy the front door. Paste. Enter." Watch the first response land, then leave. The agent does the rest</li>
+            <li><b>At 3 or 4, make them show you.</b> "Restart the notebook and run only the door cell. Now, while I'm standing here." Describing is not running, and a door that needs three other cells first is not a door</li>
         </ul>
         <div class="mono">THE FIVE QUESTIONS
 Who is the real person?        → scope, and the brief
