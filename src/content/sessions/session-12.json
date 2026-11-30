@@ -40,20 +40,32 @@
     {
       "time": "Mon Nov 30 · 12:30 PM",
       "title": "👋 Welcome Back + ⬇ Start the Download",
-      "duration": "5 minutes",
+      "duration": "4 minutes",
       "description": "How was the break, in one word? Laptops open while you shout it.",
       "bulletPoints": [
-        "Session 12 page → 🔧 Fix My Thing → step 1. Download OpenCode. Free, no account",
-        "Already have it from Nov 23? Just open your project folder",
+        "Session 12 page → 🔧 Fix My Thing. Download OpenCode, then step 3: type your class pass and download opencode.json",
+        "And while that runs: who has a notebook that does not work? Bring it up here",
         "No new concepts this week. This week is your agent"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Nov 30 · 12:35 PM",
+      "time": "Mon Nov 30 · 12:34 PM",
+      "title": "🔧 Fix My Thing · live",
+      "duration": "12 minutes",
+      "description": "One volunteer's real, half-finished notebook on the big screen. The agent reads it and we watch.",
+      "bulletPoints": [
+        "The most stuck notebook in the room is the best demo. Nothing is prepared",
+        "Watch what it does: reads your files, runs something, sees the error, tries again",
+        "It asks permission before it changes anything. That's the approval gate from Session 10, in a real product"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Nov 30 · 12:46 PM",
       "title": "The Finish Line",
       "duration": "6 minutes",
-      "description": "Two things to submit, one demo, five dates.",
+      "description": "Now that you've seen it: two things to submit, one demo, five dates.",
       "bulletPoints": [
         "Submit: your notebook and a 1-page brief (problem, real user, your agent, test results, reflection)",
         "Demo Day is a Demo Fair: classmates come to your laptop, try your agent and vote. A–H Mon Dec 7, I–Z Wed Dec 9",
@@ -62,7 +74,7 @@
       "isBreak": false
     },
     {
-      "time": "Mon Nov 30 · 12:41 PM",
+      "time": "Mon Nov 30 · 12:52 PM",
       "title": "✋ Where Are You?",
       "duration": "3 minutes",
       "description": "Hold up fingers. There is no wrong answer.",
@@ -73,22 +85,10 @@
       "isBreak": false
     },
     {
-      "time": "Mon Nov 30 · 12:44 PM",
-      "title": "🔧 Fix My Thing · live",
-      "duration": "10 minutes",
-      "description": "One volunteer's real, half-finished notebook on the big screen. The agent reads it and we watch.",
-      "bulletPoints": [
-        "The most stuck notebook in the room is the best demo. Nothing is prepared",
-        "Watch what it does: reads your files, runs something, sees the error, tries again",
-        "It asks permission before it changes anything. That's the approval gate from Session 10, in a real product"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "Mon Nov 30 · 12:54 PM",
+      "time": "Mon Nov 30 · 12:55 PM",
       "title": "🛠️ Studio Time · with OpenCode",
-      "duration": "21 minutes",
-      "description": "Same thing, on your own notebook. The professor comes to you.",
+      "duration": "20 minutes",
+      "description": "Same thing you just watched, on your own notebook. The professor comes to you.",
       "bulletPoints": [
         "The Fix My Thing page writes your mission from your own project: get it running · find what breaks · add the guardrail",
         "Before you leave, run the test-case mission. It writes the three cases your brief asks for, and runs them",
@@ -110,8 +110,20 @@
     },
     {
       "time": "Mon Nov 30 · 1:28 PM",
+      "title": "Two Kinds of Exam",
+      "duration": "2 minutes",
+      "description": "Name what just happened, before you fix anything.",
+      "bulletPoints": [
+        "The tests you wrote find what you expected. That's why you can write them in advance",
+        "The message a classmate typed finds what you never thought of. You can't test your own blind spot",
+        "Companies do both. They pay for the second one and call it user testing"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Nov 30 · 1:30 PM",
       "title": "Fix One Thing",
-      "duration": "10 minutes",
+      "duration": "8 minutes",
       "description": "Back to your own agent, with what the room found.",
       "bulletPoints": [
         "Open 📋 My test cases and read what the room found",
@@ -375,6 +387,10 @@
     {
       "icon": "eye",
       "text": "<strong>A failed test, written down, beats a demo that hides it.</strong> Full credit is a real agent you understand, not a perfect one."
+    },
+    {
+      "icon": "microscope",
+      "text": "<strong>There are two kinds of exam, and you need both.</strong> The tests you write find what you expected. The message a classmate types finds what you never thought of. Companies pay for the second one and call it user testing."
     },
     {
       "icon": "users",

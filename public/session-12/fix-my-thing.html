@@ -88,16 +88,20 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
     <div class="noreport"><b>Nothing to download?</b> Make the empty folder anyway. Mission A below builds you a starting point from scratch.</div>
   </div>
 
-  <div class="card">
-    <h2><span class="n">3</span> Open that folder in OpenCode <span class="t">1 min</span></h2>
-    <p>Open OpenCode, choose <strong>open folder</strong>, and pick the folder you just made. Then pick a model in the model picker.</p>
-    <details><summary>Free models slow or refusing? Plan B: run it on your class pass</summary>
-      <p style="margin-top:.5rem">Type your class pass. This builds an <code>opencode.json</code> file. Nothing you type leaves this page. Put the file <strong>inside your project folder</strong>, then close and reopen the folder in OpenCode and pick the class-pass model.</p>
-      <input type="text" id="pass" placeholder="CODE:Maya R" autocomplete="off" spellcheck="false">
-      <div class="ok" id="msg"></div>
-      <div class="btns"><button class="btn" id="dl-config" disabled>⬇ opencode.json</button></div>
-      <p class="note">Your pass is inside that file, so don't share it. Each step the agent takes is one call on your class pass.</p>
-    </details>
+  <div class="card hot">
+    <h2><span class="n">3</span> Open the folder, then set up your class pass <span class="t">3 min</span></h2>
+    <p>Open OpenCode, choose <strong>open folder</strong>, and pick the folder you just made.</p>
+    <div class="noreport" style="border-left-color:var(--cyan);background:rgba(0,229,255,.06)"><b>Do this now, while the professor talks.</b> Set up the class pass before you need it. The free models were slow for this class last week, and you do not want to be fixing that at 12:54.</div>
+    <p style="margin-top:.7rem">Type your class pass - the code on the board, a colon, your first name and last initial. This builds an <code>opencode.json</code> file. Nothing you type leaves this page.</p>
+    <input type="text" id="pass" placeholder="CODE:Maya R" autocomplete="off" spellcheck="false">
+    <div class="ok" id="msg"></div>
+    <div class="btns"><button class="btn" id="dl-config" disabled>⬇ opencode.json</button></div>
+    <ol style="margin-top:.5rem">
+      <li>Move the downloaded <code>opencode.json</code> <strong>into your project folder</strong>, next to your notebook</li>
+      <li>Close the folder in OpenCode and open it again</li>
+      <li>In the model picker, choose <strong>Gemini 3.5 Flash-Lite (class pass)</strong></li>
+    </ol>
+    <p class="note">Your pass is inside that file, so do not share it. Each step the agent takes is one call on your class pass, and a coding agent takes a lot of steps - so do not leave it running on something you do not care about.</p>
   </div>
 
   <div class="card hot">
