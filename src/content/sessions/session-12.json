@@ -199,6 +199,15 @@
       "linkText": "Open"
     },
     {
+      "title": "🎪 The Demo Fair · how Demo Day works",
+      "url": "/project#demo-day",
+      "description": "Your day and wave, what happens at your station, the schedule for both days, and the four questions classmates will vote on. A–H Mon Dec 7, I–Z Wed Dec 9.",
+      "icon": "award",
+      "badge": "Demo Day",
+      "badgeType": "reference",
+      "linkText": "Open"
+    },
+    {
       "title": "Slide Deck · Welcome Back (Mon Nov 30)",
       "url": "/session-12/slides-meeting1.html",
       "description": "Monday's class: the finish line, where you are, studio time, Swap and Try, and the road to Demo Day.",

@@ -2,8 +2,8 @@
   "number": 13,
   "slug": "session-13",
   "title": "Demo Day",
-  "subtitle": "Ship it — live demos, peer voting, and the culmination of your agentic AI journey",
-  "heroTitle": "<span class=\"bg-gradient-to-br from-accent-cyan to-accent-purple bg-clip-text text-transparent\">Demo Day</span>",
+  "subtitle": "The Demo Fair. Classmates come to your laptop, watch your agent run, then try it themselves and vote.",
+  "heroTitle": "The Demo <span class=\"bg-gradient-to-br from-accent-cyan to-accent-purple bg-clip-text text-transparent\">Fair</span>",
   "duration": "2 meetings · 75 min",
   "meetings": [
     "Mon Dec 7",
@@ -12,193 +12,293 @@
   "icon": "award",
   "tags": [
     "Demo Day",
-    "Presentations",
-    "Peer Voting",
+    "Demo Fair",
     "Live Demos",
+    "Peer Voting",
     "Celebration"
   ],
   "objectives": [
     {
-      "title": "Deliver a Live Demo",
-      "description": "Present your agent to the class with a live demo — not slides, not screenshots. Run it in real-time and show it reasoning, using tools, and producing results."
+      "title": "Run Your Station",
+      "description": "Your laptop, your agent, running. Small groups come to you every five minutes. Your first sentence, one run, then you hand them the keyboard."
     },
     {
-      "title": "Defend Your Decisions",
-      "description": "Answer Q&A about your architecture, tool choices, guardrails, and business case. Explain trade-offs and what you'd do differently with more time."
+      "title": "Let Strangers Break It",
+      "description": "A classmate types a message you didn't write. Whatever happens is real evidence, and it beats any rehearsed demo."
     },
     {
-      "title": "Evaluate Peer Projects",
-      "description": "Vote on peer projects across four dimensions: Does it work? Is the problem real? Would you trust it? Compelling demo?"
+      "title": "Judge Four Things",
+      "description": "At every station you visit: does it work, is the problem real, would you trust it, is the demo compelling. You vote on your phone."
     },
     {
-      "title": "Reflect on the Journey",
-      "description": "From 'what is AI?' to 'I built, evaluated, and pitched an agent product.' Articulate what you learned and how to talk about these skills."
+      "title": "Finish the Semester",
+      "description": "From \"what is AI?\" in September to an agent you built, tested and handed to a stranger. Submit the notebook and brief by Wed Dec 9."
     }
   ],
   "agenda": [
     {
-      "time": "5:00 PM - 5:10 PM",
-      "title": "Part 1: Demo Day Setup",
-      "duration": "10 minutes",
-      "description": "Format, voting criteria, and order of presentations.",
+      "time": "Mon Dec 7 · 12:30 PM",
+      "title": "Set Up Your Station",
+      "duration": "8 minutes",
+      "description": "Laptops out, agents running. How the fair works.",
       "bulletPoints": [
-        "Format: 5 minutes live demo + 3 minutes Q&A per team",
-        "Voting criteria: Does it work? (technical) / Is the problem real? (business) / Would you trust it? (safety) / Compelling demo? (presentation)",
-        "Order: Randomized. Everyone presents. Everyone votes.",
-        "Ground rules: Be supportive. Ask constructive questions. Celebrate ambition even when demos crash."
-      ]
+        "Presenters: open the fair page, type the code on the board, register your station",
+        "Everyone else: open the same page and get ready to vote",
+        "Wave A presents first. Wave B visits, then you switch"
+      ],
+      "isBreak": false
     },
     {
-      "time": "5:10 PM - 6:50 PM",
-      "title": "Part 2: Live Demonstrations",
-      "duration": "100 minutes",
-      "description": "Team presentations — live agent demos with Q&A.",
+      "time": "Mon Dec 7 · 12:38 PM",
+      "title": "🎪 Wave A Presents",
+      "duration": "22 minutes",
+      "description": "Groups of about three move from station to station every five minutes.",
       "bulletPoints": [
-        "Each team: 5 min demo + 3 min Q&A (8 min total)",
-        "Demo must be LIVE — run the agent in Colab/notebook, show reasoning, show tools being called",
-        "Show test results: accuracy score, consistency, notable failures and how you handled them",
-        "Business case: Who needs this? What's the ROI? What are the risks? Would you deploy it?",
-        "Peer voting after each demo via shared form"
-      ]
+        "Presenters: first sentence, one run, then hand them the keyboard",
+        "Visitors: type one message they didn't write, ask your question, vote",
+        "Move when the chime sounds"
+      ],
+      "isBreak": false
     },
     {
-      "time": "6:50 PM - 7:00 PM",
-      "title": "Break",
-      "duration": "10 minutes",
-      "description": "Catch your breath. Almost done.",
-      "isBreak": true
+      "time": "Mon Dec 7 · 1:00 PM",
+      "title": "Switch",
+      "duration": "3 minutes",
+      "description": "Wave A packs up, Wave B sets up.",
+      "bulletPoints": [
+        "Wave A: you're visitors now"
+      ],
+      "isBreak": false
     },
     {
-      "time": "7:00 PM - 7:10 PM",
-      "title": "Part 4: Awards & Recognition",
-      "duration": "10 minutes",
-      "description": "Peer voting results and awards.",
+      "time": "Mon Dec 7 · 1:03 PM",
+      "title": "🎪 Wave B Presents",
+      "duration": "22 minutes",
+      "description": "Same thing, the other half of the room.",
       "bulletPoints": [
-        "Categories: Best Overall Agent / Most Creative Problem / Best Business Case / Most Trustworthy Agent / Best Live Demo",
-        "Peer vote results announced",
-        "Professor's choice awards",
-        "Every team gets recognition for something they did well"
-      ]
+        "Presenters: first sentence, one run, then hand them the keyboard",
+        "Visitors: a message they didn't write, your question, your vote"
+      ],
+      "isBreak": false
     },
     {
-      "time": "7:10 PM - 7:30 PM",
-      "title": "Part 5: Course Reflection & Career Forward",
-      "duration": "20 minutes",
-      "description": "From 'what is AI?' to 'I built an agent product.' What this means for your career.",
+      "time": "Mon Dec 7 · 1:25 PM",
+      "title": "🏆 Spotlight",
+      "duration": "12 minutes",
+      "description": "The top three by vote, on the big screen.",
       "bulletPoints": [
-        "The journey: Session 1 (What is AI?) → Session 6 (Agent Patterns) → Session 11 (Evaluation) → TODAY (You shipped a product)",
-        "What you can now do: Build AI agents, connect real APIs, implement RAG, design multi-agent systems, add guardrails, write test suites, pitch business value",
-        "Career implications: How to talk about agent-building skills in interviews. Portfolio pieces from this course.",
-        "The field is moving fast: Agent frameworks, MCP adoption, enterprise deployments — you're entering at the right time",
-        "Final thought: The code was always simple. The thinking — choosing the right pattern, the right guardrails, the right level of autonomy — that's what matters."
-      ]
+        "Three minutes each: the problem, the agent running, the test it still fails",
+        "The room asks the questions"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Dec 7 · 1:40 PM",
+      "title": "Wrap",
+      "duration": "5 minutes",
+      "description": "Wednesday, and what's left.",
+      "bulletPoints": [
+        "Wed Dec 9: the other half of the class presents",
+        "Final Project due Wed Dec 9, 11:59 PM: notebook and 1-page brief on Canvas"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 12:30 PM",
+      "title": "Set Up Your Station",
+      "duration": "8 minutes",
+      "description": "Last names I–Z. Same fair, new agents.",
+      "bulletPoints": [
+        "Presenters: fair page, the code on the board, register your station",
+        "Monday's presenters are today's visitors"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 12:38 PM",
+      "title": "🎪 Wave A Presents",
+      "duration": "22 minutes",
+      "description": "Groups of about three, five minutes per station.",
+      "bulletPoints": [
+        "First sentence, one run, then hand them the keyboard",
+        "Visitors: a message they didn't write, your question, your vote"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:00 PM",
+      "title": "Switch",
+      "duration": "3 minutes",
+      "description": "Wave A packs up, Wave B sets up.",
+      "bulletPoints": [
+        "Wave A: you're visitors now"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:03 PM",
+      "title": "🎪 Wave B Presents",
+      "duration": "22 minutes",
+      "description": "The last stations of the semester.",
+      "bulletPoints": [
+        "First sentence, one run, then hand them the keyboard",
+        "Visitors: a message they didn't write, your question, your vote"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:25 PM",
+      "title": "🏆 Spotlight",
+      "duration": "12 minutes",
+      "description": "The top three by vote, on the big screen.",
+      "bulletPoints": [
+        "Three minutes each, then the room's questions"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:37 PM",
+      "title": "What You Did This Semester",
+      "duration": "8 minutes",
+      "description": "September to December, in one slide.",
+      "bulletPoints": [
+        "Session 1 you asked what AI is. Today a stranger used something you built",
+        "Final Project due Wed Dec 9, 11:59 PM on Canvas",
+        "Thank you. Go build something"
+      ],
+      "isBreak": false
     }
   ],
   "resources": [
     {
-      "title": "Peer Voting Form",
-      "url": "#",
-      "description": "Rate each team's demo on four criteria: Does it work? Is the problem real? Would you trust it? Compelling demo?",
-      "icon": "clipboard",
-      "badge": "Voting",
+      "title": "🎪 The Demo Fair · open this on your phone",
+      "url": "/session-13/demo-fair.html",
+      "description": "Register your station, see who's presenting, and vote at every station you visit. Type the fair code from the board. First name and last initial only.",
+      "icon": "zap",
+      "badge": "Live",
       "badgeType": "interactive",
-      "linkText": "Open form"
+      "linkText": "Open the fair"
     },
     {
-      "title": "All Course Materials",
-      "url": "/",
-      "description": "Every session's materials, notebooks, and resources — your complete reference for building AI agents.",
+      "title": "Final Project · Build Your Agent",
+      "url": "/project",
+      "description": "The Demo Fair section has your day and wave, how a station works, and the voting rubric. Notebook and 1-page brief due Wed Dec 9, 11:59 PM on Canvas.",
+      "icon": "rocket",
+      "badge": "Project",
+      "badgeType": "reference",
+      "linkText": "Open"
+    },
+    {
+      "title": "All Sessions · your reference",
+      "url": "/sessions",
+      "description": "Every notebook, lab and deck from the semester. Yours to keep: the agent loop, RAG, guardrails, evaluation, OpenCode.",
       "icon": "book-open",
       "badge": "Archive",
       "badgeType": "code",
-      "linkText": "Browse all sessions"
+      "linkText": "Browse"
     },
     {
       "title": "Building Effective Agents (Anthropic)",
       "url": "https://www.anthropic.com/engineering/building-effective-agents",
-      "description": "The guide that accompanied you all semester. Revisit as you continue building agents after this course.",
+      "description": "The guide that ran through the semester. Worth rereading when you build your next one.",
       "icon": "bot",
-      "badge": "Guide",
-      "badgeType": "interactive",
-      "linkText": "Read guide"
+      "badge": "Reading",
+      "badgeType": "reference",
+      "linkText": "Read"
     }
   ],
   "activities": [
     {
       "number": 1,
-      "icon": "award",
-      "title": "Live Demo Presentations",
-      "description": "Each team presents their final project:",
+      "icon": "play-circle",
+      "title": "Run Your Station",
+      "description": "Your wave, about 22 minutes, four or five groups:",
       "steps": [
         {
-          "title": "Problem Statement (30 sec)",
-          "description": "What problem does your agent solve? For whom? Why does it matter?"
+          "title": "Your first sentence",
+          "description": "The problem, and whose it is. Not \"my agent uses Gemini.\" Same sentence every time, so you get good at it."
         },
         {
-          "title": "Live Demo (3 min)",
-          "description": "Run your agent LIVE. Show it reasoning, calling tools, and producing results. Show at least one edge case or failure recovery."
+          "title": "One run",
+          "description": "The input, the agent working, the result. Two minutes, not five."
         },
         {
-          "title": "Test Results (30 sec)",
-          "description": "Show your evaluation metrics: accuracy, consistency, safety scores. What's your agent's batting average?"
-        },
-        {
-          "title": "Business Case (1 min)",
-          "description": "Who needs this? What's the ROI? What are the risks? Would you deploy it in production?"
-        },
-        {
-          "title": "Q&A (3 min)",
-          "description": "Answer questions from peers and professor. Defend your architecture, tool choices, and guardrails."
+          "title": "Hand them the keyboard",
+          "description": "They type a message you didn't write. If it breaks, say what it did. That's a test result, and it counts."
         }
       ]
     },
     {
       "number": 2,
-      "icon": "message-circle",
-      "title": "Course Reflection",
-      "description": "Look back on the journey and forward to your career:",
+      "icon": "users",
+      "title": "Visit and Vote",
+      "description": "The other wave, about 22 minutes:",
       "steps": [
         {
-          "title": "What Surprised You?",
-          "description": "What was the most surprising thing you learned about AI agents this semester?"
+          "title": "Watch it run",
+          "description": "Listen to the first sentence, then watch the agent work."
         },
         {
-          "title": "What Would You Build Next?",
-          "description": "If you had another semester, what agent would you build? What tools would you add?"
+          "title": "Try it yourself",
+          "description": "Type one message the builder didn't write. Ordinary, odd, or a little sneaky."
         },
         {
-          "title": "Career Application",
-          "description": "How will you use agent-building skills in your career? What would you put on your resume?"
+          "title": "Ask, then vote",
+          "description": "One question, then four scores on your phone: works, real, trust, compelling."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "icon": "award",
+      "title": "Spotlight",
+      "description": "The last 12 minutes of each day:",
+      "steps": [
+        {
+          "title": "The top three by vote",
+          "description": "Three minutes each on the big screen."
+        },
+        {
+          "title": "Show the failure too",
+          "description": "The problem, the agent running, and the test it still fails."
+        },
+        {
+          "title": "The room asks",
+          "description": "Everyone has already tried these agents, so the questions are real."
         }
       ]
     }
   ],
   "takeaways": [
     {
-      "icon": "award",
-      "text": "<strong>You shipped a product.</strong> Not a homework assignment. Not a tutorial. A real agent that solves a real problem, with tests proving it works and a business case explaining why it matters."
-    },
-    {
-      "icon": "brain",
-      "text": "<strong>The code was always simple.</strong> The agent loop is ~50 lines. ReAct is a system prompt. RAG is search + context. The hard part was always the THINKING — choosing the right pattern for the right problem."
-    },
-    {
-      "icon": "trending-up",
-      "text": "<strong>You're entering at the right time.</strong> AI agents are going from research demos to enterprise products right now. The skills you built this semester are exactly what companies are hiring for."
-    },
-    {
       "icon": "users",
-      "text": "<strong>Keep building.</strong> The frameworks will change. The models will improve. But the patterns — ReAct, RAG, multi-agent, guardrails, evaluation — those are durable. You now speak the language."
+      "text": "<strong>A demo you can hand over is a different thing from a demo you perform.</strong> Anyone can rehearse three inputs. You let twenty strangers type whatever they wanted."
+    },
+    {
+      "icon": "check-circle",
+      "text": "<strong>Simple and finished beat big and broken,</strong> and you saw it all afternoon. The agents that held up were the small ones that did one thing properly."
+    },
+    {
+      "icon": "eye",
+      "text": "<strong>The failure you name yourself costs you nothing.</strong> The one a visitor finds costs you the room's trust. That is why you write the test first."
+    },
+    {
+      "icon": "rocket",
+      "text": "<strong>You built a working agent this semester,</strong> with a tool, a guardrail and tests, for a real person. The frameworks will change. The habits you built here will not."
     }
   ],
   "homework": [
     {
-      "label": "Submit:",
-      "text": "Final project deliverables: Colab notebook (agent + test suite), evaluation results document, and business case slide or write-up."
+      "label": "Final Project · due Wed Dec 9, 11:59 PM:",
+      "text": "Your notebook and 1-page brief on Canvas. Put what happened at the fair into the \"Test results\" paragraph: what visitors typed, what broke, what you'd fix."
     },
     {
-      "label": "Reflect:",
-      "text": "Write a 1-page personal reflection: What did you learn? What surprised you? How will you use these skills? What would you do differently?"
+      "label": "Before you present:",
+      "text": "Laptop charged, notebook already running, your HW #11 recording open in a tab in case the Wi-Fi isn't cooperating."
+    },
+    {
+      "label": "After the fair:",
+      "text": "Keep the notebook somewhere you'll find it again. It's the first thing you can show someone who asks what you can build."
     }
   ]
 }

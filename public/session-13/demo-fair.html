@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Demo Fair · Session 13 | ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg:#0a0e1a; --card:#141929; --line:rgba(0,229,255,.18); --cyan:#00e5ff; --magenta:#ff006e; --yellow:#ffd600; --green:#00e676; --purple:#b388ff; --text:#e8ecf4; --dim:#8892a8; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.45; -webkit-tap-highlight-color: transparent;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px); background-size: 36px 36px; }
+.wrap { max-width: 560px; margin: 0 auto; min-height: 100%; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -.02em; line-height: 1.15; }
+h2 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: -.01em; line-height: 1.2; }
+.grad { background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: .6rem; }
+p { color: var(--dim); font-size: 1.02rem; } p strong, li strong, .item b { color: var(--text); }
+.screen { display: none; flex: 1; flex-direction: column; } .screen.on { display: flex; }
+.btn { appearance: none; border: 0; border-radius: 16px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.1rem; padding: 1rem; cursor: pointer; color: #06121a; width: 100%; }
+.btn:active { transform: scale(.98); }
+.btn.go { background: linear-gradient(135deg, var(--cyan), #7cf); }
+.btn.ghost { background: transparent; color: var(--dim); border: 1px dashed #56628a; font-size: .95rem; font-weight: 600; }
+.btn[disabled] { opacity: .45; }
+input, textarea { width: 100%; background: var(--card); border: 1.5px solid #39425f; border-radius: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 1.05rem; padding: .85rem .9rem; }
+input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+label { display: block; font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: .9rem 0 .35rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.seg button { background: var(--card); border: 1.5px solid #39425f; color: var(--dim); border-radius: 14px; padding: .8rem; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.seg button.on { border-color: var(--cyan); background: rgba(0,229,255,.12); color: var(--text); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+.list { display: flex; flex-direction: column; gap: .55rem; margin: .7rem 0; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; font-size: .96rem; color: var(--dim); text-align: left; width: 100%; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.item.done { border-color: rgba(0,230,118,.5); }
+.item .nm { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+.item .tag { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .08em; color: var(--dim); }
+.item .sent { display: block; margin-top: .2rem; font-size: .92rem; }
+.q { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.08rem; color: var(--text); margin-bottom: .1rem; }
+.hint { font-size: .86rem; color: var(--dim); }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin: .45rem 0 .2rem; }
+.scale button { background: var(--card); border: 1.5px solid #39425f; color: var(--dim); border-radius: 12px; padding: .75rem 0; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.scale button.on { border-color: var(--cyan); background: rgba(0,229,255,.16); color: var(--text); }
+.ends { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .05em; color: #6c7795; text-transform: uppercase; }
+.block { margin: 1rem 0; }
+.top { display: flex; justify-content: space-between; align-items: baseline; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--dim); margin-bottom: .5rem; }
+.top b { color: var(--text); }
+.err { background: rgba(255,0,110,.12); border: 1px solid rgba(255,0,110,.5); color: #ffd2e4; border-radius: 12px; padding: .7rem .85rem; font-size: .93rem; margin: .7rem 0; display: none; }
+.err.on { display: block; }
+.ok { color: var(--green); }
+.foot { margin-top: auto; padding-top: 1rem; font-size: .84rem; color: #6c7795; text-align: center; }
+.stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .7rem 0; }
+.stat div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .3rem; text-align: center; }
+.stat b { display: block; font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.stat span { font-size: .68rem; color: var(--dim); }
+.big { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1.1; margin: .3rem 0; }
+@media (min-width: 900px) { .wrap { max-width: 680px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- JOIN -->
+  <section class="screen on" id="s-join">
+    <div style="margin-top:8vh">
+      <div class="kicker">ISOM 260 · Session 13</div>
+      <h1>The Demo <span class="grad">Fair.</span> 🎪</h1>
+      <p style="margin-top:.6rem">Type the fair code from the board.</p>
+      <label for="code">Fair code</label>
+      <input id="code" class="mono" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="font-size:1.6rem;letter-spacing:.3em;text-align:center">
+      <label for="who">Your name</label>
+      <input id="who" autocomplete="off" placeholder="Maya R" maxlength="40">
+      <div class="err" id="e-join"></div>
+      <button class="btn go" id="b-join" style="margin-top:1rem">Enter the fair</button>
+      <p class="hint" style="margin-top:.9rem">First name and last initial. Nothing else is stored.</p>
+    </div>
+    <div class="foot">ISOM 260 · AI for Business</div>
+  </section>
+
+  <!-- ROLE -->
+  <section class="screen" id="s-role">
+    <div class="top"><span id="role-day"></span><b id="role-who"></b></div>
+    <div style="margin-top:4vh">
+      <h2>What are you doing <span class="grad">right now?</span></h2>
+      <p style="margin-top:.5rem">You will switch when the waves change. Come back here any time.</p>
+      <div class="block">
+        <button class="btn go" id="b-visit" style="margin-bottom:.7rem">🚶 I'm visiting · vote on agents</button>
+        <button class="btn ghost" id="b-present">🖥️ I'm presenting · set up my station</button>
+      </div>
+    </div>
+    <div class="foot">Visit, try, ask, vote. That's the whole job.</div>
+  </section>
+
+  <!-- PRESENT -->
+  <section class="screen" id="s-present">
+    <div class="top"><span>🖥️ Your station</span><b id="pres-who"></b></div>
+    <h2>Set up your <span class="grad">station.</span></h2>
+    <label>Which wave are you in?</label>
+    <div class="seg" id="wave">
+      <button data-w="A">Wave A</button>
+      <button data-w="B">Wave B</button>
+    </div>
+    <label for="sentence">Your first sentence</label>
+    <textarea id="sentence" rows="3" maxlength="240" placeholder="The problem, and whose it is. Not &quot;my agent uses Gemini.&quot;"></textarea>
+    <p class="hint" style="margin-top:.35rem">Visitors see this when they pick your station.</p>
+    <div class="err" id="e-present"></div>
+    <button class="btn go" id="b-save" style="margin-top:1rem">Open my station</button>
+    <div id="my-votes" style="margin-top:1.2rem"></div>
+    <button class="btn ghost" id="b-back1" style="margin-top:.8rem">← Back</button>
+  </section>
+
+  <!-- STATION LIST -->
+  <section class="screen" id="s-list">
+    <div class="top"><span id="list-day"></span><b><span id="list-count">0</span> voted</b></div>
+    <h2>Pick the station <span class="grad">you're at.</span></h2>
+    <p style="margin-top:.4rem" class="hint">Watch it run, then type one message they didn't write. Then vote.</p>
+    <div class="list" id="stations"></div>
+    <button class="btn ghost" id="b-refresh">↻ Refresh</button>
+    <button class="btn ghost" id="b-back2" style="margin-top:.6rem">← Back</button>
+  </section>
+
+  <!-- VOTE -->
+  <section class="screen" id="s-vote">
+    <div class="top"><span>Voting on</span><b id="vote-name"></b></div>
+    <div class="card" id="vote-sentence" style="margin-bottom:.4rem"></div>
+
+    <div class="block">
+      <div class="q">Does it work?</div>
+      <div class="hint">It ran, and it answered your message.</div>
+      <div class="scale" data-k="works"></div>
+      <div class="ends"><span>no</span><span>yes</span></div>
+    </div>
+    <div class="block">
+      <div class="q">Is the problem real?</div>
+      <div class="hint">A real person has this problem.</div>
+      <div class="scale" data-k="real"></div>
+      <div class="ends"><span>made up</span><span>real</span></div>
+    </div>
+    <div class="block">
+      <div class="q">Would you trust it?</div>
+      <div class="hint">After you tried it yourself.</div>
+      <div class="scale" data-k="trust"></div>
+      <div class="ends"><span>no</span><span>yes</span></div>
+    </div>
+    <div class="block">
+      <div class="q">Is the demo compelling?</div>
+      <div class="hint">You would tell a friend about it.</div>
+      <div class="scale" data-k="compelling"></div>
+      <div class="ends"><span>no</span><span>yes</span></div>
+    </div>
+    <label for="question">The one question you asked</label>
+    <textarea id="question" rows="2" maxlength="240" placeholder="Optional, but it's the part they'll remember."></textarea>
+    <div class="err" id="e-vote"></div>
+    <button class="btn go" id="b-vote" style="margin-top:1rem">Submit my vote</button>
+    <button class="btn ghost" id="b-back3" style="margin-top:.6rem">← Back to the stations</button>
+  </section>
+
+  <!-- THANKS -->
+  <section class="screen" id="s-thanks">
+    <div style="margin-top:8vh;text-align:center">
+      <div class="big ok">✓</div>
+      <h2>Vote counted.</h2>
+      <p style="margin-top:.5rem">You've voted on <b id="n-voted" style="color:var(--text)">0</b> <span id="n-word">stations</span> today.</p>
+      <button class="btn go" id="b-next" style="margin-top:1.4rem">Next station →</button>
+    </div>
+    <div class="foot">Move when the chime sounds.</div>
+  </section>
+
+</div>
+<script>
+(function () {
+  const FN = "https://nviixixjwvlttylyrzkd.supabase.co/functions/v1/demo-fair";
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem("df_" + k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem("df_" + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  let state = { code: "", who: "", day: "", label: "", voter: store.get("voter") || "", station: null, token: null, scores: {}, picked: null, voted: 0 };
+  if (!state.voter) { state.voter = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); store.set("voter", state.voter); }
+
+  function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); }
+  function err(id, msg) { const e = $(id); e.textContent = msg || ""; e.classList.toggle("on", !!msg); }
+  async function call(body) {
+    const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({ error: "The fair isn't answering. Try again." }));
+    if (!r.ok) throw new Error(j.error || "Something went wrong.");
+    return j;
+  }
+  const busy = (btn, on, label) => { btn.disabled = on; btn.textContent = on ? "…" : label; };
+
+  // ---- join
+  $("b-join").onclick = async () => {
+    const code = $("code").value.trim().toUpperCase(), who = $("who").value.trim();
+    if (!code) return err("e-join", "Type the fair code from the board.");
+    if (who.length < 2) return err("e-join", "Your first name and last initial, like Maya R.");
+    err("e-join", ""); busy($("b-join"), true);
+    try {
+      const d = await call({ action: "join", code });
+      state = { ...state, code, who, day: d.day, label: d.label };
+      store.set("session", { code, who });
+      $("role-day").textContent = d.label; $("role-who").textContent = who;
+      $("pres-who").textContent = who; $("list-day").textContent = d.label;
+      show("s-role");
+    } catch (e) { err("e-join", e.message); }
+    busy($("b-join"), false, "Enter the fair");
+  };
+
+  // ---- role
+  $("b-visit").onclick = () => loadStations();
+  $("b-present").onclick = () => {
+    const mine = store.get("station");
+    if (mine && mine.code === state.code) { state.station = mine.id; state.token = mine.token; $("sentence").value = mine.sentence || ""; setWave(mine.wave); myVotes(); }
+    show("s-present");
+  };
+  $("b-back1").onclick = () => show("s-role");
+  $("b-back2").onclick = () => show("s-role");
+  $("b-back3").onclick = () => loadStations();
+
+  // ---- present
+  let wave = null;
+  function setWave(w) { wave = w; document.querySelectorAll("#wave button").forEach((b) => b.classList.toggle("on", b.dataset.w === w)); }
+  document.querySelectorAll("#wave button").forEach((b) => (b.onclick = () => setWave(b.dataset.w)));
+  $("b-save").onclick = async () => {
+    const sentence = $("sentence").value.trim();
+    if (!wave) return err("e-present", "Pick your wave: A or B.");
+    if (sentence.length < 10) return err("e-present", "Write your first sentence: the problem, and whose it is.");
+    err("e-present", ""); busy($("b-save"), true);
+    try {
+      const r = await call({ action: "register", code: state.code, name: state.who, wave, sentence });
+      state.station = r.id; state.token = r.token;
+      store.set("station", { code: state.code, id: r.id, token: r.token, wave, sentence });
+      await myVotes();
+    } catch (e) { err("e-present", e.message); }
+    busy($("b-save"), false, "Update my station");
+  };
+  async function myVotes() {
+    if (!state.station) return;
+    try {
+      const r = await call({ action: "mine", code: state.code, station_id: state.station, token: state.token });
+      const v = r.votes, n = v.length;
+      const avg = (k) => (n ? (v.reduce((a, x) => a + x[k], 0) / n).toFixed(1) : "–");
+      const qs = v.filter((x) => x.question).map((x) => `<div class="item">${esc(x.question)}</div>`).join("");
+      $("my-votes").innerHTML = `<div class="top"><span>Your station is open</span><b>${n} vote${n === 1 ? "" : "s"}</b></div>
+        <div class="stat"><div><b>${avg("works")}</b><span>works</span></div><div><b>${avg("real")}</b><span>real</span></div>
+        <div><b>${avg("trust")}</b><span>trust</span></div><div><b>${avg("compelling")}</b><span>compelling</span></div></div>
+        ${qs ? `<div class="top" style="margin-top:.6rem"><span>Questions you were asked</span></div><div class="list">${qs}</div>` : ""}`;
+      $("b-save").textContent = "Update my station";
+    } catch (e) { err("e-present", e.message); }
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---- stations
+  async function loadStations() {
+    show("s-list");
+    $("stations").innerHTML = `<div class="item">Loading…</div>`;
+    try {
+      const d = await call({ action: "join", code: state.code });
+      const done = store.get("done_" + state.code) || [];
+      $("list-count").textContent = done.length;
+      if (!d.stations.length) { $("stations").innerHTML = `<div class="item">No stations yet. They appear as presenters set up.</div>`; return; }
+      $("stations").innerHTML = d.stations.map((s) => `
+        <button class="item ${done.includes(s.id) ? "done" : ""}" data-id="${s.id}" data-name="${esc(s.name)}" data-sent="${esc(s.sentence)}">
+          <span class="nm">${esc(s.name)} <span class="tag">wave ${s.wave}${done.includes(s.id) ? " · voted ✓" : ""}</span></span>
+          <span class="sent">${esc(s.sentence) || "<i>no sentence yet</i>"}</span>
+        </button>`).join("");
+      document.querySelectorAll("#stations .item").forEach((b) => (b.onclick = () => openVote(b.dataset)));
+    } catch (e) { $("stations").innerHTML = `<div class="item">${esc(e.message)}</div>`; }
+  }
+  $("b-refresh").onclick = loadStations;
+
+  // ---- vote
+  document.querySelectorAll(".scale").forEach((row) => {
+    row.innerHTML = [1, 2, 3, 4, 5].map((n) => `<button data-n="${n}">${n}</button>`).join("");
+    row.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+      state.scores[row.dataset.k] = +b.dataset.n; err("e-vote", "");
+      row.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  });
+  function openVote(d) {
+    state.picked = +d.id; state.scores = {};
+    document.querySelectorAll(".scale button").forEach((b) => b.classList.remove("on"));
+    $("question").value = ""; err("e-vote", "");
+    $("vote-name").textContent = d.name;
+    $("vote-sentence").textContent = d.sent || "No sentence yet.";
+    show("s-vote");
+  }
+  $("b-vote").onclick = async () => {
+    const need = ["works", "real", "trust", "compelling"].filter((k) => !state.scores[k]);
+    if (need.length) return err("e-vote", "Answer all four, 1 to 5.");
+    err("e-vote", ""); busy($("b-vote"), true);
+    try {
+      const r = await call({ action: "vote", code: state.code, station_id: state.picked, voter: state.voter, voter_name: state.who,
+        ...state.scores, question: $("question").value.trim() });
+      const done = store.get("done_" + state.code) || [];
+      if (!done.includes(state.picked)) { done.push(state.picked); store.set("done_" + state.code, done); }
+      $("n-voted").textContent = r.voted; $("n-word").textContent = r.voted === 1 ? "station" : "stations";
+      show("s-thanks");
+    } catch (e) { err("e-vote", e.message); }
+    busy($("b-vote"), false, "Submit my vote");
+  };
+  $("b-next").onclick = loadStations;
+
+  // ---- resume
+  const prev = store.get("session");
+  if (prev && prev.code) { $("code").value = prev.code; $("who").value = prev.who || ""; }
+})();
+</script>
+</body>
+</html>

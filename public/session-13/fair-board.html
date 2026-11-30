@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair Board · Session 13 | ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg:#0a0e1a; --card:#141929; --line:rgba(0,229,255,.18); --cyan:#00e5ff; --magenta:#ff006e; --yellow:#ffd600; --green:#00e676; --purple:#b388ff; --text:#e8ecf4; --dim:#8892a8; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.45; min-height: 100vh;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px); background-size: 42px 42px; padding: 1.4rem; }
+.wrap { max-width: 1250px; margin: 0 auto; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.1rem; letter-spacing: -.02em; }
+.grad { background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+.gate { max-width: 420px; margin: 12vh auto; }
+input { width: 100%; background: var(--card); border: 1.5px solid #39425f; border-radius: 14px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; padding: .85rem .9rem; text-align: center; letter-spacing: .25em; }
+input:focus { outline: none; border-color: var(--cyan); }
+.btn { appearance: none; border: 0; border-radius: 14px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1rem; padding: .85rem 1.2rem; cursor: pointer; color: #06121a; background: linear-gradient(135deg, var(--cyan), #7cf); }
+.btn.ghost { background: transparent; color: var(--dim); border: 1px dashed #56628a; font-weight: 600; }
+.btn.warm { background: var(--yellow); }
+.bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.pill { font-family: 'JetBrains Mono', monospace; font-size: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; color: var(--dim); }
+.pill b { color: var(--text); }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: start; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.1rem; }
+.panel h2 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: .6rem; display: flex; justify-content: space-between; align-items: baseline; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .5rem .4rem; border-bottom: 1px solid rgba(255,255,255,.07); text-align: left; }
+th { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--dim); }
+td:not(:first-child), th:not(:first-child) { text-align: center; }
+tr.top3 td { background: rgba(0,229,255,.07); }
+tr.top3 td:first-child { font-weight: 800; }
+.rank { font-family: 'JetBrains Mono', monospace; color: var(--dim); }
+.nm { font-family: 'Sora', sans-serif; font-weight: 700; }
+.sent { display: block; font-size: .83rem; color: var(--dim); max-width: 460px; }
+.tot { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--cyan); }
+.q { font-size: .9rem; color: var(--dim); border-left: 2px solid rgba(0,229,255,.4); padding-left: .6rem; margin-bottom: .55rem; }
+.q b { color: var(--text); }
+.who { display: flex; justify-content: space-between; font-size: .9rem; padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.who span { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: .82rem; white-space: nowrap; }
+.who { gap: .6rem; } .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lo { color: var(--magenta); }
+.err { background: rgba(255,0,110,.12); border: 1px solid rgba(255,0,110,.5); color: #ffd2e4; border-radius: 12px; padding: .7rem .85rem; font-size: .93rem; margin-top: .7rem; display: none; }
+.err.on { display: block; }
+.empty { color: var(--dim); font-size: .95rem; padding: .6rem 0; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="gate" id="gate">
+    <div class="kicker">ISOM 260 · Session 13</div>
+    <h1>Fair <span class="grad">Board</span></h1>
+    <p style="color:var(--dim);margin:.6rem 0 1rem">Instructor view. Type your admin code.</p>
+    <input id="admin" placeholder="ADMIN" autocapitalize="characters" autocomplete="off">
+    <div class="err" id="err"></div>
+    <button class="btn" id="go" style="width:100%;margin-top:.9rem">Open the board</button>
+  </div>
+
+  <div id="board" style="display:none">
+    <div class="bar">
+      <div>
+        <div class="kicker" id="day-label"></div>
+        <h1>Fair <span class="grad">Board</span></h1>
+      </div>
+      <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+        <span class="pill">fair code <b id="fair-code"></b></span>
+        <span class="pill"><b id="n-stations">0</b> stations · <b id="n-votes">0</b> votes</span>
+        <select id="pick-day" class="pill mono" style="background:var(--card);color:var(--text);border:1px solid var(--line)"></select>
+        <button class="btn warm" id="toggle">Close voting</button>
+        <button class="btn ghost" id="refresh">↻</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Standings <span class="kicker" id="auto">auto-refresh 20s</span></h2>
+        <table>
+          <thead><tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>demo</th><th>total</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:1rem">
+          <h2>Who has voted <span class="kicker">for participation</span></h2>
+          <div id="voters"></div>
+        </div>
+        <div class="panel">
+          <h2>Questions asked</h2>
+          <div id="questions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+(function () {
+  const FN = "https://nviixixjwvlttylyrzkd.supabase.co/functions/v1/demo-fair";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let admin = "", day = "", open = true, timer = null;
+
+  async function call(body) {
+    const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({ error: "The fair isn't answering." }));
+    if (!r.ok) throw new Error(j.error || "Something went wrong.");
+    return j;
+  }
+  function err(m) { const e = $("err"); e.textContent = m || ""; e.classList.toggle("on", !!m); }
+
+  $("go").onclick = async () => {
+    admin = $("admin").value.trim().toUpperCase();
+    if (!admin) return err("Type your admin code.");
+    err(""); $("go").disabled = true;
+    try {
+      await load();
+      $("gate").style.display = "none"; $("board").style.display = "";
+      try { sessionStorage.setItem("fair_admin", admin); } catch (e) {}
+      timer = setInterval(() => load().catch(() => {}), 20000);
+    } catch (e) { err(e.message); }
+    $("go").disabled = false;
+  };
+  $("refresh").onclick = () => load().catch((e) => alert(e.message));
+  $("pick-day").onchange = () => { day = $("pick-day").value; load().catch((e) => alert(e.message)); };
+  $("toggle").onclick = async () => {
+    await call({ action: "open", admin, day, open: !open });
+    load();
+  };
+
+  async function load() {
+    const d = await call({ action: "board", admin, day });
+    day = (d.day || "").slice(0, 10); open = d.open;
+    $("day-label").textContent = d.label;
+    $("fair-code").textContent = d.code;
+    $("toggle").textContent = open ? "Close voting" : "Open voting";
+    $("toggle").style.background = open ? "" : "var(--green)";
+
+    if ($("pick-day").options.length !== d.days.length) {
+      $("pick-day").innerHTML = d.days.map((x) => `<option value="${x.day.slice(0, 10)}">${esc(x.label)}</option>`).join("");
+    }
+    $("pick-day").value = day;
+
+    const st = d.stations;
+    $("n-stations").textContent = st.length;
+    $("n-votes").textContent = st.reduce((a, s) => a + s.votes, 0);
+    $("rows").innerHTML = st.length ? st.map((s, i) => `
+      <tr class="${i < 3 && s.votes ? "top3" : ""}">
+        <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
+        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
+        <td class="tot">${s.total ?? "–"}</td>
+      </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
+
+    $("voters").innerHTML = d.voters.length ? d.voters.map((v) => `
+      <div class="who"><b>${esc(v.name) || "(no name)"}</b><span class="${v.stations < 4 ? "lo" : ""}">${v.stations} voted · ${v.questions} q</span></div>`).join("")
+      : `<div class="empty">Nobody has voted yet.</div>`;
+
+    $("questions").innerHTML = d.questions.length ? d.questions.map((q) => `
+      <div class="q"><b>${esc(q.station)}</b> · ${esc(q.asked_by) || "someone"}<br>${esc(q.question)}</div>`).join("")
+      : `<div class="empty">No questions yet.</div>`;
+  }
+
+  try { const a = sessionStorage.getItem("fair_admin"); if (a) $("admin").value = a; } catch (e) {}
+})();
+</script>
+</body>
+</html>
