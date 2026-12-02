@@ -73,14 +73,16 @@
     <p><span class="hl">You are on an Intel MacBook, so LM Studio will not install for you.</span> It does not matter - the demo is better without it, and it splits into two parts that each run on your own machine.</p>
     <table>
         <tr><td class="t">Part 1<br><span class="sub">~4 min</span></td><td><b>The library.</b> Open <span class="mono" style="display:inline;padding:0.1rem 0.3rem">huggingface.co</span> on the projector and search <b>gemma 4</b>. Click into a GGUF repo. Show the <b>file list</b>: the quantizations, the sizes, the download count, the Apache-2.0 badge. Nothing to install, and it is the real thing rather than an app's search box claiming to be it</td></tr>
-        <tr><td class="t">Part 2<br><span class="sub">~4 min</span></td><td><b>The proof.</b> <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama run gemma4:e2b</span> in your Terminal, model already pulled. Ask it something short. <b>Then turn off Wi-Fi and ask again.</b> Ollama runs on Intel Macs on the CPU alone - slow, and the slowness is the lesson</td></tr>
+        <tr><td class="t">Part 2<br><span class="sub">~2 min</span></td><td><b>The tiny one.</b> <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama run gemma3:270m</span> &mdash; a <b>292 MB</b> download that answers <i>fast</i> even on your CPU. Ask it something. It will be visibly dim. <b>That is the point:</b> 270M parameters, and only ~100M of them do the thinking &mdash; the other 170M are the vocabulary lookup table</td></tr>
+        <tr><td class="t">Part 3<br><span class="sub">~3 min</span></td><td><b>The real one, and the proof.</b> <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama run gemma4:e2b</span> &mdash; same question. Slower, and obviously better. <b>Then turn off Wi-Fi and ask again.</b> Slowness is the lesson, not a defect</td></tr>
     </table>
     <p class="sub">This is honestly the better version. Showing huggingface.co makes the point more plainly than pointing at a search box and asserting it is Hugging Face - and the airplane-mode moment happens on the laptop in the room, not on a machine at home over Tailscale.</p>
+    <div class="mono" style="white-space:normal"><b>Why two models:</b> running 270M beside E2B turns "smaller is worse" from a claim into something they watch happen, in about ninety seconds. And the 292 MB one is fast on your Intel CPU, so the block opens with something lively instead of a progress bar. If the room is running late, <b>cut Part 3's second half and keep the airplane mode</b> - never cut airplane mode.</div>
 
     <h2>&#9888;&#65039; Do this before you leave the house</h2>
     <ul>
-        <li class="cut"><b>Install Ollama from ollama.com and run <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama pull gemma4:e2b</span>.</b> About 3 GB. Do not do this on campus Wi-Fi at 12:25</li>
-        <li><b>Test it, and time it.</b> Ask a short question, then turn Wi-Fi off and ask another. Find out how slow is slow on your machine before 27 people are watching. Keep the prompt short in class</li>
+        <li class="cut"><b>Install Ollama from ollama.com, then pull both:</b><br><span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama pull gemma3:270m</span> (292 MB) and <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama pull gemma4:e2b</span> (~3 GB). Not on campus Wi-Fi at 12:25</li>
+        <li><b>Test both, and time them.</b> Same question to each, then Wi-Fi off. Find out how slow E2B is on your machine before 27 people are watching, and pick your in-class prompt to suit. <b>Write the prompt down</b> so you type it identically twice</li>
         <li><b>If it is unbearable or will not install:</b> screen-record 30 seconds of it on the <b>M4 Mac mini</b> over Tailscale this morning and play that instead. Say out loud it is your Mac mini with the Wi-Fi off. Still true, still lands</li>
         <li>Have <span class="mono" style="display:inline;padding:0.1rem 0.3rem">huggingface.co</span> open in a tab either way - Part 1 needs nothing but a browser</li>
     </ul>
@@ -125,6 +127,8 @@
         <li>"A stranger sits down at your laptop Monday. Everything today is practice for that."</li>
         <li>"This search box is Hugging Face."</li>
         <li>"No key. No bill. Nobody can switch it off. Slower and dumber, and entirely yours."</li>
+        <li>"That one is 292 megabytes. It fits on a phone from 2015."</li>
+        <li>"Same question, both of them. You just watched what a few gigabytes buys."</li>
     </ul>
 </div>
 
