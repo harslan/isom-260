@@ -80,7 +80,7 @@ tr.top3 td:first-child { font-weight: 800; }
       <div class="panel">
         <h2>Standings <span class="kicker" id="auto">auto-refresh 20s</span></h2>
         <table>
-          <thead><tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>demo</th><th>total</th></tr></thead>
+          <thead><tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>helped</th><th>total</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -151,7 +151,7 @@ tr.top3 td:first-child { font-weight: 800; }
     $("rows").innerHTML = st.length ? st.map((s, i) => `
       <tr class="${i < 3 && s.votes ? "top3" : ""}">
         <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
-        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.helped you ?? "–"}</td>
+        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
         <td class="tot">${s.total ?? "–"}</td>
       </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
 
