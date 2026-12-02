@@ -146,8 +146,20 @@
     },
     {
       "time": "Wed Dec 2 · 12:30 PM",
+      "title": "💰 Cold Open: $12,930,300,000",
+      "duration": "5 minutes",
+      "description": "Nvidia agreed to buy Hugging Face. The models on it are free. So what did they buy?",
+      "bulletPoints": [
+        "Three million models, eighteen million developers, and every model free to download",
+        "The question goes up now and stays unanswered until 1:23 - think about it while you present",
+        "Nothing to install, nothing to read. Just the question"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 12:35 PM",
       "title": "What a Good Demo Looks Like",
-      "duration": "6 minutes",
+      "duration": "5 minutes",
       "description": "Five minutes at your station, the way the Demo Fair works.",
       "bulletPoints": [
         "Your first sentence: the problem, and whose it is. Not \"my agent uses Gemini\"",
@@ -157,9 +169,9 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 12:36 PM",
+      "time": "Wed Dec 2 · 12:40 PM",
       "title": "✍️ Your First Sentence",
-      "duration": "5 minutes",
+      "duration": "3 minutes",
       "description": "Write it, then say it to your neighbor.",
       "bulletPoints": [
         "The problem, and whose it is",
@@ -168,21 +180,23 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 12:41 PM",
-      "title": "🎤 Dry Run Rounds",
-      "duration": "30 minutes",
-      "description": "Groups of three or four. Everyone demos once.",
+      "time": "Wed Dec 2 · 12:43 PM",
+      "title": "🎤 Dry Run Rounds - with roles",
+      "duration": "24 minutes",
+      "description": "Five minutes each, timer on. The difference from a normal dry run: when you are not presenting you are the Skeptic, the CFO, or the Customer, and you rotate.",
       "bulletPoints": [
-        "5 minutes each, timer on: first sentence, run it once, then hand your group the keyboard",
-        "Listeners: write down the one question you'd ask from the audience. Those are the questions you'll get",
-        "Each demo gets one 🟢 keep and one 🔧 fix"
+        "🔎 The Skeptic: break it. Ask the question they cannot answer, type something weird into it",
+        "💰 The CFO: what does one run cost? What about a thousand users? What happens when the free tier ends?",
+        "👤 The Customer: would you actually use this, honestly - and what would have to change for you to say yes?",
+        "After each round: one 🟢 keep and one 🔧 fix, written down and handed over",
+        "Those three roles are not made up. They come back at the end of class"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:11 PM",
+      "time": "Wed Dec 2 · 1:07 PM",
       "title": "🎬 Record Your 60 Seconds",
-      "duration": "12 minutes",
+      "duration": "10 minutes",
       "description": "This is HW #11. Do it here, while your agent is running.",
       "bulletPoints": [
         "A 60-second screen recording (QuickTime, Loom, your phone) or three screenshots in order: the input, the agent working, the result",
@@ -192,37 +206,41 @@
       "isBreak": false
     },
     {
+      "time": "Wed Dec 2 · 1:17 PM",
+      "title": "🛫 Airplane Mode",
+      "duration": "6 minutes",
+      "description": "Two models running on a laptop in the room, then the wifi goes off.",
+      "bulletPoints": [
+        "Gemma 3 270M answers fast and badly. Gemma 4 E2B answers slowly and well. Same question, and you watch what a few gigabytes buys",
+        "Then the wifi goes off and both keep answering",
+        "No key, no bill, no off switch - the opposite of everything else we used this semester",
+        "Want it on your own laptop? Every step is on the Run It On Your Own Laptop page. Download at home"
+      ],
+      "isBreak": false
+    },
+    {
       "time": "Wed Dec 2 · 1:23 PM",
-      "title": "Two on the Big Screen",
-      "duration": "5 minutes",
-      "description": "Two volunteers play their 60 seconds.",
+      "title": "💰 Follow the Money",
+      "duration": "15 minutes",
+      "description": "Back to the cold open. Why would Google, Meta and Alibaba spend a fortune training models and then give the weights away?",
       "bulletPoints": [
-        "The room asks the one question it would ask on Demo Day"
+        "If the model is free, something else becomes scarce. Name it - that is the whole discussion",
+        "Nvidia sells compute. Every free model has to run somewhere. They did not buy the models, they bought the front door",
+        "Read the licence as strategy: Gemma 3 shipped under Google's own terms, Gemma 4 is Apache 2.0 - loosened while Qwen and DeepSeek took share",
+        "Then the uncomfortable part: every one of your agents runs on Gemini, and so does everyone else's. Your moat is the problem you picked, the judgment you brought, and the workflow you fit into"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:28 PM",
-      "title": "🤗 Run One On Your Own Laptop",
-      "duration": "12 minutes",
-      "description": "A few of you asked. Here it is, with the wifi off.",
+      "time": "Wed Dec 2 · 1:38 PM",
+      "title": "The Memo You Would Write Next",
+      "duration": "7 minutes",
+      "description": "Naming what they just did, and what is due before Monday.",
       "bulletPoints": [
-        "Hugging Face is the public library where open models live. LM Studio is a free app that browses it and runs what you download",
-        "Gemma 4 E2B is a 3 GB download that reads text, images and audio. Apache 2.0, so you can use it commercially without asking anyone",
-        "Then airplane mode: no key, no bill, nobody able to switch it off. Everything else this semester needed somebody's permission",
-        "Do the download at home - the page has the steps. Get it running before Monday and bring it to the Fair"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "Wed Dec 2 · 1:40 PM",
-      "title": "See You on Demo Day",
-      "duration": "5 minutes",
-      "description": "Five days to go.",
-      "bulletPoints": [
-        "Reply to two classmates' runs with the one question you'd ask. HW #11 Demo Dry Run due Thu Dec 3",
-        "The Demo Fair: last names A–H Mon Dec 7, I–Z Wed Dec 9",
-        "Final Project due Wed Dec 9, 11:59 PM"
+        "Skeptic, CFO and Customer are three sections of a real document: a due-diligence memo on what to build a company on",
+        "Nobody teaches it yet, and companies need it now. You did all three today without being told that is what you were doing",
+        "Hold the weights and the vendor cannot walk away - that is why the wifi trick is a procurement strategy, not a party trick",
+        "HW #11 due Thu Dec 3. Demo Fair Mon Dec 7 (A-H) and Wed Dec 9 (I-Z). Final project Wed Dec 9"
       ],
       "isBreak": false
     }
@@ -421,10 +439,6 @@
   ],
   "takeaways": [
     {
-      "icon": "layout",
-      "text": "<strong>Working code is not a product until someone else can use it.</strong> Your notebook runs because you know the order to press things in. A front door is what turns that into something a stranger can try."
-    },
-    {
       "icon": "eye",
       "text": "<strong>A failed test, written down, beats a demo that hides it.</strong> Full credit is a real agent you understand, not a perfect one."
     },
@@ -438,7 +452,11 @@
     },
     {
       "icon": "globe",
-      "text": "<strong>Not all AI needs somebody's permission.</strong> Open weights on Hugging Face run on your own machine with no key, no bill and no off switch. Slower and less capable than the frontier - and entirely yours. Most companies will end up needing both kinds."
+      "text": "<strong>Not all AI needs somebody's permission.</strong> Open weights run on your own machine with no key, no bill and no off switch. Slower and less capable than the frontier - and nobody can take them away, which is why holding the weights is a procurement decision and not a hobby."
+    },
+    {
+      "icon": "trending-up",
+      "text": "<strong>If the model is free, your moat is never the model.</strong> Google, Meta and Alibaba give away work that cost a fortune because it makes what they sell more valuable - and Nvidia paid $12.93 billion for the front door rather than the goods. What you defend is the problem you chose, the judgment you added, and the workflow you fit into."
     }
   ],
   "homework": [
