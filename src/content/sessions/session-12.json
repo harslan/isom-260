@@ -208,7 +208,7 @@
       "description": "A few of you asked. Here it is, with the wifi off.",
       "bulletPoints": [
         "Hugging Face is the public library where open models live. LM Studio is a free app that browses it and runs what you download",
-        "Gemma 4 E2B is small enough for a laptop. Apache 2.0, so you can use it commercially without asking anyone",
+        "Gemma 4 E2B is a 3 GB download that reads text, images and audio. Apache 2.0, so you can use it commercially without asking anyone",
         "Then airplane mode: no key, no bill, nobody able to switch it off. Everything else this semester needed somebody's permission",
         "Do the download at home - the page has the steps. Get it running before Monday and bring it to the Fair"
       ],
@@ -258,7 +258,7 @@
     {
       "title": "🤗 Run It On Your Own Laptop",
       "url": "/session-12/run-it-local.html",
-      "description": "Asked for by students: install LM Studio, browse Hugging Face, download Gemma 4 E2B, and run a model with the wifi off. Do the download at home - it is a couple of gigabytes. Free, no account, no key.",
+      "description": "Asked for by students: install LM Studio, browse Hugging Face, download Gemma 4 E2B, and run a model with the wifi off. Do the download at home - the file is about 3 GB. Free, no account, no key. Check your Mac's chip first.",
       "icon": "download",
       "badge": "Optional",
       "badgeType": "tool",

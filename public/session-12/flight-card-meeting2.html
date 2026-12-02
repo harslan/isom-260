@@ -72,7 +72,7 @@
     <h2>&#129303; Run one on your own laptop · 1:28 · the student ask</h2>
     <p>A few of them asked to install a small model from Hugging Face. <span class="hl">This is a 12-minute show-and-tell, not an install lab.</span> 25 laptops pulling 2 GB over the room's Wi-Fi would take the network down and eat the period.</p>
     <ul>
-        <li><b>Do the install on your own Mac before class.</b> You are the demo. Ten minutes, mostly download</li>
+        <li><b>Do the install on your own Mac before class.</b> You are the demo. Ten minutes, mostly download. (Your Mac is Apple silicon, so this works)</li>
         <li>lmstudio.ai now leads with <b>Bionic</b>, a separate newer product with a paid tier. Go to <span class="mono" style="display:inline;padding:0.1rem 0.3rem">lmstudio.ai/download</span> and take <b>plain LM Studio</b>. Free for personal and work use</li>
         <li>Open the search tab and say it out loud: <i>"this search box is Hugging Face."</i> That is the lesson</li>
         <li>Load <b>Gemma 4 E2B</b>. Apache 2.0, so commercial use needs nobody's permission</li>
@@ -80,6 +80,18 @@
         <li>Point at the QR (slide 6). Tell them to download <b>at home</b> and bring it to the Fair</li>
     </ul>
     <p class="sub">The contrast to name: everything all semester needed a key, a pass, a budget you had to raise on Monday, a gateway that could say no. This needs none of it, and is slower and dumber. Most companies will need both.</p>
+
+    <h2>&#129303; If a student asks "why this one?"</h2>
+    <table>
+        <tr><td class="t">LM&nbsp;Studio</td><td><b>What we teach.</b> The only one with a full-window visual Hugging Face browser - that is the whole lesson. Free for work use. <span class="cut">Apple silicon or Windows only</span></td></tr>
+        <tr><td class="t">Ollama</td><td>The developer default, and it now has a GUI. But it pulls from <b>its own curated catalog</b>, not Hugging Face - getting an HF model needs a typed <span class="mono" style="display:inline;padding:0.1rem 0.3rem">hf.co/user/repo</span> command. Wrong shape for this lesson. <b>The only option left for an Intel Mac</b></td></tr>
+        <tr><td class="t">Jan</td><td>Open source (Apache 2.0), hub connected to Hugging Face, shows a Fits / May be slow / Won't fit pill per model. Was the Intel fallback - <b>dropped Intel in October</b>. Fine alternative on Apple silicon</td></tr>
+        <tr><td class="t">Llama</td><td>Released Nov 13 by the llama.cpp team <b>with Hugging Face themselves</b>. Free, MIT, 1 MB. But it is a menu-bar icon with no real window and chat opens in a browser tab - worse to watch, and Windows 11 only. Worth naming if someone asks what is most official</td></tr>
+    </table>
+    <p class="sub">If someone pushes on "is LM Studio the best": it is the best <i>for seeing the library</i>, which is what we are teaching. Ollama is what they would reach for later if they were wiring a model into code.</p>
+
+    <h2>&#9888;&#65039; The one that will bite</h2>
+    <p><span class="hl">Intel Macs cannot do this at all.</span> LM Studio checks the chip and refuses to install; Jan dropped Intel in October too. A student will double-click, get refused, and assume they broke something. <b>Say it from the front before they try:</b> Apple menu &rarr; About This Mac, and if it says Intel, go to Ollama instead and expect it to be slow. The page has this as its own card at the bottom. Windows students are all fine.</p>
 
     <h2>&#128194; What you open today</h2>
     <table>

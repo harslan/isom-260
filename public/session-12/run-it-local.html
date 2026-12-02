@@ -69,7 +69,7 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
   <h1>🤗 Run one on <span class="grad">your own laptop.</span></h1>
   <p>All semester your agents have needed something from somebody: an API key, a class pass, a budget I had to raise, a gateway that could say no. That is how most AI works, and it is why this course spent so long on who holds the key.</p>
   <p><strong>This is the other kind.</strong> A model that lives on your hard drive, answers with the wifi off, costs nothing per question, and cannot be switched off, metered, or logged by anyone. Forty minutes, mostly waiting for a download.</p>
-  <div class="noreport"><b>Do this on your own wifi, not in class.</b> The model is a couple of gigabytes. Twenty-five people downloading at once would take the classroom network down with it.</div>
+  <div class="noreport"><b>Do this on your own wifi, not in class.</b> The model file is about 3 GB. Twenty-five people downloading at once would take the classroom network down with it.</div>
 
   <div class="card hot">
     <h2><span class="n">1</span> Install LM Studio <span class="t">5 min</span></h2>
@@ -78,7 +78,8 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
     <div class="card warn" style="margin:.7rem 0 0">
       <p><b>⚠️ Get the right thing.</b> The site also pushes <b>Bionic</b>, a different, newer product with a paid tier. You want plain <b>LM Studio</b>. If a page asks you to create an account or pick a plan, back up - the app you want needs neither.</p>
     </div>
-    <p class="note" style="margin-top:.6rem">The download page shows the build for whatever computer you are on. Mac, Windows, either is fine. The app is free for personal <em>and</em> work use.</p>
+    <p class="note" style="margin-top:.6rem">The download page shows the build for whatever computer you are on. The app is free for personal <em>and</em> work use.</p>
+    <div class="noreport" style="margin-top:.7rem"><b>🍎 Older Mac? Check your chip first.</b> Apple menu → About This Mac. If it says <b>Intel</b>, LM Studio will refuse to install - it needs an Apple silicon chip (M1 or newer) and macOS 14+. That is not something you can fix, and it is not your fault. Jump to the bottom card for what to do instead. Windows is fine either way.</div>
   </div>
 
   <div class="card">
@@ -86,10 +87,11 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
     <p>Open the <strong>search</strong> or <strong>discover</strong> tab. That search box is <strong>Hugging Face</strong> - the public library where open models live. You are browsing the real thing, not a curated store.</p>
     <p>Search for <code>gemma 4</code>. Google released Gemma 4 in April 2026 in five sizes, from phone-sized to server-sized. You want a small one:</p>
     <table class="map">
-      <tr><td>8 GB RAM or less</td><td><strong>E2B</strong>, smallest quantization offered. This is most laptops</td></tr>
-      <tr><td>16 GB RAM</td><td><strong>E2B</strong> at a higher quality, or <strong>E4B</strong></td></tr>
-      <tr><td>32 GB+ or an M-series Pro/Max</td><td><strong>E4B</strong>, or try <strong>12B</strong> and watch it struggle</td></tr>
+      <tr><td>8 GB RAM</td><td><strong>E2B</strong> at <code>Q4_K_M</code>. It fits, but only just - close your other apps first</td></tr>
+      <tr><td>16 GB RAM</td><td><strong>E2B</strong> at <code>Q4_K_M</code> comfortably, or step up to <strong>E4B</strong></td></tr>
+      <tr><td>32 GB+ or an M-series Pro/Max</td><td><strong>E4B</strong>, or try <strong>12B</strong> and watch it work for its living</td></tr>
     </table>
+    <p class="note" style="margin-top:.6rem"><code>Q4_K_M</code> is the one to take: a <strong>3.1 GB</strong> download that needs about <strong>4.4 GB</strong> of memory while it runs.</p>
     <p class="note" style="margin-top:.6rem">Those letters and numbers next to each file - <code>Q4_K_M</code>, <code>Q8</code> - are <strong>quantization</strong>: the weights squeezed into fewer bits so they fit in your memory. Lower number, smaller file, slightly dumber model. A business decision, in a filename.</p>
     <div class="noreport"><b>Rule of thumb:</b> the file has to fit in your RAM with room left over for everything else. If the app warns you the model is too large for your machine, believe it and pick smaller.</div>
   </div>
@@ -98,6 +100,7 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
     <h2><span class="n">3</span> Talk to it <span class="t">2 min</span></h2>
     <p>Load the model, then type something. Try the same prompt you have been giving your final project agent.</p>
     <p>It will be slower than Gemini and it will know less. Notice what it still does well: the shape of an answer, following an instruction, writing something plausible. Then notice where it falls over.</p>
+    <p><strong>Then try dropping in a picture.</strong> E2B is a 5-billion-parameter model that reads text, images and audio, and holds 128,000 tokens of context - a model small enough for a phone, doing things that needed a data center two years ago.</p>
   </div>
 
   <div class="card hot">
@@ -120,11 +123,19 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
   <div class="card warn">
     <h2>⚠️ If it will not work</h2>
     <ul>
-      <li><b>Laptop too small, or no space.</b> Normal. A 2 GB download plus RAM headroom is a real ask. Watch someone else's on Demo Day</li>
+      <li><b>Laptop too small, or no space.</b> Normal. A 3 GB download plus memory headroom is a real ask. Watch someone else's on Demo Day</li>
       <li><b>It runs, but painfully slowly.</b> Also normal, and the lesson. This is what "local" costs today</li>
       <li><b>Chromebook or locked machine.</b> This one is not for you - nothing to fix, nothing missed</li>
       <li><b>It asks for an account or a plan.</b> Wrong product. Back up and look for plain LM Studio</li>
+      <li><b>Intel Mac.</b> See below - there is one path left, and it is not this one</li>
     </ul>
+  </div>
+
+  <div class="card">
+    <h2>🍎 If you have an Intel Mac</h2>
+    <p>Local AI has moved to Apple silicon and left Intel behind this year. LM Studio refuses to install, and Jan - the usual alternative - <strong>dropped Intel support in October</strong>. Neither is coming back.</p>
+    <p>One path still works: <strong>Ollama</strong>, at <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>. It runs on Intel Macs on the CPU alone, so expect it to be slow - but it will answer, and airplane mode will still prove the point.</p>
+    <p class="note">Fair warning: Ollama mostly pulls from its own catalog rather than browsing Hugging Face, so you get the model but not the tour of the library. You are not missing a grade. You are missing a nice-to-see.</p>
   </div>
 
   <p class="note" style="text-align:center;margin-top:1.4rem">Got it running? <strong>Bring it to Demo Day.</strong> Put it next to your agent and show somebody what runs with the wifi off.</p>
