@@ -133,9 +133,13 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); fo
 
   <div class="card">
     <h2>🍎 If you have an Intel Mac</h2>
-    <p>Local AI has moved to Apple silicon and left Intel behind this year. LM Studio refuses to install, and Jan - the usual alternative - <strong>dropped Intel support in October</strong>. Neither is coming back.</p>
-    <p>One path still works: <strong>Ollama</strong>, at <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>. It runs on Intel Macs on the CPU alone, so expect it to be slow - but it will answer, and airplane mode will still prove the point.</p>
-    <p class="note">Fair warning: Ollama mostly pulls from its own catalog rather than browsing Hugging Face, so you get the model but not the tour of the library. You are not missing a grade. You are missing a nice-to-see.</p>
+    <p>Local AI moved to Apple silicon this year and left Intel behind. LM Studio refuses to install, and Jan - the usual alternative - <strong>dropped Intel support in October</strong>. <em>Prof. Arslan is on an Intel MacBook too</em>, which is why the in-class demo is done the long way round.</p>
+    <p>You can still do all of it, in two pieces:</p>
+    <table class="map">
+      <tr><td><strong>The library</strong></td><td>Go to <a href="https://huggingface.co" target="_blank" rel="noopener">huggingface.co</a> and search <code>gemma 4</code>. Open a GGUF repo and look at the file list - the quantizations, the sizes, the licence, the download counts. This is the real library, not an app's view of it</td></tr>
+      <tr><td><strong>The model</strong></td><td>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, then in Terminal: <code>ollama run gemma4:e2b</code>. It runs on your CPU, so it is slow - but it answers, and airplane mode still proves the point</td></tr>
+    </table>
+    <p class="note" style="margin-top:.6rem">One Terminal command is the whole difference. If that is a wall, say so and watch someone else's at the Fair - this is an optional extra, not a grade.</p>
   </div>
 
   <p class="note" style="text-align:center;margin-top:1.4rem">Got it running? <strong>Bring it to Demo Day.</strong> Put it next to your agent and show somebody what runs with the wifi off.</p>

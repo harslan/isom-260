@@ -70,28 +70,28 @@
     </div>
 
     <h2>&#129303; Run one on your own laptop · 1:28 · the student ask</h2>
-    <p>A few of them asked to install a small model from Hugging Face. <span class="hl">This is a 12-minute show-and-tell, not an install lab.</span> 25 laptops pulling 2 GB over the room's Wi-Fi would take the network down and eat the period.</p>
-    <ul>
-        <li><b>Do the install on your own Mac before class.</b> You are the demo. Ten minutes, mostly download. (Your Mac is Apple silicon, so this works)</li>
-        <li>lmstudio.ai now leads with <b>Bionic</b>, a separate newer product with a paid tier. Go to <span class="mono" style="display:inline;padding:0.1rem 0.3rem">lmstudio.ai/download</span> and take <b>plain LM Studio</b>. Free for personal and work use</li>
-        <li>Open the search tab and say it out loud: <i>"this search box is Hugging Face."</i> That is the lesson</li>
-        <li>Load <b>Gemma 4 E2B</b>. Apache 2.0, so commercial use needs nobody's permission</li>
-        <li class="cut"><b>Then turn on airplane mode and keep typing.</b> That is the whole block. Let the room sit with it</li>
-        <li>Point at the QR (slide 6). Tell them to download <b>at home</b> and bring it to the Fair</li>
-    </ul>
-    <p class="sub">The contrast to name: everything all semester needed a key, a pass, a budget you had to raise on Monday, a gateway that could say no. This needs none of it, and is slower and dumber. Most companies will need both.</p>
-
-    <h2>&#129303; If a student asks "why this one?"</h2>
+    <p><span class="hl">You are on an Intel MacBook, so LM Studio will not install for you.</span> It does not matter - the demo is better without it, and it splits into two parts that each run on your own machine.</p>
     <table>
-        <tr><td class="t">LM&nbsp;Studio</td><td><b>What we teach.</b> The only one with a full-window visual Hugging Face browser - that is the whole lesson. Free for work use. <span class="cut">Apple silicon or Windows only</span></td></tr>
-        <tr><td class="t">Ollama</td><td>The developer default, and it now has a GUI. But it pulls from <b>its own curated catalog</b>, not Hugging Face - getting an HF model needs a typed <span class="mono" style="display:inline;padding:0.1rem 0.3rem">hf.co/user/repo</span> command. Wrong shape for this lesson. <b>The only option left for an Intel Mac</b></td></tr>
-        <tr><td class="t">Jan</td><td>Open source (Apache 2.0), hub connected to Hugging Face, shows a Fits / May be slow / Won't fit pill per model. Was the Intel fallback - <b>dropped Intel in October</b>. Fine alternative on Apple silicon</td></tr>
-        <tr><td class="t">Llama</td><td>Released Nov 13 by the llama.cpp team <b>with Hugging Face themselves</b>. Free, MIT, 1 MB. But it is a menu-bar icon with no real window and chat opens in a browser tab - worse to watch, and Windows 11 only. Worth naming if someone asks what is most official</td></tr>
+        <tr><td class="t">Part 1<br><span class="sub">~4 min</span></td><td><b>The library.</b> Open <span class="mono" style="display:inline;padding:0.1rem 0.3rem">huggingface.co</span> on the projector and search <b>gemma 4</b>. Click into a GGUF repo. Show the <b>file list</b>: the quantizations, the sizes, the download count, the Apache-2.0 badge. Nothing to install, and it is the real thing rather than an app's search box claiming to be it</td></tr>
+        <tr><td class="t">Part 2<br><span class="sub">~4 min</span></td><td><b>The proof.</b> <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama run gemma4:e2b</span> in your Terminal, model already pulled. Ask it something short. <b>Then turn off Wi-Fi and ask again.</b> Ollama runs on Intel Macs on the CPU alone - slow, and the slowness is the lesson</td></tr>
     </table>
-    <p class="sub">If someone pushes on "is LM Studio the best": it is the best <i>for seeing the library</i>, which is what we are teaching. Ollama is what they would reach for later if they were wiring a model into code.</p>
+    <p class="sub">This is honestly the better version. Showing huggingface.co makes the point more plainly than pointing at a search box and asserting it is Hugging Face - and the airplane-mode moment happens on the laptop in the room, not on a machine at home over Tailscale.</p>
 
-    <h2>&#9888;&#65039; The one that will bite</h2>
-    <p><span class="hl">Intel Macs cannot do this at all.</span> LM Studio checks the chip and refuses to install; Jan dropped Intel in October too. A student will double-click, get refused, and assume they broke something. <b>Say it from the front before they try:</b> Apple menu &rarr; About This Mac, and if it says Intel, go to Ollama instead and expect it to be slow. The page has this as its own card at the bottom. Windows students are all fine.</p>
+    <h2>&#9888;&#65039; Do this before you leave the house</h2>
+    <ul>
+        <li class="cut"><b>Install Ollama from ollama.com and run <span class="mono" style="display:inline;padding:0.1rem 0.3rem">ollama pull gemma4:e2b</span>.</b> About 3 GB. Do not do this on campus Wi-Fi at 12:25</li>
+        <li><b>Test it, and time it.</b> Ask a short question, then turn Wi-Fi off and ask another. Find out how slow is slow on your machine before 27 people are watching. Keep the prompt short in class</li>
+        <li><b>If it is unbearable or will not install:</b> screen-record 30 seconds of it on the <b>M4 Mac mini</b> over Tailscale this morning and play that instead. Say out loud it is your Mac mini with the Wi-Fi off. Still true, still lands</li>
+        <li>Have <span class="mono" style="display:inline;padding:0.1rem 0.3rem">huggingface.co</span> open in a tab either way - Part 1 needs nothing but a browser</li>
+    </ul>
+
+    <h2>&#129303; What you tell the students</h2>
+    <p>They mostly have Apple silicon, so <b>LM Studio is still the right app for them</b> - it merges your two parts into one window, with the Hugging Face browser built in. The page walks them through it. Three things to say out loud:</p>
+    <ul>
+        <li>"This search box is Hugging Face" - when you are on huggingface.co, which makes it literally true</li>
+        <li>"Check your chip before you download: Apple menu, About This Mac." <b>Intel Macs cannot run LM Studio or Jan.</b> Say it before they try and feel like they broke something. Tell them you are on an Intel Mac too, and that is why you are doing it the long way</li>
+        <li>"Do the download at home." Three gigabytes times twenty-five takes the room down</li>
+    </ul>
 
     <h2>&#128194; What you open today</h2>
     <table>
