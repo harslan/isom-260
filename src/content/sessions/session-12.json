@@ -220,14 +220,15 @@
     },
     {
       "time": "Wed Dec 2 · 1:23 PM",
-      "title": "💰 Follow the Money",
+      "title": "💰 Follow the Money - and go look",
       "duration": "15 minutes",
-      "description": "Back to the cold open. Why would Google, Meta and Alibaba spend a fortune training models and then give the weights away?",
+      "description": "Back to the cold open, but they find the evidence themselves before anyone explains it.",
       "bulletPoints": [
-        "If the model is free, something else becomes scarce. Name it - that is the whole discussion",
-        "Nvidia sells compute. Every free model has to run somewhere. They did not buy the models, they bought the front door",
-        "Read the licence as strategy: Gemma 3 shipped under Google's own terms, Gemma 4 is Apache 2.0 - loosened while Qwen and DeepSeek took share",
-        "Then the uncomfortable part: every one of your agents runs on Gemini, and so does everyone else's. Your moat is the problem you picked, the judgment you brought, and the workflow you fit into"
+        "First, write down your guess: what is the most downloaded AI model in the world? No phones yet",
+        "📱 Then 5 minutes in pairs on huggingface.co/models sorted by downloads - find #1, how old it is, how it compares to Gemma 4 E2B, and one thing the model card does not tell you",
+        "The answer surprises almost everyone: the most used AI on earth is not a chatbot. It is tiny embedding models and old infrastructure doing one narrow job",
+        "Then the why: if the model is free, something else is scarce. Nvidia sells compute, so free models mean more compute demand - they bought the front door, not the goods",
+        "And the turn: every one of your agents runs on Gemini, and so does everyone else's. Your moat is the problem you picked, the judgment you brought, and the workflow you fit into"
       ],
       "isBreak": false
     },
