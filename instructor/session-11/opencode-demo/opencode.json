@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "sawyer/gemini-2.5-flash",
+  "small_model": "sawyer/gemini-2.5-flash-lite",
+  "provider": {
+    "sawyer": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Sawyer AI Sandbox",
+      "options": {
+        "baseURL": "https://sawyer-ai-sandbox.vercel.app/api/openai/v1",
+        "apiKey": "{env:SAWYER_PASS}"
+      },
+      "models": {
+        "gemini-2.5-flash": { "name": "Gemini 2.5 Flash (class pass)", "limit": { "context": 1000000, "output": 8192 } },
+        "gemini-2.5-flash-lite": { "name": "Gemini 2.5 Flash-Lite (class pass)", "limit": { "context": 1000000, "output": 8192 } }
+      }
+    }
+  }
+}

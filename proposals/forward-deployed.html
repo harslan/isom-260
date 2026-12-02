@@ -1,0 +1,459 @@
+<title>Forward Deployed</title>
+<meta name="description" content="A proposed Sawyer Business School course: students embed in a real organization and take one AI pilot to production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f3; --paper-2: #ffffff; --paper-3: #e9ebe6;
+    --ink: #16213e; --ink-2: #44506a; --ink-3: #7b8498;
+    --signal: #c8461c; --signal-soft: rgba(200,70,28,.10);
+    --field: #2e6b52; --field-soft: rgba(46,107,82,.12);
+    --rule: rgba(22,33,62,.14); --rule-strong: rgba(22,33,62,.32);
+    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1420; --paper-2: #161c2b; --paper-3: #1f2637;
+      --ink: #eef0f4; --ink-2: #b4bbcb; --ink-3: #7e889c;
+      --signal: #f0764a; --signal-soft: rgba(240,118,74,.14);
+      --field: #5fbf95; --field-soft: rgba(95,191,149,.14);
+      --rule: rgba(238,240,244,.12); --rule-strong: rgba(238,240,244,.3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1420; --paper-2: #161c2b; --paper-3: #1f2637;
+    --ink: #eef0f4; --ink-2: #b4bbcb; --ink-3: #7e889c;
+    --signal: #f0764a; --signal-soft: rgba(240,118,74,.14);
+    --field: #5fbf95; --field-soft: rgba(95,191,149,.14);
+    --rule: rgba(238,240,244,.12); --rule-strong: rgba(238,240,244,.3);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--signal); text-decoration: none; } a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  .page { max-width: 1160px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); padding-block: 0 96px; }
+
+  /* Masthead */
+  .mast { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+  .mast b { color: var(--ink); font-weight: 600; }
+
+  /* Hero */
+  .hero { padding-block: 56px 40px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 40px; align-items: end; border-bottom: 1px solid var(--rule); }
+  .hero h1 { font-size: clamp(44px, 7vw, 88px); font-weight: 400; line-height: .98; letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .hero h1 .dot { color: var(--signal); }
+  .hero .sub { font-family: var(--display); font-size: clamp(20px, 2.4vw, 27px); color: var(--ink-2); margin-top: 20px; max-width: 24ch; line-height: 1.3; }
+  .hero .thesis { margin-top: 24px; max-width: 58ch; font-size: 17px; color: var(--ink-2); }
+  .spec { display: grid; gap: 10px; font-size: 14px; border-left: 2px solid var(--signal); padding-left: 18px; }
+  .spec div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; }
+  .spec b { font-weight: 500; }
+
+  /* Layout with TOC */
+  .doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; margin-top: 8px; }
+  .toc { position: sticky; top: 24px; align-self: start; display: grid; gap: 2px; font-size: 13.5px; padding-top: 48px; }
+  .toc a { color: var(--ink-3); padding: 4px 0 4px 12px; border-left: 2px solid transparent; }
+  .toc a.on { color: var(--ink); border-left-color: var(--signal); }
+  .toc a:hover { color: var(--ink); text-decoration: none; }
+  .toc .label { padding-left: 12px; margin-bottom: 8px; }
+  main { min-width: 0; }
+  section.s { padding-block: 48px; border-bottom: 1px solid var(--rule); }
+  section.s:last-child { border-bottom: 0; }
+  .s .kicker { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .s .kicker .n { font-family: var(--mono); font-size: 12px; color: var(--signal); }
+  .s h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .s .lede { font-size: 18px; color: var(--ink-2); max-width: 60ch; margin-top: 14px; }
+  .prose { max-width: 66ch; display: grid; gap: 14px; margin-top: 22px; color: var(--ink); }
+  .prose strong { font-weight: 600; }
+
+  /* Gap stats */
+  .gap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 28px; }
+  .gap div { background: var(--paper-2); padding: 20px 20px 18px; }
+  .gap .big { font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -.02em; }
+  .gap .big small { font-size: 18px; color: var(--ink-3); font-family: var(--sans); margin-left: 4px; }
+  .gap p { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+  .gap cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: var(--ink-3); }
+
+  /* Pairing diagram */
+  .pair { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 16px; align-items: stretch; margin-top: 28px; }
+  .pair .box { border: 1px solid var(--rule-strong); padding: 20px 22px; background: var(--paper-2); display: grid; gap: 8px; align-content: start; }
+  .pair .box.fd { border-color: var(--signal); box-shadow: inset 0 3px 0 var(--signal); }
+  .pair .q { font-family: var(--display); font-size: 24px; }
+  .pair ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); display: grid; gap: 4px; }
+  .pair .arrow { display: grid; place-items: center; color: var(--ink-3); }
+  .pair .arrow svg { width: 40px; height: 40px; }
+
+  /* Arc strip */
+  .arc { margin-top: 28px; overflow-x: auto; padding-bottom: 8px; }
+  .arc .grid { display: grid; grid-template-columns: repeat(13, minmax(78px, 1fr)); gap: 6px; min-width: 1040px; }
+  .arc .ph { grid-row: 1; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; color: var(--paper); border-radius: 3px; }
+  .arc .wk { grid-row: 2; border: 1px solid var(--rule); background: var(--paper-2); padding: 10px 10px 12px; min-height: 118px; display: grid; align-content: start; gap: 4px; font-size: 12.5px; line-height: 1.35; }
+  .arc .wk .w { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .arc .wk b { font-weight: 600; font-size: 13px; }
+  .arc .wk.mark { border-color: var(--signal); box-shadow: inset 0 -3px 0 var(--signal); }
+  .arc .wk.field { background: var(--field-soft); }
+  .p1 { background: var(--ink); } .p2 { background: #3a5a8c; } .p3 { background: var(--signal); } .p4 { background: var(--field); }
+  .arc-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+  .arc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border: 1px solid var(--rule-strong); display: inline-block; } .sw.field { background: var(--field-soft); } .sw.mark { box-shadow: inset 0 -3px 0 var(--signal); }
+
+  /* Mechanics */
+  .mech { display: grid; gap: 0; margin-top: 28px; border-top: 1px solid var(--rule-strong); }
+  .mech article { display: grid; grid-template-columns: 56px minmax(0, 1fr) 150px; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .mech .n { font-family: var(--display); font-size: 30px; color: var(--signal); line-height: 1; padding-top: 2px; }
+  .mech h3 { font-size: 22px; }
+  .mech p { margin-top: 8px; color: var(--ink-2); font-size: 15px; max-width: 62ch; }
+  .mech .when { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-align: right; padding-top: 6px; }
+
+  /* Ledger example */
+  .ledger { margin-top: 28px; border: 1px solid var(--rule-strong); background: var(--paper-2); }
+  .ledger .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  .ledger .head b { font-weight: 600; } .ledger .head span { font-size: 12.5px; color: var(--ink-3); }
+  .ledger table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ledger th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 16px; border-bottom: 1px solid var(--rule); }
+  .ledger td { padding: 9px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .ledger tr:last-child td { border-bottom: 0; }
+  .ledger td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .ledger .pill { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+  .pill.ok { background: var(--field-soft); color: var(--field); } .pill.inc { background: var(--signal-soft); color: var(--signal); } .pill.hold { background: var(--paper-3); color: var(--ink-2); }
+  .ledger .wrap { overflow-x: auto; }
+
+  /* Two-col lists */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
+  .list { display: grid; gap: 12px; }
+  .list .item { display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: start; font-size: 15px; }
+  .list .item i { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); margin-top: 8px; }
+  .list .item.g i { background: var(--field); } .list .item.k i { background: var(--ink); }
+  .list .item b { font-weight: 600; display: block; } .list .item span { color: var(--ink-2); }
+
+  /* Grading */
+  .grade { margin-top: 28px; }
+  .grade .bar { display: flex; height: 18px; overflow: hidden; border-radius: 2px; }
+  .grade .bar span { display: block; }
+  .grade .rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; margin-top: 14px; font-size: 14px; }
+  .grade .rows div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--rule); padding-bottom: 4px; }
+  .grade .rows i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+  .g1 { background: var(--ink); } .g2 { background: #3a5a8c; } .g3 { background: var(--signal); } .g4 { background: #e08a6a; } .g5 { background: var(--field); } .g6 { background: #8fbda8; }
+
+  /* Risks */
+  .risks { margin-top: 28px; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .risks .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; padding: 16px 18px; background: var(--paper-2); font-size: 14.5px; }
+  .risks .r b { font-weight: 600; } .risks .r .how { color: var(--ink-2); } .risks .r .how::before { content: 'How it is handled'; display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+  .risks .hd { background: var(--paper-3); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 18px; }
+
+  /* Timeline */
+  .tl { margin-top: 28px; display: grid; gap: 0; }
+  .tl > div { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .tl .d { font-family: var(--mono); font-size: 13px; color: var(--signal); } .tl b { font-weight: 600; } .tl span { color: var(--ink-2); }
+
+  /* Ask */
+  .ask { margin-top: 28px; border: 1px solid var(--signal); padding: 24px 26px; background: var(--signal-soft); display: grid; gap: 14px; }
+  .ask h3 { font-size: 24px; }
+  .ask ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15.5px; }
+
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .doc { grid-template-columns: 1fr; gap: 0; } .toc { display: none; }
+    .gap { grid-template-columns: 1fr; } .pair { grid-template-columns: 1fr; } .pair .arrow svg { transform: rotate(90deg); }
+    .mech article { grid-template-columns: 44px 1fr; } .mech .when { grid-column: 2; text-align: left; padding-top: 0; }
+    .cols { grid-template-columns: 1fr; } .risks .r { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  @media print {
+    @page { size: letter; margin: 14mm 14mm 16mm; }
+    :root { --paper: #fff; --paper-2: #fff; --paper-3: #f0f1ee; }
+    body { font-size: 12.5px; line-height: 1.5; }
+    .page { max-width: none; padding: 0 3px 0 0; }
+    .mast { padding-block: 0 12px; }
+    .hero { grid-template-columns: 1.5fr 1fr; gap: 28px; padding-block: 28px 24px; }
+    .hero h1 { font-size: 64px; } .hero .sub { font-size: 20px; margin-top: 12px; } .hero .thesis { font-size: 13.5px; margin-top: 14px; }
+    .spec { font-size: 12px; } .spec div { grid-template-columns: 100px 1fr; }
+    .toc { display: none; } .doc { grid-template-columns: 1fr; gap: 0; }
+    section.s { padding-block: 24px; }
+    .s h2 { font-size: 26px; } .s .lede { font-size: 14px; } .prose { font-size: 12.5px; gap: 10px; margin-top: 14px; }
+    .gap { grid-template-columns: repeat(3, 1fr); margin-top: 18px; break-inside: avoid; } .gap .big { font-size: 32px; } .gap p { font-size: 12px; }
+    .pair { grid-template-columns: 1fr 40px 1fr; break-inside: avoid; } .pair .arrow svg { transform: none; } .pair .q { font-size: 20px; } .pair ul { font-size: 12px; }
+    #arc, #program, #grading, #ask, #ledger, #timeline { break-inside: avoid; } .arc { overflow: visible; }
+    .s .kicker, .s h2, .s .lede { break-after: avoid; } .arc .grid { min-width: 0; grid-template-columns: repeat(13, 1fr); gap: 3px; }
+    .arc .wk { font-size: 9.5px; padding: 6px 5px 8px; min-height: 0; } .arc .wk b { font-size: 10px; } .arc .wk .w { font-size: 9px; } .arc .ph { font-size: 9px; padding: 4px 6px; }
+    .mech article { grid-template-columns: 44px 1fr 110px; padding: 14px 0; break-inside: avoid; } .mech h3 { font-size: 17px; } .mech p { font-size: 12.5px; } .mech .n { font-size: 24px; } .mech .when { text-align: right; grid-column: auto; padding-top: 4px; }
+    .ledger { break-inside: avoid; } .ledger table { font-size: 11.5px; } .ledger td, .ledger th { padding: 6px 10px; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 24px; } .list .item { font-size: 12.5px; break-inside: avoid; }
+    .grade { break-inside: avoid; } .grade .rows { font-size: 12px; }
+    .risks { break-inside: avoid; } .risks .r { grid-template-columns: 1fr 1.4fr; gap: 16px; padding: 10px 14px; font-size: 12px; }
+    .tl > div { font-size: 12.5px; padding: 8px 0; break-inside: avoid; }
+    .ask { break-inside: avoid; padding: 18px 20px; } .ask ol { font-size: 13px; }
+    footer { margin-top: 24px; }
+    a { color: inherit; }
+  }
+</style>
+
+<div class="page">
+  <div class="mast">
+    <div><b>Sawyer Business School</b> · Office of the Chief AI Officer</div>
+    <div>Course proposal · prepared for the Undergraduate Dean · <span class="mono">October 2026</span></div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="label">A proposed course · ISOM, number to be assigned</div>
+      <h1 style="margin-top:14px">Forward<br>Deployed<span class="dot">.</span></h1>
+      <p class="sub">Take one AI pilot to production inside a real organization. Prove it worked. Leave it running.</p>
+      <p class="thesis">Every student team is embedded in a Boston organization for a semester. They find the one process worth automating, build the agent with guardrails, measure the outcome every week, survive an incident, and hand it over so it keeps running after they leave. The final exam is whether it is still running two weeks later.</p>
+    </div>
+    <div class="spec">
+      <div><span class="label">Prerequisite</span><b>ISOM 260 · AI for Business</b></div>
+      <div><span class="label">Level</span><b>Upper-level undergraduate · 3 credits</b></div>
+      <div><span class="label">Format</span><b>One class block + one studio block weekly</b></div>
+      <div><span class="label">Enrollment</span><b>24 students · 8 teams of 3</b></div>
+      <div><span class="label">Clients</span><b>8 organizations, committed before registration</b></div>
+      <div><span class="label">First run</span><b>Fall 2027, one section</b></div>
+      <div><span class="label">Proposed by</span><b>Prof. Hasan Arslan, Chief AI Officer</b></div>
+    </div>
+  </header>
+
+  <div class="doc">
+    <nav class="toc" aria-label="Sections">
+      <div class="label">Contents</div>
+      <a href="#gap">The gap</a>
+      <a href="#program">Two courses, one program</a>
+      <a href="#arc">The semester</a>
+      <a href="#mechanics">Six mechanics</a>
+      <a href="#ledger">The ledger</a>
+      <a href="#outcomes">What students leave with</a>
+      <a href="#grading">Grading</a>
+      <a href="#needs">What the school provides</a>
+      <a href="#risks">Risks, honestly</a>
+      <a href="#timeline">Path to Fall 2027</a>
+      <a href="#ask">The ask</a>
+    </nav>
+
+    <main>
+      <section class="s" id="gap">
+        <div class="kicker"><span class="n">01</span><span class="label">Why this course, why now</span></div>
+        <h2>The industry's problem is no longer building AI. It is making AI stick.</h2>
+        <p class="lede">Companies have more pilots than they can count and almost nothing in production. The person who closes that gap sits inside the business, not inside the model.</p>
+        <div class="gap">
+          <div><div class="big">95<small>%</small></div><p>of enterprise generative-AI pilots showed no measurable P&amp;L impact, in MIT's 2025 study of the "GenAI divide."</p><cite>MIT NANDA, The GenAI Divide, 2025</cite></div>
+          <div><div class="big">FDE</div><p>"Forward-deployed engineer" went from a Palantir job title to the fastest-growing hire at the major AI labs and the model for how consulting firms now staff AI work.</p><cite>Industry hiring, 2025–26</cite></div>
+          <div><div class="big">0</div><p>undergraduate business programs we are aware of that teach the job: process discovery, deployment, adoption, measurement, and handover, with a real client.</p><cite>Our scan of peer programs, Oct 2026</cite></div>
+        </div>
+        <div class="prose">
+          <p>The forward-deployed role is mostly a business role wearing an engineering costume. The hard parts are mapping a process, deciding what must never be automated, earning a department's trust, measuring a result the CFO believes, and leaving behind something that runs without you. Those are Sawyer's subjects. Nobody is teaching them with the technology attached.</p>
+          <p><strong>Our students are already asking the question this course answers.</strong> They want to know whether AI takes their first job. The honest answer is that the first job is changing into this one. A semester spent being the person companies are hiring is the best answer we can give them.</p>
+        </div>
+      </section>
+
+      <section class="s" id="program">
+        <div class="kicker"><span class="n">02</span><span class="label">How it fits</span></div>
+        <h2>Two courses, one program.</h2>
+        <p class="lede">ISOM 260 answers "can you build it." Forward Deployed answers "can you make it stick." Together they produce a graduate who can walk into any department and leave it running better.</p>
+        <div class="pair">
+          <div class="box">
+            <div class="label">ISOM 260 · running now</div>
+            <div class="q">Can you build it?</div>
+            <ul>
+              <li>The agent loop, tools, memory, and reasoning</li>
+              <li>The trust layer: a door, a gate, an audit log</li>
+              <li>Agents that read documents and cite them</li>
+              <li>A midterm agent and a final demo day</li>
+            </ul>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h30M24 10l10 10-10 10"/></svg></div>
+          <div class="box fd">
+            <div class="label">Forward Deployed · proposed</div>
+            <div class="q">Can you make it stick?</div>
+            <ul>
+              <li>Process discovery with a real client</li>
+              <li>Deployment, adoption, and a weekly measured outcome</li>
+              <li>An incident, contained and written up</li>
+              <li>A handover the client runs alone</li>
+            </ul>
+          </div>
+        </div>
+        <div class="prose">
+          <p>The feeder is already in the building. The Fall 2026 ISOM 260 cohort will be juniors and seniors in Fall 2027, each with a working agent and a midterm memo that asked the Four Questions. ISOM 900 graduate students serve as engagement leads, one per client, which gives the graduate track a leadership role it currently lacks.</p>
+        </div>
+      </section>
+
+      <section class="s" id="arc">
+        <div class="kicker"><span class="n">03</span><span class="label">The semester</span></div>
+        <h2>Thirteen weeks, four phases, one deployment.</h2>
+        <p class="lede">Discover before building. Deploy beside the human before replacing a step. Harden under a real incident. Hand over and step back.</p>
+        <div class="arc"><div class="grid">
+          <div class="ph p1" style="grid-column:1/4">Discover</div>
+          <div class="ph p2" style="grid-column:4/8">Deploy</div>
+          <div class="ph p3" style="grid-column:8/11">Harden</div>
+          <div class="ph p4" style="grid-column:11/14">Hand over</div>
+          <div class="wk"><span class="w">Wk 1</span><b>Match</b>Client matching, the agreement signed, roles set.</div>
+          <div class="wk field"><span class="w">Wk 2</span><b>Shadow week</b>In the field. Watch the work. Write nothing but notes.</div>
+          <div class="wk mark"><span class="w">Wk 3</span><b>Scope memo</b>Process map, the one step to automate, the do-not-automate list.</div>
+          <div class="wk"><span class="w">Wk 4</span><b>Sandbox build</b>First working loop on the client's real inputs, no actions yet.</div>
+          <div class="wk"><span class="w">Wk 5</span><b>Trust layer</b>Door, approval gate, audit log, cost meter. From 260, now for someone else.</div>
+          <div class="wk field"><span class="w">Wk 6</span><b>Shadow mode</b>Agent runs beside the human. Every answer compared. Nothing sent.</div>
+          <div class="wk mark"><span class="w">Wk 7</span><b>Midterm: first real user</b>Five unprompted working days, in the log.</div>
+          <div class="wk mark"><span class="w">Wk 8</span><b>Incident drill</b>A failure is injected. Detect it, contain it, write the postmortem.</div>
+          <div class="wk"><span class="w">Wk 9</span><b>The number</b>Outcome measured and audited. Cost per task next to value per task.</div>
+          <div class="wk field"><span class="w">Wk 10</span><b>Adoption</b>Train the client. Write the runbook. Decide what they can change alone.</div>
+          <div class="wk field"><span class="w">Wk 11</span><b>Handover</b>The team steps back. The client runs it. On-call only.</div>
+          <div class="wk field"><span class="w">Wk 12</span><b>Silent week</b>Still running? The ledger says. Board prep.</div>
+          <div class="wk mark"><span class="w">Wk 13</span><b>Board meeting</b>Results, incident log, client score, the one decision the agent must never make.</div>
+        </div></div>
+        <div class="arc-legend"><span><i class="sw field"></i>Weeks spent at the client</span><span><i class="sw mark"></i>Graded milestone</span></div>
+      </section>
+
+      <section class="s" id="mechanics">
+        <div class="kicker"><span class="n">04</span><span class="label">What makes it different</span></div>
+        <h2>Six mechanics, in the order students meet them.</h2>
+        <div class="mech">
+          <article><div class="n">1</div><div><h3>Clients come first.</h3><p>Eight organizations commit before registration opens. The first ring is Suffolk's own departments working on processes that touch no student records: facilities requests, vendor onboarding, event logistics, alumni inquiries. The second ring is Boston small businesses and nonprofits through the alumni network. Every client signs a two-page agreement that says what they get: a working deployment and a runbook, not a vendor product with a support line.</p></div><div class="when">Before Week 1</div></article>
+          <article><div class="n">2</div><div><h3>Shadow week before a line of code.</h3><p>Teams spend their first field week watching the work. They map the process, time it, and name the steps that must stay human. That list is graded. A team that automates the wrong step has failed the course's central skill, however good the code.</p></div><div class="when">Weeks 2–3</div></article>
+          <article><div class="n">3</div><div><h3>The Monday number.</h3><p>Every team reports one metric every week: hours returned, requests handled, errors caught, dollars not spent. The class opens with eight numbers on one screen. A flat line is a conversation, not a penalty. A number nobody can audit is the penalty.</p></div><div class="when">Every week</div></article>
+          <article><div class="n">4</div><div><h3>The midterm is a first real user, not a demo.</h3><p>A demo is a promise. The midterm is a log showing the client used the system, unprompted, for five working days. Teams learn that the hardest feature is the one that makes someone open it on a Tuesday.</p></div><div class="when">Week 7</div></article>
+          <article><div class="n">5</div><div><h3>The incident drill.</h3><p>Mid-semester, the instructor injects a failure into each deployment: a dead API, a poisoned document that tries to give the agent orders, a wrong number that looks right. The team must detect it, contain it, and write the postmortem the client reads. This is ISOM 260's trust layer under live fire, and it is the week alumni will remember.</p></div><div class="when">Week 8</div></article>
+          <article><div class="n">6</div><div><h3>The final is a handover.</h3><p>The client runs the system alone for two weeks while the team is on call only. The grade reads the ledger: is it still running, what did it deliver, what did the client say. A handover that fails with a measured reason and an honest postmortem passes. Hiding the failure from the client does not.</p></div><div class="when">Weeks 11–13</div></article>
+        </div>
+      </section>
+
+      <section class="s" id="ledger">
+        <div class="kicker"><span class="n">05</span><span class="label">The artifact at the center</span></div>
+        <h2>One ledger every agent writes to.</h2>
+        <p class="lede">Every action, approval, cost, and incident lands in a shared log the whole class can read. Grading reads the ledger, not the pitch. It is the trust layer from ISOM 260, scaled to a classroom economy.</p>
+        <div class="ledger">
+          <div class="head"><b>Engagement ledger · illustrative example</b><span>Fictional client and figures, shown to make the format concrete</span></div>
+          <div class="wrap"><table>
+            <thead><tr><th>Week</th><th>Team · client</th><th>Process</th><th style="text-align:right">Tasks</th><th style="text-align:right">Approvals</th><th style="text-align:right">Cost</th><th style="text-align:right">Monday number</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">6</td><td>Team 3 · Facilities</td><td>Work-order triage</td><td class="num">212</td><td class="num">41</td><td class="num">$2.10</td><td class="num">shadow</td><td><span class="pill hold">Shadow mode</span></td></tr>
+              <tr><td class="mono">7</td><td>Team 3 · Facilities</td><td>Work-order triage</td><td class="num">198</td><td class="num">37</td><td class="num">$1.95</td><td class="num">4.5 h returned</td><td><span class="pill ok">First real user</span></td></tr>
+              <tr><td class="mono">8</td><td>Team 3 · Facilities</td><td>Work-order triage</td><td class="num">176</td><td class="num">44</td><td class="num">$1.80</td><td class="num">3.8 h returned</td><td><span class="pill inc">Incident · postmortem filed</span></td></tr>
+              <tr><td class="mono">12</td><td>Team 3 · Facilities</td><td>Work-order triage</td><td class="num">231</td><td class="num">29</td><td class="num">$2.30</td><td class="num">5.2 h returned</td><td><span class="pill ok">Running · client alone</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="s" id="outcomes">
+        <div class="kicker"><span class="n">06</span><span class="label">Outcomes</span></div>
+        <h2>What a student leaves with.</h2>
+        <div class="cols">
+          <div class="list">
+            <div class="item"><i></i><div><b>A system in production, with their name on it.</b><span>Not a notebook. Something a real department uses on a Tuesday.</span></div></div>
+            <div class="item"><i></i><div><b>A measured outcome they can defend.</b><span>A number, the method behind it, and the week it moved.</span></div></div>
+            <div class="item"><i></i><div><b>A postmortem they wrote.</b><span>The document every hiring manager in this field wants to see and almost no graduate has.</span></div></div>
+          </div>
+          <div class="list">
+            <div class="item g"><i></i><div><b>A client reference.</b><span>Someone outside the university who watched them work for thirteen weeks.</span></div></div>
+            <div class="item g"><i></i><div><b>The résumé line.</b><span>"Deployed an AI agent used daily by a Boston organization; measured 5 hours returned per week." That sentence gets interviews.</span></div></div>
+            <div class="item g"><i></i><div><b>A judgment.</b><span>They can say what should not be automated, and why. That is the skill that survives the next model.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s" id="grading">
+        <div class="kicker"><span class="n">07</span><span class="label">Assessment</span></div>
+        <h2>Graded on evidence, not presentation.</h2>
+        <div class="grade">
+          <div class="bar"><span class="g1" style="width:10%"></span><span class="g2" style="width:15%"></span><span class="g3" style="width:20%"></span><span class="g4" style="width:15%"></span><span class="g5" style="width:30%"></span><span class="g6" style="width:10%"></span></div>
+          <div class="rows">
+            <div><span><i class="g1"></i>Scope memo and do-not-automate list</span><span class="mono">10%</span></div>
+            <div><span><i class="g2"></i>Monday numbers, audited</span><span class="mono">15%</span></div>
+            <div><span><i class="g3"></i>Midterm: first real user</span><span class="mono">20%</span></div>
+            <div><span><i class="g4"></i>Incident postmortem</span><span class="mono">15%</span></div>
+            <div><span><i class="g5"></i>Handover and measured outcome</span><span class="mono">30%</span></div>
+            <div><span><i class="g6"></i>Client score</span><span class="mono">10%</span></div>
+          </div>
+        </div>
+        <div class="prose"><p>Seventy percent of the grade is read from the ledger and the client, not from a slide. Students cannot present their way out of a system that does not run. They can, with an honest postmortem, pass a system that failed for a reason they can name.</p></div>
+      </section>
+
+      <section class="s" id="needs">
+        <div class="kicker"><span class="n">08</span><span class="label">Resources</span></div>
+        <h2>What the school provides.</h2>
+        <div class="cols">
+          <div class="list">
+            <div class="item k"><i></i><div><b>A half-time engagement coordinator.</b><span>Recruits clients, holds the agreements, schedules field weeks. A graduate assistant from the ISOM 900 track can fill this in year one.</span></div></div>
+            <div class="item k"><i></i><div><b>One legal review of the client agreement.</b><span>Two pages: what the client gets, who owns the deployment, how data is handled, when either side can stop. Reviewed once, reused every semester.</span></div></div>
+            <div class="item k"><i></i><div><b>A data policy with tiers.</b><span>Year one: no student records and no regulated data. The first clients are chosen so that FERPA never enters the room.</span></div></div>
+          </div>
+          <div class="list">
+            <div class="item k"><i></i><div><b>A studio block.</b><span>The second weekly meeting is a working session, at the client or in a room with laptops open. The Mon/Wed rhythm of ISOM 260 carries over.</span></div></div>
+            <div class="item k"><i></i><div><b>A modest API budget.</b><span>Roughly $30 per team for the semester at current prices, about $250 per section. ISOM 260 runs on free tiers; production use should not.</span></div></div>
+            <div class="item k"><i></i><div><b>The dean's introduction.</b><span>The first eight clients come faster with a letter from the Undergraduate Dean than from a professor's inbox.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s" id="risks">
+        <div class="kicker"><span class="n">09</span><span class="label">What could go wrong</span></div>
+        <h2>Risks, honestly.</h2>
+        <div class="risks">
+          <div class="hd">Risk · and how it is handled</div>
+          <div class="r"><div><b>Client supply.</b> Eight organizations is a real recruiting job every semester.</div><div class="how">Suffolk departments first, alumni network second, commitments secured before registration. If only six commit, the section runs with six teams of four.</div></div>
+          <div class="r"><div><b>Client disappointment.</b> A department expects a product and gets a student project.</div><div class="how">The agreement sets the deliverable as a working deployment plus a runbook, with no support obligation after handover. Expectation setting is week one's job, in writing.</div></div>
+          <div class="r"><div><b>Data and privacy.</b> A student team touching records it should not.</div><div class="how">Tiered data policy. Year one excludes student records and regulated data entirely. Processes are chosen for the data they do not need.</div></div>
+          <div class="r"><div><b>Uneven teams.</b> One strong builder carries two passengers.</div><div class="how">ISOM 260 is the prerequisite, so every student has already shipped an agent. Roles rotate: builder, client lead, ledger owner. The client score is individual.</div></div>
+          <div class="r"><div><b>A deployment fails.</b> The handover breaks in week twelve.</div><div class="how">By design, that is gradable. A failure with a measured reason and an honest postmortem passes. The course teaches that hiding failure from a client is the only unforgivable outcome.</div></div>
+          <div class="r"><div><b>Faculty load.</b> Eight live engagements is more than one instructor can babysit.</div><div class="how">The ledger does the watching. The coordinator holds the client relationships. The instructor teaches the class block and reads the log.</div></div>
+        </div>
+      </section>
+
+      <section class="s" id="timeline">
+        <div class="kicker"><span class="n">10</span><span class="label">Path to first offering</span></div>
+        <h2>From this conversation to a classroom in Fall 2027.</h2>
+        <div class="tl">
+          <div><span class="d">Nov 2026</span><div><b>Proposal reviewed with the Undergraduate Dean.</b> <span>Decision on sponsorship and course number.</span></div></div>
+          <div><span class="d">Dec 2026</span><div><b>Syllabus and client agreement drafted.</b> <span>Legal review of the agreement requested.</span></div></div>
+          <div><span class="d">Jan–Mar 2027</span><div><b>Curriculum approval.</b> <span>Through the school's standard process. ISOM 260 Spring section runs as the feeder.</span></div></div>
+          <div><span class="d">Mar–Apr 2027</span><div><b>Client recruitment.</b> <span>Eight commitments: four Suffolk departments, four Boston organizations. Dean's letter opens the doors.</span></div></div>
+          <div><span class="d">May 2027</span><div><b>Registration opens.</b> <span>Prerequisite enforced. Cap of 24.</span></div></div>
+          <div><span class="d">Fall 2027</span><div><b>First section runs.</b> <span>Board meeting in the final week, clients in the room.</span></div></div>
+          <div><span class="d">Jan 2028</span><div><b>Review with outcomes.</b> <span>Eight ledgers, eight client scores, a decision on scaling to two sections.</span></div></div>
+        </div>
+      </section>
+
+      <section class="s" id="ask">
+        <div class="kicker"><span class="n">11</span><span class="label">Decision</span></div>
+        <h2>The ask.</h2>
+        <div class="ask">
+          <h3>Three things, in order.</h3>
+          <ol>
+            <li>Sponsor the course for one pilot section in Fall 2027, with a course number assigned this semester.</li>
+            <li>Approve a half-time coordinator role for the 2027–28 academic year, filled by a graduate assistant.</li>
+            <li>Sign the letter that introduces the first eight clients, once the agreement has cleared legal review.</li>
+          </ol>
+          <p style="color:var(--ink-2);font-size:14.5px">Everything else, from the syllabus to the ledger software, is already built or is a variation of what ISOM 260 runs today.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Forward Deployed · a course proposal · Prof. Hasan Arslan, Chief AI Officer, Sawyer Business School</span>
+    <span>Example client, figures, and dates after Oct 2026 are illustrative until approved</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function update() {
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', update, { passive: true }); update();
+})();
+</script>

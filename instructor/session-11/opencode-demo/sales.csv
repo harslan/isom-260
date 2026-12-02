@@ -1,0 +1,22 @@
+day,dish,bowls_sold,price_usd,revenue_usd
+Mon,Pad Thai,27,19,513
+Mon,Ramen,32,18,576
+Mon,Dan Dan Noodles,18,17,306
+Tue,Pad Thai,25,19,475
+Tue,Ramen,29,18,522
+Tue,Dan Dan Noodles,13,17,221
+Wed,Pad Thai,26,19,494
+Wed,Ramen,36,18,648
+Wed,Dan Dan Noodles,20,17,340
+Thu,Pad Thai,30,19,570
+Thu,Ramen,34,18,612
+Thu,Dan Dan Noodles,23,17,391
+Fri,Pad Thai,52,19,988
+Fri,Ramen,58,18,1044
+Fri,Dan Dan Noodles,30,17,510
+Sat,Pad Thai,64,19,1216
+Sat,Ramen,65,18,1170
+Sat,Dan Dan Noodles,40,17,680
+Sun,Pad Thai,43,19,817
+Sun,Ramen,44,18,792
+Sun,Dan Dan Noodles,21,17,357

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Card · Session 8, Meeting 2 · Same Model, Different Harness | ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #f4f2ec; color: #1a1a1a; padding: 1.2rem; font-size: 13px; line-height: 1.45; }
+    .card { max-width: 820px; margin: 0 auto; background: #fff; border: 2px solid #1a1a1a; border-radius: 10px; padding: 1.4rem 1.6rem; }
+    h1 { font-family: 'Sora', sans-serif; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1a1a1a; padding-bottom: 0.5rem; margin-bottom: 0.8rem; }
+    h1 .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 400; color: #666; }
+    h2 { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b3003e; margin: 0.9rem 0 0.35rem; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 0.18rem 0.5rem 0.18rem 0; vertical-align: top; }
+    td.t { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem; white-space: nowrap; width: 4.2rem; }
+    .cut { color: #b3003e; font-weight: 700; }
+    .hl { background: #fff3b8; padding: 0 0.25rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; background: #f4f2ec; border: 1px solid #ccc; border-radius: 6px; padding: 0.5rem 0.65rem; white-space: pre-wrap; margin: 0.25rem 0; }
+    ul { list-style: none; }
+    li { padding-left: 1rem; position: relative; margin-bottom: 0.22rem; }
+    li::before { content: "▸"; position: absolute; left: 0; color: #b3003e; }
+    @media print {
+        @page { size: letter; margin: 0.35in; }
+        body { background: #fff; padding: 0; font-size: 10.5px; line-height: 1.32; }
+        .card { border: none; padding: 0; max-width: none; }
+        h2 { margin-top: 0.55rem; }
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>SESSION 8 · MEETING 2 · "SAME MODEL, DIFFERENT HARNESS" <span class="sub">WED NOV 4 · 1:27–1:45 · REPLACES THE WRAP BUFFER · HW #8 DUE THU NOV 12 · HW #9 PITCH DUE THU NOV 19 · HARD STOP 1:45</span></h1>
+
+    <div class="grid">
+    <div>
+        <h2>Timeline · slide #</h2>
+        <table>
+            <tr><td class="t">1:27</td><td>1–3 · "isn't this built with a simple prompt?" → <span class="hl">the outcome out loud: same model, different harness, different result</span> · every line = a paid 3D generation (3 min)</td></tr>
+            <tr><td class="t">1:30</td><td>4 · <span class="hl">BET</span>: how many of Level 0's objects get rejected? A number on paper (1 min)</td></tr>
+            <tr><td class="t">1:31</td><td>5 · <span class="hl">LIVE</span> Level 0 on the class photo — read the list aloud, then run the check. Reveal vs. the bets (3 min)</td></tr>
+            <tr><td class="t">1:34</td><td>6 · <span class="hl">LIVE</span> Level 1: four rules, same photo, count again (2 min)</td></tr>
+            <tr><td class="t">1:36</td><td>7 · <span class="hl">YOU</span>: own photo, Level 0 then 1 — call out two numbers, write 3–4 pairs on the board — <span class="cut">CUT 1:40</span></td></tr>
+            <tr><td class="t">1:40</td><td>8 · LIVE Level 2: the check sends failures back once. "The checker never writes" (2 min)</td></tr>
+            <tr><td class="t">1:42</td><td>9 · Boardroom: Part 7's bill table — "the model never changed; what did you pay for?" (2 min)</td></tr>
+            <tr><td class="t">1:44</td><td>10 · Rule · check in code · human gate → HW #9 pitch. Monday Session 9, bring an industry — <span class="cut">HARD STOP 1:45</span></td></tr>
+        </table>
+
+        <h2>Live demo cues (slides 5–8) · your runs, Oct 20, Gemini 2.5 Flash</h2>
+        <div class="mono">PHOTO = Yen Vu's study desk (Unsplash): laptop, notebook, pens, sticky notes, books, lamp
+Level 0 → run B: "8 of 14 would be rejected"   ← the answer to the bet (run A: 9 of 15)
+          what gets caught: "Pens", "Highlighters", "Books (standing upright)" = piles, not objects;
+          three separate book entries; "Stack of sticky notes"; "Papers pinned to the wall"
+Level 1 → run B: "0 of 16"  · run A: "6 of 19" (books split by pose, pens split by color)
+Level 2 → run B: "Nothing failed — the check still ran"  · run A: one fix → "0 of 14"
+Part 7  → per 1,000 photos: L0 $2.79 · L1 $7.14 · L2 $7.14 when clean, $16.27 when it fixes (run A)</div>
+        <ul>
+            <li>Beat: "same model, same photo, same rules — run A needed the fix, run B didn't. That's what <b>likely</b> means. Code makes it <b>checked</b>"</li>
+            <li>Boardroom math: a fix costs ~$9 per 1,000 photos (under a cent each). If one 3D generation costs more than a cent, catching a single duplicate pays for the check</li>
+        </ul>
+
+        <h2>Facts you can say out loud</h2>
+        <ul>
+            <li>image-blaster: open source (MIT), Claude skills + World Labs + FAL; photo → walkable 3D world, meshes, sound. 11.6k GitHub stars on Oct 20, 2026. Your fork: github.com/harslan/image-blaster</li>
+            <li>The four Level 1 rules are condensed from its <b>.claude/skills/image-blast-uncover/IMAGE-BLAST.md</b>, which also bans "feels like", "suggests", "mysterious", "lonely"…</li>
+            <li>The question on slide 2 is a real reply under the launch post for Jig's 3D explainer site (ask.jig.com), Oct 2026; the founder answered that the code and instructions around the model are the product</li>
+            <li>Prices in the notebook: Gemini 2.5 Flash, $0.30 in / $2.50 out per 1M tokens (same as Monday's notebook)</li>
+        </ul>
+    </div>
+    <div>
+        <h2>Fix-its (the scramble)</h2>
+        <ul>
+            <li>Key not found → 🔑 Secrets, GOOGLE_API_KEY, Notebook access ON</li>
+            <li>2.5 "not found" on a new key → MODEL = "gemini-3.8-flash"</li>
+            <li>Class photo won't load → the cell falls back to upload; any photo works</li>
+            <li>iPhone photo (HEIC) shows no preview → fine, Gemini reads it; the cell says so</li>
+            <li>JSONDecodeError at Level 1 → re-run the cell once; JSON mode is reliable, not guaranteed (that's slide 8's point)</li>
+            <li>Their Level 0 has 0 rejects → great: "your photo was easy — try your bag"</li>
+            <li>429 → free tier ~10 calls/min; Level 2 is 2 calls; one cell at a time</li>
+            <li>"A red pen and a black pen are different!" → same shape, different paint: one model, recolored. The rule is image-blaster's own ("represent similar objects as one, with a count"). Debate welcome, 30 seconds</li>
+        </ul>
+
+        <h2>If behind at 1:36</h2>
+        <ul>
+            <li>Slide 7 becomes "watch me": skip the student run, keep the bet reveal</li>
+            <li>Slide 10 (rule · check · gate → HW #9) is untouchable</li>
+            <li>Midterm questions after 1:45 or by email — this slot used to be their buffer</li>
+        </ul>
+
+        <h2>Before / after</h2>
+        <ul>
+            <li>Class photo: Yen Vu's study desk on Unsplash (free license), loaded straight from Unsplash; its caption says "cozy", the first mood word the check rejects. To use your own, change PHOTO_URL</li>
+            <li>Run the notebook once more the morning of class, outputs visible (numbers above are from Oct 20 and will move a little; the pattern holds)</li>
+            <li>Tabs: slides-harness.html · the notebook (run) · github.com/harslan/image-blaster (IMAGE-BLAST.md open)</li>
+            <li>Canvas: nothing to post</li>
+            <li>After: note the board's Level 0 / Level 1 pairs — Session 9 can open with them</li>
+        </ul>
+    </div>
+    </div>
+</div>
+</body>
+</html>

@@ -147,7 +147,7 @@
     {
       "time": "Wed Dec 2 · 12:30 PM",
       "title": "What a Good Demo Looks Like",
-      "duration": "8 minutes",
+      "duration": "6 minutes",
       "description": "Five minutes at your station, the way the Demo Fair works.",
       "bulletPoints": [
         "Your first sentence: the problem, and whose it is. Not \"my agent uses Gemini\"",
@@ -157,7 +157,7 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 12:38 PM",
+      "time": "Wed Dec 2 · 12:36 PM",
       "title": "✍️ Your First Sentence",
       "duration": "5 minutes",
       "description": "Write it, then say it to your neighbor.",
@@ -168,7 +168,7 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 12:43 PM",
+      "time": "Wed Dec 2 · 12:41 PM",
       "title": "🎤 Dry Run Rounds",
       "duration": "30 minutes",
       "description": "Groups of three or four. Everyone demos once.",
@@ -180,21 +180,21 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:13 PM",
+      "time": "Wed Dec 2 · 1:11 PM",
       "title": "🎬 Record Your 60 Seconds",
-      "duration": "17 minutes",
+      "duration": "12 minutes",
       "description": "This is HW #11. Do it here, while your agent is running.",
       "bulletPoints": [
         "A 60-second screen recording (QuickTime, Loom, your phone) or three screenshots in order: the input, the agent working, the result",
         "Post it on Canvas with your first sentence",
-        "Still broken? Fix the 🔧 first and record tonight"
+        "Not finished in class? It is due Thu Dec 3, so you can record the rest tonight"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:30 PM",
+      "time": "Wed Dec 2 · 1:23 PM",
       "title": "Two on the Big Screen",
-      "duration": "8 minutes",
+      "duration": "5 minutes",
       "description": "Two volunteers play their 60 seconds.",
       "bulletPoints": [
         "The room asks the one question it would ask on Demo Day"
@@ -202,9 +202,22 @@
       "isBreak": false
     },
     {
-      "time": "Wed Dec 2 · 1:38 PM",
+      "time": "Wed Dec 2 · 1:28 PM",
+      "title": "🤗 Run One On Your Own Laptop",
+      "duration": "12 minutes",
+      "description": "A few of you asked. Here it is, with the wifi off.",
+      "bulletPoints": [
+        "Hugging Face is the public library where open models live. LM Studio is a free app that browses it and runs what you download",
+        "Gemma 4 E2B is small enough for a laptop. Apache 2.0, so you can use it commercially without asking anyone",
+        "Then airplane mode: no key, no bill, nobody able to switch it off. Everything else this semester needed somebody's permission",
+        "Do the download at home - the page has the steps. Get it running before Monday and bring it to the Fair"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 2 · 1:40 PM",
       "title": "See You on Demo Day",
-      "duration": "7 minutes",
+      "duration": "5 minutes",
       "description": "Five days to go.",
       "bulletPoints": [
         "Reply to two classmates' runs with the one question you'd ask. HW #11 Demo Dry Run due Thu Dec 3",
@@ -243,6 +256,15 @@
       "linkText": "Open Break It"
     },
     {
+      "title": "🤗 Run It On Your Own Laptop",
+      "url": "/session-12/run-it-local.html",
+      "description": "Asked for by students: install LM Studio, browse Hugging Face, download Gemma 4 E2B, and run a model with the wifi off. Do the download at home - it is a couple of gigabytes. Free, no account, no key.",
+      "icon": "download",
+      "badge": "Optional",
+      "badgeType": "tool",
+      "linkText": "Open the guide"
+    },
+    {
       "title": "🧰 Session 4 starter notebook · the safety net",
       "url": "https://colab.research.google.com/github/harslan/isom-260/blob/master/public/session-04/ISOM260_Session4_Build_Your_First_Agent_Gemini.ipynb",
       "description": "If OpenCode will not install, or you are starting from nothing: this is the agent loop, already built, on your class pass. Get one run working today, then build your front door on top of it.",
@@ -261,13 +283,22 @@
       "linkText": "Open"
     },
     {
-      "title": "Slide Deck · Welcome Back (Mon Nov 30)",
+      "title": "Slide Deck · Welcome Back (Mon Dec 1)",
       "url": "/session-12/slides-meeting1.html",
       "description": "Monday's class: the finish line, where you are, studio time, Swap and Try, and the road to Demo Day.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "interactive",
       "linkText": "Open slides"
+    },
+    {
+      "title": "Slide Deck · Demo Dry Run (Wed Dec 2)",
+      "url": "/session-12/slides-meeting2.html",
+      "description": "Wednesday's deck: what a good demo looks like, the dry run rounds, recording your 60 seconds, and running an open model on your own laptop with the wifi off.",
+      "icon": "presentation",
+      "badge": "Slides",
+      "badgeType": "tool",
+      "linkText": "Open the deck"
     },
     {
       "title": "🧪 The Exam · Colab Notebook (catch-up)",
@@ -390,10 +421,6 @@
   ],
   "takeaways": [
     {
-      "icon": "check-circle",
-      "text": "<strong>Simple and finished beats big and broken.</strong> One tool, one flow, one real person. If a part won't be ready by Dec 7, cut it now."
-    },
-    {
       "icon": "layout",
       "text": "<strong>Working code is not a product until someone else can use it.</strong> Your notebook runs because you know the order to press things in. A front door is what turns that into something a stranger can try."
     },
@@ -408,6 +435,10 @@
     {
       "icon": "users",
       "text": "<strong>The best test case is the message you didn't write.</strong> You can't think of your own blind spot. That's what the room is for."
+    },
+    {
+      "icon": "globe",
+      "text": "<strong>Not all AI needs somebody's permission.</strong> Open weights on Hugging Face run on your own machine with no key, no bill and no off switch. Slower and less capable than the frontier - and entirely yours. Most companies will end up needing both kinds."
     }
   ],
   "homework": [

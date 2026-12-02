@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run It On Your Own Laptop · ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg:#0a0e1a; --card:#141929; --line:rgba(0,229,255,.18); --cyan:#00e5ff; --magenta:#ff006e; --yellow:#ffd600; --green:#00e676; --purple:#b388ff; --text:#e8ecf4; --dim:#8892a8; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.55;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px); background-size: 36px 36px; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 70px; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.15rem; letter-spacing: -.02em; line-height: 1.15; margin-bottom: .6rem; }
+h2 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: .55rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+h2 .n { font-family: 'JetBrains Mono', monospace; font-size: .9rem; background: rgba(0,230,118,.15); color: var(--green); border-radius: 8px; padding: .1rem .55rem; }
+h2 .t { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--dim); font-weight: 500; }
+.grad { background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: .6rem; }
+p, li { color: var(--dim); font-size: 1.02rem; } p strong, li strong, td strong { color: var(--text); }
+p + p { margin-top: .5rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; margin: 1.1rem 0; }
+.card.hot { border-color: rgba(0,229,255,.5); box-shadow: 0 0 40px rgba(0,229,255,.08); }
+ol, ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .35rem; margin: .4rem 0; }
+pre, code { font-family: 'JetBrains Mono', monospace; }
+pre { background: #05080f; border: 1px solid #263048; border-radius: 10px; padding: .8rem .9rem; font-size: .88rem; color: #cfe8ff; white-space: pre-wrap; margin: .5rem 0; }
+code { background: rgba(0,229,255,.08); color: var(--cyan); border-radius: 5px; padding: .05rem .35rem; font-size: .9em; }
+.btns { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0; }
+.btn { appearance: none; border: 0; border-radius: 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: .98rem; padding: .75rem 1.05rem; cursor: pointer; text-decoration: none;
+  background: linear-gradient(135deg, var(--cyan), #7cf); color: #06121a; display: inline-flex; align-items: center; gap: .4rem; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid #56628a; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.copyrow { position: relative; } .copyrow .btn { position: absolute; top: .45rem; right: .45rem; padding: .35rem .7rem; font-size: .8rem; }
+.copyrow pre { padding-right: 5.5rem; }
+input[type=text] { width: 100%; font: inherit; font-family: 'JetBrains Mono', monospace; padding: .7rem .8rem; border-radius: 10px; border: 1px solid #3a4666; background: #0b1120; color: var(--text); margin: .3rem 0 .4rem; }
+.note { font-size: .9rem; } .ok { font-size: .9rem; min-height: 1.3rem; }
+.rub { display: flex; flex-direction: column; gap: .45rem; margin: .6rem 0; }
+.rub label { display: flex; gap: .7rem; align-items: flex-start; background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .6rem .8rem; cursor: pointer; color: var(--dim); }
+.rub label strong { color: var(--text); }
+.rub input { margin-top: .3rem; width: 1.15rem; height: 1.15rem; accent-color: var(--green); flex: none; }
+.rub .must { color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not { color: var(--magenta); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not ~ input, .rub label.bad input { accent-color: var(--magenta); }
+.verdict { border-radius: 12px; padding: .75rem .9rem; font-weight: 700; margin-top: .5rem; font-size: 1.02rem; }
+.v-pass { background: rgba(0,230,118,.12); color: var(--green); border: 1px solid rgba(0,230,118,.4); }
+.v-fail { background: rgba(255,0,110,.1); color: #ff6fa8; border: 1px solid rgba(255,0,110,.4); }
+.v-wait { background: #0f1424; color: var(--dim); border: 1px dashed #3a4666; font-weight: 500; }
+.tabs { display: flex; gap: .4rem; margin-top: .4rem; } .tabs button { flex: 1; }
+.tabs button.on { outline: 2px solid var(--cyan); }
+.score { font-family: 'JetBrains Mono', monospace; font-size: .95rem; color: var(--text); margin-top: .6rem; }
+.map { width: 100%; border-collapse: collapse; margin-top: .4rem; font-size: .95rem; }
+.map td { padding: .45rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--dim); vertical-align: top; }
+.map td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; padding-right: .9rem; }
+details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); font-weight: 700; }
+.warn { border-color: rgba(255,214,0,.4); } .warn b { color: var(--yellow); }
+.noreport { margin-top: .55rem; border-left: 3px solid var(--yellow); padding: .35rem .75rem; background: rgba(255,214,0,.06); border-radius: 0 10px 10px 0; font-size: .95rem; }
+.noreport a, li a { color: var(--cyan); }
+.idea { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .5rem; }
+.fl { display: block; font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .08em; color: var(--dim); margin-top: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .2rem; }
+.chips button { appearance: none; font: inherit; font-size: .88rem; border-radius: 999px; padding: .3rem .75rem; background: #0f1424; color: var(--text); border: 1px solid #3a4666; cursor: pointer; }
+.chips button:hover { border-color: var(--cyan); }
+.idea div { background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .55rem .75rem; font-size: .92rem; color: var(--dim); }
+@media (max-width: 600px) { .idea { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+</style>
+</head><body>
+<div class="wrap">
+  <div class="kicker">ISOM 260 · asked for by students · do this at home</div>
+  <h1>🤗 Run one on <span class="grad">your own laptop.</span></h1>
+  <p>All semester your agents have needed something from somebody: an API key, a class pass, a budget I had to raise, a gateway that could say no. That is how most AI works, and it is why this course spent so long on who holds the key.</p>
+  <p><strong>This is the other kind.</strong> A model that lives on your hard drive, answers with the wifi off, costs nothing per question, and cannot be switched off, metered, or logged by anyone. Forty minutes, mostly waiting for a download.</p>
+  <div class="noreport"><b>Do this on your own wifi, not in class.</b> The model is a couple of gigabytes. Twenty-five people downloading at once would take the classroom network down with it.</div>
+
+  <div class="card hot">
+    <h2><span class="n">1</span> Install LM Studio <span class="t">5 min</span></h2>
+    <p>A free app that browses Hugging Face, downloads models, and runs them on your machine. No terminal, no Python.</p>
+    <div class="btns"><a class="btn" href="https://lmstudio.ai/download" target="_blank" rel="noopener">Open lmstudio.ai/download</a></div>
+    <div class="card warn" style="margin:.7rem 0 0">
+      <p><b>⚠️ Get the right thing.</b> The site also pushes <b>Bionic</b>, a different, newer product with a paid tier. You want plain <b>LM Studio</b>. If a page asks you to create an account or pick a plan, back up - the app you want needs neither.</p>
+    </div>
+    <p class="note" style="margin-top:.6rem">The download page shows the build for whatever computer you are on. Mac, Windows, either is fine. The app is free for personal <em>and</em> work use.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span> Find the model <span class="t">2 min + download</span></h2>
+    <p>Open the <strong>search</strong> or <strong>discover</strong> tab. That search box is <strong>Hugging Face</strong> - the public library where open models live. You are browsing the real thing, not a curated store.</p>
+    <p>Search for <code>gemma 4</code>. Google released Gemma 4 in April 2026 in five sizes, from phone-sized to server-sized. You want a small one:</p>
+    <table class="map">
+      <tr><td>8 GB RAM or less</td><td><strong>E2B</strong>, smallest quantization offered. This is most laptops</td></tr>
+      <tr><td>16 GB RAM</td><td><strong>E2B</strong> at a higher quality, or <strong>E4B</strong></td></tr>
+      <tr><td>32 GB+ or an M-series Pro/Max</td><td><strong>E4B</strong>, or try <strong>12B</strong> and watch it struggle</td></tr>
+    </table>
+    <p class="note" style="margin-top:.6rem">Those letters and numbers next to each file - <code>Q4_K_M</code>, <code>Q8</code> - are <strong>quantization</strong>: the weights squeezed into fewer bits so they fit in your memory. Lower number, smaller file, slightly dumber model. A business decision, in a filename.</p>
+    <div class="noreport"><b>Rule of thumb:</b> the file has to fit in your RAM with room left over for everything else. If the app warns you the model is too large for your machine, believe it and pick smaller.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span> Talk to it <span class="t">2 min</span></h2>
+    <p>Load the model, then type something. Try the same prompt you have been giving your final project agent.</p>
+    <p>It will be slower than Gemini and it will know less. Notice what it still does well: the shape of an answer, following an instruction, writing something plausible. Then notice where it falls over.</p>
+  </div>
+
+  <div class="card hot">
+    <h2><span class="n">4</span> 🛫 The part worth doing <span class="t">30 seconds</span></h2>
+    <p><strong>Turn on airplane mode. Then keep talking to it.</strong></p>
+    <p>No wifi. No account. No key. No bill. Nobody logging the conversation, nobody rate-limiting you, nobody able to deprecate the model out from under you. It is a file on your disk that answers questions.</p>
+    <p class="note">That is the whole point of this page. Everything else is installation.</p>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ What you just learned</h2>
+    <table class="map">
+      <tr><td>Hugging Face</td><td>Where open models are published. Anyone can download the weights</td></tr>
+      <tr><td>Open weights</td><td>Gemma 4 is Apache 2.0 - you may use it commercially, no permission needed</td></tr>
+      <tr><td>Quantization</td><td>Trading a little quality for a much smaller file. Why a model fits your laptop at all</td></tr>
+      <tr><td>The real tradeoff</td><td>Frontier models are smarter. Local models are yours. Most companies will need both</td></tr>
+    </table>
+  </div>
+
+  <div class="card warn">
+    <h2>⚠️ If it will not work</h2>
+    <ul>
+      <li><b>Laptop too small, or no space.</b> Normal. A 2 GB download plus RAM headroom is a real ask. Watch someone else's on Demo Day</li>
+      <li><b>It runs, but painfully slowly.</b> Also normal, and the lesson. This is what "local" costs today</li>
+      <li><b>Chromebook or locked machine.</b> This one is not for you - nothing to fix, nothing missed</li>
+      <li><b>It asks for an account or a plan.</b> Wrong product. Back up and look for plain LM Studio</li>
+    </ul>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:1.4rem">Got it running? <strong>Bring it to Demo Day.</strong> Put it next to your agent and show somebody what runs with the wifi off.</p>
+</div>
+</body>
+</html>
