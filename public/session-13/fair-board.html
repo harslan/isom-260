@@ -151,7 +151,7 @@ tr.top3 td:first-child { font-weight: 800; }
     $("rows").innerHTML = st.length ? st.map((s, i) => `
       <tr class="${i < 3 && s.votes ? "top3" : ""}">
         <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
-        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
+        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.helped you ?? "–"}</td>
         <td class="tot">${s.total ?? "–"}</td>
       </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
 
