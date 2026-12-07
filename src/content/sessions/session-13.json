@@ -103,7 +103,7 @@
     {
       "time": "Mon Dec 7 · 1:20 PM",
       "title": "You Cannot Delegate What You Cannot Describe",
-      "duration": "7 minutes",
+      "duration": "6 minutes",
       "description": "The one sentence the whole class was proving - twice.",
       "bulletPoints": [
         "Your split proved it once. The lazy supervisor proved it again",
@@ -114,23 +114,24 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:27 PM",
-      "title": "🔧 Two Examples from n8n",
-      "duration": "9 minutes",
-      "description": "What your notebook is missing, drawn on a canvas: a trigger at the front and a brake before anything irreversible.",
+      "time": "Mon Dec 7 · 1:26 PM",
+      "title": "🔧 n8n: Two Walkthroughs",
+      "duration": "12 minutes",
+      "description": "What n8n is, then two business examples end to end: a lead that arrives at 11pm on a Saturday, and a refund the agent is not allowed to issue.",
       "bulletPoints": [
-        "① It runs without you: a New email trigger wakes the workflow at 2am. Nobody opened a notebook. That is 'persistence' as one node",
-        "The AI Agent node is what you already built - a regular workflow runs nodes in the order you chose, an agent node lets the model decide at runtime which tools to call",
-        "② It asks before it acts: Human Review on a specific tool. The agent shows exactly what it wants to do, and it does not fire until a person clicks approve in Slack",
-        "Neither of those made the agent smarter. A trigger and a brake is the whole difference between a notebook and something a company switches on",
-        "If you ever buy one of these tools: look for the trigger, and look for the brake"
+        "n8n is a canvas where each box is one step of a job - and one box can be an AI agent that decides at runtime which tools to use",
+        "① Saturday 11:04pm, a contact form is submitted. The agent reads it, checks the CRM and the calendar, and nine seconds later the prospect has a reply offering two genuinely free times. Monday you arrive to a booked meeting",
+        "② A customer wants a refund. The agent reads it, finds the order, checks the policy, drafts the reply - then stops and asks a manager in Slack: '$340 on order #1182, arrived damaged, policy section 4 covers it. Approve or deny?'",
+        "Nobody was there for the first, and that was fine - answering a form is reversible. Somebody had to be there for ten seconds on the second, because refunds are not",
+        "Which steps run unattended and which one needs a human is the judgment, and it is yours, not the model's",
+        "Nothing there made the agent smarter. A trigger at the front and a brake before anything irreversible. If you are ever asked to judge or buy one of these tools: find the trigger, find the brake"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:36 PM",
+      "time": "Mon Dec 7 · 1:38 PM",
       "title": "🎯 Your Turn, and Wednesday",
-      "duration": "9 minutes",
+      "duration": "7 minutes",
       "description": "Run it on your own project question, and what to bring on Wednesday.",
       "bulletPoints": [
         "Use the question a visitor will actually ask you on Wednesday",
@@ -213,7 +214,7 @@
     {
       "title": "Slide Deck · Orchestration (Mon Dec 7)",
       "url": "/session-13/slides-meeting1.html",
-      "description": "Monday's deck: the three products that converged, the supervisor-and-workers pattern, breaking it on purpose, why specification is the bottleneck, and two n8n examples showing the trigger and the brake.",
+      "description": "Monday's deck: the three products that converged, the supervisor-and-workers pattern, breaking it on purpose, the one sentence it all proves, and two n8n walkthroughs - the after-hours lead and the refund that needs a human.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "tool",

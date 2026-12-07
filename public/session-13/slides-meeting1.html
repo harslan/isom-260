@@ -678,7 +678,7 @@
     <div class="glow-orb glow-orb-3"></div>
 
     <div class="deck-progress"><div class="deck-progress-fill" id="progressFill"></div></div>
-    <div class="slide-counter" id="slideCounter">1 / 16</div>
+    <div class="slide-counter" id="slideCounter">1 / 18</div>
     <div class="nav-hint" id="navHint">→ to advance · F for fullscreen</div>
     <div class="slide-hint" id="slideHint"></div>
 
@@ -838,52 +838,71 @@
     </section>
     <section class="slide">
         <div class="slide-inner">
-            <div class="slide-label cyan">What you built is missing two things</div>
-            <h2 class="slide-title" style="margin-bottom:.5rem">Yours only runs when<br>you <span class="gradient-text">press play.</span></h2>
-            <p class="slide-sub" style="margin-bottom:.4rem">The $100-a-month products do two things your notebook cannot. Here is the first, on a canvas.</p>
-            <div class="slide-label yellow" style="margin-top:.9rem">① It runs without you · inbox triage in n8n</div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0">
-                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">trigger</span><span style="font-size:.95rem;font-weight:700">New email</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">ai agent node</span><span style="font-size:.95rem;font-weight:700">Read it, decide</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">tools</span><span style="font-size:.95rem;font-weight:700">CRM · Calendar</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">switch</span><span style="font-size:.95rem;font-weight:700">Route it</span></div>
+            <div class="slide-label cyan">First - what is n8n?</div>
+            <h2 class="slide-title" style="margin-bottom:1rem">A <span class="gradient-text">canvas</span> where each box<br>is one step of a job.</h2>
+            <div class="check-list" style="max-width:1000px">
+                <div class="check-item frag"><div class="check-icon"><i data-lucide="mouse-pointer-2"></i></div>
+                    <div class="check-text">You drag boxes and draw lines between them <span>no code, and you can see the whole job at once</span></div></div>
+                <div class="check-item frag"><div class="check-icon"><i data-lucide="plug"></i></div>
+                    <div class="check-text">Boxes connect to things you already use <span>Gmail, Slack, Sheets, a CRM, your database</span></div></div>
+                <div class="check-item frag"><div class="check-icon"><i data-lucide="brain"></i></div>
+                    <div class="check-text">And <strong>one box can be an AI agent</strong> <span>that is the part you built today</span></div></div>
             </div>
-            <div class="wall frag"><b>The green box is the whole difference.</b> Nobody opened a notebook. An email arrived at 2am and the workflow woke up. <b>That is "persistence"</b> - the first of the four hard parts from earlier, as one node.</div>
-            <p class="footer-note frag">And the agent node is the part you already built: a regular workflow runs nodes in a fixed order you chose, while an <strong style="color:var(--text-primary)">AI Agent node lets the model decide at runtime which tools to call and in what order.</strong> Same idea as your supervisor.</p>
+            <div class="wall frag"><b>The difference that matters:</b> an ordinary box does the same thing every time, in the order you drew. An <b>AI Agent box decides at runtime</b> which of its tools to use and in what order - exactly like your supervisor choosing three questions.</div>
         </div>
     </section>
     <section class="slide">
         <div class="slide-inner">
-            <div class="slide-label magenta">② It asks before it acts</div>
-            <h2 class="slide-title" style="margin-bottom:.5rem">The <span class="gradient-text">brake.</span></h2>
-            <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0">
-                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">ai agent node</span><span style="font-size:.95rem;font-weight:700">Draft the reply</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(255,0,110,.1);border:1.5px solid var(--magenta);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">human review</span><span style="font-size:.95rem;font-weight:700">Approve / Reject</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(255,0,110,.1);border:1.5px solid var(--magenta);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">wait</span><span style="font-size:.95rem;font-weight:700">Paused…</span></div>
-                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
-                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">only on yes</span><span style="font-size:.95rem;font-weight:700">Send</span></div>
+            <div class="slide-label yellow">① The lead that came in at 11pm on a Saturday</div>
+            <p class="slide-sub" style="margin-bottom:.3rem">A small business. Someone fills in the contact form on the website. Everyone is asleep.</p>
+            <div style="display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;margin:.9rem 0">
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">trigger</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Form submitted</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">the website</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">ai agent</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Read it. Who is this?</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">real lead? job application? spam?</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">tools</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">CRM + Calendar</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">is this a customer? when are we free?</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,214,0,.08);border:1.5px solid var(--yellow);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">switch</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Route it</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">three branches</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">action</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Reply + log it</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">two real open times</span></div>
             </div>
-            <p class="slide-sub" style="margin-bottom:.9rem">The agent shows you <strong style="color:var(--text-primary)">exactly which tool it wants to use and with what</strong>, and the tool does not fire until a person clicks. The approval goes to Slack, email or chat. The workflow can sit paused for hours.</p>
-            <div class="duo frag">
-                <div class="panel cool"><div class="emo">📓</div><h3>Your notebook</h3>
-                    <p>No trigger. No brake.<br><br>It runs when you run it, and whatever it decides, it just does.</p></div>
-                <div class="panel hot"><div class="emo">🏭</div><h3>Production</h3>
-                    <p>A trigger at the front, a brake before anything irreversible.<br><br>Email, money, deleting things - those get a human.</p></div>
-            </div>
+            <div class="wall frag"><b>Saturday, 11:04pm.</b> Nine seconds later the prospect has a personal reply offering two times that are genuinely free, and the CRM has a new row. <b>Monday morning you arrive to a booked meeting.</b></div>
+            <p class="footer-note frag">Nobody was awake. Speed-to-lead is one of the most measured numbers in sales, and this is a worked example of buying it outright.</p>
         </div>
     </section>
     <section class="slide">
         <div class="slide-inner">
-            <div class="slide-label green">Why this is the whole lesson</div>
-            <div class="big-statement" style="font-size:clamp(1.9rem,4.2vw,3.3rem)">Nothing there made the<br>agent <span class="hl">smarter.</span></div>
-            <p class="slide-sub frag" style="margin-top:1.5rem">A trigger and a brake. That is what separates a notebook from something a company would actually switch on - and it is what those three products spent a year building.</p>
-            <div class="wall frag"><b>n8n is where you can see it.</b> Dots, Duet and Grok Bot do all of this behind a subscription, where you cannot look. On a canvas it is four boxes and an arrow. If you ever have to judge one of these tools, or buy one, <b>look for the trigger and look for the brake.</b></div>
-            <p class="footer-note frag">Free 14-day trial, no card, if you want to try it over the break. Not required, not graded.</p>
+            <div class="slide-label magenta">② The refund the agent is not allowed to issue</div>
+            <p class="slide-sub" style="margin-bottom:.3rem">A customer emails: the thing arrived broken, they want their money back.</p>
+            <div style="display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;margin:.9rem 0">
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">trigger</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">New email</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">support inbox</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">ai agent</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Find the order</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">read the complaint</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">tool</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Check the policy</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">is this covered?</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(255,0,110,.1);border:1.5px solid var(--magenta);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">human review</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Ask a person</span><span style="display:block;font-size:.68rem;color:var(--text-dim);margin-top:.15rem">pauses here</span></div><span style="color:var(--text-dim);font-size:1.25rem">→</span>
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:9px;padding:.5rem .65rem;min-width:104px;max-width:150px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.15rem">only on yes</span><span style="font-size:.88rem;font-weight:700;line-height:1.15;display:block">Refund + reply</span></div>
+            </div>
+            <div class="mono frag" style="white-space:normal;text-align:left;max-width:860px;margin:.6rem auto 0">
+            <b>What the manager actually sees, in Slack:</b><br>
+            "I want to refund <b>$340</b> on order <b>#1182</b>. Reason: arrived damaged, photo attached, policy section 4 covers it. The customer has ordered 6 times before."<br>
+            <span style="color:var(--green)">[ Approve ]</span> &nbsp; <span style="color:var(--magenta)">[ Deny ]</span></div>
+            <p class="footer-note frag">Ten seconds of a human's attention. The agent did the reading, the lookup and the drafting - and stopped at the one step that moves money.</p>
+        </div>
+    </section>
+    <section class="slide">
+        <div class="slide-inner">
+            <div class="slide-label green">Put the two side by side</div>
+            <div class="duo">
+                <div class="panel cool frag"><div class="emo">🌙</div><h3>Nobody was there</h3>
+                    <p>And that was <strong>fine</strong>. Answering a form at 11pm is reversible - the worst case is a slightly awkward email.<br><br>So let it run.</p></div>
+                <div class="panel hot frag"><div class="emo">✋</div><h3>Somebody had to be there</h3>
+                    <p>For <strong>ten seconds</strong>. Refunds are not reversible, and a wrong one costs real money.<br><br>So put a person exactly there, and nowhere else.</p></div>
+            </div>
+            <div class="wall frag"><b>That is the judgment, and it is yours, not the model's.</b> Which steps can run unattended, and which single step needs a human. Get that wrong in either direction and you either lose the weekend's leads or you need somebody watching a screen all night.</div>
+        </div>
+    </section>
+    <section class="slide">
+        <div class="slide-inner">
+            <div class="slide-label purple">Notice what you did <em>not</em> need</div>
+            <div class="big-statement" style="font-size:clamp(1.9rem,4.2vw,3.3rem)">Nothing there made<br>the agent <span class="hl">smarter.</span></div>
+            <p class="slide-sub frag" style="margin-top:1.5rem">A <strong style="color:var(--text-primary)">trigger</strong> at the front so it starts without you, and a <strong style="color:var(--text-primary)">brake</strong> before anything you cannot take back. Same model as your notebook.</p>
+            <div class="wall frag"><b>Dots, Duet and Grok Bot are doing exactly this, behind a subscription where you cannot look.</b> On a canvas it is five boxes. So if you are ever handed one of these tools to judge, or asked to buy one: <b>find the trigger, and find the brake.</b> If it has no brake, it is not ready for anything that costs money.</div>
+            <p class="footer-note frag">Free 14-day trial, no card, if you want a play over the break. Not required, not graded.</p>
         </div>
     </section>
     <section class="slide">

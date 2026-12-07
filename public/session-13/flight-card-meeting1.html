@@ -37,9 +37,9 @@
         <tr><td class="t">12:40</td><td>So what was the hard part? <span class="sub">(6 min &middot; slide 4)</span></td></tr>
         <tr><td class="t">12:46</td><td class="cut">&#128736;&#65039; BUILD IT &mdash; then run <b>their own</b> split <span class="sub">(23 min &middot; slides 5&ndash;7)</span></td></tr>
         <tr><td class="t">1:09</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(11 min &middot; slides 8&ndash;9)</span></td></tr>
-        <tr><td class="t">1:20</td><td class="cut">THE SENTENCE &mdash; you cannot delegate what you cannot describe <span class="sub">(7 min &middot; slides 10&ndash;11)</span></td></tr>
-        <tr><td class="t">1:27</td><td>&#128295; Two examples from n8n &mdash; the trigger and the brake <span class="sub">(9 min &middot; slides 11&ndash;13)</span></td></tr>
-        <tr><td class="t">1:36</td><td>&#127919; Your turn, and Wednesday <span class="sub">(9 min &middot; slides 15&ndash;16)</span></td></tr>
+        <tr><td class="t">1:20</td><td class="cut">THE SENTENCE &mdash; you cannot delegate what you cannot describe <span class="sub">(6 min &middot; slides 10&ndash;11)</span></td></tr>
+        <tr><td class="t">1:26</td><td class="cut">&#128295; n8n &mdash; what it is, then two walkthroughs <span class="sub">(12 min &middot; slides 12&ndash;16)</span></td></tr>
+        <tr><td class="t">1:38</td><td>&#127919; Your turn, and Wednesday <span class="sub">(7 min &middot; slides 17&ndash;18)</span></td></tr>
     </table>
 
     <h2>The day in one sentence</h2>
@@ -96,19 +96,44 @@
         <li><i>"The agent guesses too. It just guesses faster, in parallel, and bills you four times for it."</i></li>
     </ul>
 
-    <h2>&#128295; n8n &middot; 1:28 &middot; nine minutes, no accounts</h2>
-    <p>Two drawn canvases, not a live demo &mdash; <span class="hl">do not sign in to anything on stage.</span> The point is not the tool, it is the two things their notebook does not have.</p>
+    <h2>&#128295; n8n &middot; 1:26 &middot; twelve minutes, two walkthroughs, no accounts</h2>
+    <p><span class="hl">Drawn canvases, not a live demo &mdash; do not sign in to anything on stage.</span> Walk each one left to right, box by box, out loud. The nodes are labelled so you can read them off the screen.</p>
+
+    <p><b>First, what it is (slide 12):</b> a canvas where each box is one step of a job, you drag boxes and draw lines, and the boxes connect to Gmail, Slack, Sheets, a CRM. <b>The line that matters:</b> an ordinary box does the same thing every time in the order you drew it &mdash; <i>"an AI Agent box decides at runtime which of its tools to use. That is your supervisor, on a canvas."</i></p>
+
+    <h2>&#9312; The 11pm lead &middot; slide 13 &middot; walk it left to right</h2>
     <table>
-        <tr><td class="t">&#9312;</td><td><b>It runs without you.</b> A <i>New email</i> trigger wakes the workflow at 2am. Point at the green box: "nobody opened a notebook." That is persistence &mdash; the first of your four hard parts &mdash; as one node</td></tr>
-        <tr><td class="t">&#9313;</td><td><b>It asks before it acts.</b> Human Review sits on one specific tool. The agent shows exactly what it wants to send, and it does not fire until somebody clicks approve in Slack. The workflow can sit paused for hours</td></tr>
+        <tr><td class="t">Trigger</td><td>"Someone fills in the contact form. Saturday night. Everyone is asleep."</td></tr>
+        <tr><td class="t">AI agent</td><td>"It reads it and works out what this is &mdash; a real lead, a job application, or spam."</td></tr>
+        <tr><td class="t">Tools</td><td>"It checks the CRM: have we dealt with them before? And the calendar: when are we actually free?"</td></tr>
+        <tr><td class="t">Switch</td><td>"Three branches. Job application goes to HR, spam is dropped, real lead continues."</td></tr>
+        <tr><td class="t">Action</td><td>"Replies with <b>two times that are genuinely open</b>, and logs them in the CRM."</td></tr>
     </table>
-    <p><b>The bridge back to what they built:</b> a regular workflow runs nodes in the order you chose; an AI Agent node lets the model decide at runtime which tools to call and in what order. <i>"That is your supervisor, on a canvas."</i></p>
-    <p class="cut"><b>The line that closes it:</b> "Nothing there made the agent smarter. A trigger and a brake &mdash; that is the whole difference between a notebook and something a company would switch on." Then: if they ever have to judge or buy one of these tools, <b>look for the trigger and look for the brake.</b></p>
+    <p class="cut"><b>The payoff line:</b> "Saturday 11:04pm. Nine seconds later they have a personal reply. <b>Monday morning you arrive to a booked meeting.</b> Nobody was awake."</p>
+    <p class="sub">If anybody asks whether that is really worth it: speed-to-lead is one of the most measured numbers in sales. This is a worked example of buying it outright.</p>
+
+    <h2>&#9313; The refund &middot; slide 14 &middot; the one with the brake</h2>
+    <table>
+        <tr><td class="t">Trigger</td><td>"Customer emails support. The thing arrived broken, they want their money back."</td></tr>
+        <tr><td class="t">Agent</td><td>"Finds the order, reads the complaint."</td></tr>
+        <tr><td class="t">Tool</td><td>"Checks the refund policy. Is this covered?"</td></tr>
+        <tr><td class="t" style="color:var(--magenta)">Human</td><td><b>Stop here and read the Slack message off the slide, word for word.</b> That is the whole point &mdash; the agent states the amount, the order, the reason, the policy section and the customer's history, then waits</td></tr>
+        <tr><td class="t">Only on yes</td><td>"Refund goes out, email goes out. On deny, it escalates."</td></tr>
+    </table>
+    <p class="cut"><b>The payoff line:</b> "Ten seconds of a human's attention. The agent did the reading, the lookup and the drafting, and stopped at the one step that moves money."</p>
+
+    <h2>&#127919; Then land the pair &middot; slides 15&ndash;16</h2>
+    <ul>
+        <li><b>Nobody was there, and that was fine.</b> Answering a form at 11pm is reversible &mdash; worst case is a slightly awkward email</li>
+        <li><b>Somebody had to be there, for ten seconds.</b> Refunds are not reversible</li>
+        <li class="cut"><b>"Which steps run unattended and which one needs a human &mdash; that judgment is yours, not the model's."</b> Get it wrong either way and you either lose the weekend's leads, or you need somebody watching a screen all night</li>
+        <li><b>Then the close:</b> nothing there made the agent smarter. A trigger and a brake. <i>"If you are ever asked to judge one of these tools, or buy one: find the trigger, find the brake. If it has no brake, it is not ready for anything that costs money."</i></li>
+    </ul>
     <p class="sub">Mention the free 14-day trial once, as an over-the-break option. Not required, not graded, and do not spend class time on signups two days before their final is due.</p>
 
     <h2>&#128194; What you open today</h2>
     <table>
-        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 16 slides, F for fullscreen</td></tr>
+        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 18 slides, F for fullscreen</td></tr>
         <tr><td class="t">Notebook</td><td>Colab, from the repo. <b>Open it yourself first and run it once</b> &mdash; it takes 30 seconds and it warms the gateway</td></tr>
         <tr><td class="t">Board</td><td>Write the class-pass format up: <span class="mono" style="display:inline;padding:0.1rem 0.3rem">CODE:First L</span></td></tr>
     </table>
@@ -121,7 +146,7 @@
         <li><b>Somebody blows their $2 cap.</b> Unlikely at 8 calls, but the control room can raise it mid-class</li>
         <li><b>Nobody finishes the build by 1:10.</b> Move on anyway. The break-it cell is self-contained and it is the more important half</li>
         <li><b>They are flat</b> &mdash; final project is due Wednesday and they are tired. Lean on "this is useful for Wednesday" rather than on the theory</li>
-        <li><b>Running long at 1:28.</b> Cut the n8n block to the second canvas only &mdash; the brake is the half that matters. Do <b>not</b> cut the Wednesday block; the "bring one real problem" rule is new and they need it</li>
+        <li><b>Running long at 1:26.</b> Cut n8n to the refund walkthrough only &mdash; the brake is the half that matters. Do <b>not</b> cut the Wednesday block; the "bring one real problem" rule is new and they need it</li>
     </ul>
 
     <h2>Lines to say</h2>
