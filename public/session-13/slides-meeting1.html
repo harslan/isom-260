@@ -678,7 +678,7 @@
     <div class="glow-orb glow-orb-3"></div>
 
     <div class="deck-progress"><div class="deck-progress-fill" id="progressFill"></div></div>
-    <div class="slide-counter" id="slideCounter">1 / 12</div>
+    <div class="slide-counter" id="slideCounter">1 / 15</div>
     <div class="nav-hint" id="navHint">→ to advance · F for fullscreen</div>
     <div class="slide-hint" id="slideHint"></div>
 
@@ -824,6 +824,56 @@
             <div class="big-statement" style="font-size:clamp(2rem,4.4vw,3.6rem)">Orchestration is<br><span class="hl">delegation.</span></div>
             <p class="slide-sub frag" style="margin-top:1.6rem">A manager who writes vague assignments gets vague work back. You have been on the receiving end of that - you did not need an AI course to learn it.</p>
             <div class="wall frag"><b>It turns out to be true of agents for the same reason it is true of people.</b> Which is why the people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely.</div>
+        </div>
+    </section>
+    <section class="slide">
+        <div class="slide-inner">
+            <div class="slide-label cyan">What you built is missing two things</div>
+            <h2 class="slide-title" style="margin-bottom:.5rem">Yours only runs when<br>you <span class="gradient-text">press play.</span></h2>
+            <p class="slide-sub" style="margin-bottom:.4rem">The $100-a-month products do two things your notebook cannot. Here is the first, on a canvas.</p>
+            <div class="slide-label yellow" style="margin-top:.9rem">① It runs without you · inbox triage in n8n</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0">
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">trigger</span><span style="font-size:.95rem;font-weight:700">New email</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">ai agent node</span><span style="font-size:.95rem;font-weight:700">Read it, decide</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">tools</span><span style="font-size:.95rem;font-weight:700">CRM · Calendar</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">switch</span><span style="font-size:.95rem;font-weight:700">Route it</span></div>
+            </div>
+            <div class="wall frag"><b>The green box is the whole difference.</b> Nobody opened a notebook. An email arrived at 2am and the workflow woke up. <b>That is "persistence"</b> - the first of the four hard parts from earlier, as one node.</div>
+            <p class="footer-note frag">And the agent node is the part you already built: a regular workflow runs nodes in a fixed order you chose, while an <strong style="color:var(--text-primary)">AI Agent node lets the model decide at runtime which tools to call and in what order.</strong> Same idea as your supervisor.</p>
+        </div>
+    </section>
+    <section class="slide">
+        <div class="slide-inner">
+            <div class="slide-label magenta">② It asks before it acts</div>
+            <h2 class="slide-title" style="margin-bottom:.5rem">The <span class="gradient-text">brake.</span></h2>
+            <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:1.1rem 0">
+                <div style="background:rgba(255,255,255,.04);border:1.5px solid var(--cyan);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">ai agent node</span><span style="font-size:.95rem;font-weight:700">Draft the reply</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(255,0,110,.1);border:1.5px solid var(--magenta);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">human review</span><span style="font-size:.95rem;font-weight:700">Approve / Reject</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(255,0,110,.1);border:1.5px solid var(--magenta);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">wait</span><span style="font-size:.95rem;font-weight:700">Paused…</span></div>
+                <span style="color:var(--text-dim);font-size:1.5rem">→</span>
+                <div style="background:rgba(0,230,118,.1);border:1.5px solid var(--green);border-radius:10px;padding:.6rem .8rem;min-width:116px;text-align:center"><span style="font-family:JetBrains Mono,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.2rem">only on yes</span><span style="font-size:.95rem;font-weight:700">Send</span></div>
+            </div>
+            <p class="slide-sub" style="margin-bottom:.9rem">The agent shows you <strong style="color:var(--text-primary)">exactly which tool it wants to use and with what</strong>, and the tool does not fire until a person clicks. The approval goes to Slack, email or chat. The workflow can sit paused for hours.</p>
+            <div class="duo frag">
+                <div class="panel cool"><div class="emo">📓</div><h3>Your notebook</h3>
+                    <p>No trigger. No brake.<br><br>It runs when you run it, and whatever it decides, it just does.</p></div>
+                <div class="panel hot"><div class="emo">🏭</div><h3>Production</h3>
+                    <p>A trigger at the front, a brake before anything irreversible.<br><br>Email, money, deleting things - those get a human.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="slide">
+        <div class="slide-inner">
+            <div class="slide-label green">Why this is the whole lesson</div>
+            <div class="big-statement" style="font-size:clamp(1.9rem,4.2vw,3.3rem)">Nothing there made the<br>agent <span class="hl">smarter.</span></div>
+            <p class="slide-sub frag" style="margin-top:1.5rem">A trigger and a brake. That is what separates a notebook from something a company would actually switch on - and it is what those three products spent a year building.</p>
+            <div class="wall frag"><b>n8n is where you can see it.</b> Dots, Duet and Grok Bot do all of this behind a subscription, where you cannot look. On a canvas it is four boxes and an arrow. If you ever have to judge one of these tools, or buy one, <b>look for the trigger and look for the brake.</b></div>
+            <p class="footer-note frag">Free 14-day trial, no card, if you want to try it over the break. Not required, not graded.</p>
         </div>
     </section>
     <section class="slide">

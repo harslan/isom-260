@@ -35,10 +35,10 @@
         <tr><td class="t">12:30</td><td>Three products, eight weeks &mdash; Grok Bot, Dots, Duet <span class="sub">(8 min &middot; slides 1&ndash;2)</span></td></tr>
         <tr><td class="t">12:38</td><td>So what was the hard part? <span class="sub">(7 min &middot; slide 3)</span></td></tr>
         <tr><td class="t">12:45</td><td class="cut">&#128736;&#65039; BUILD IT &mdash; supervisor and workers, in Colab <span class="sub">(25 min &middot; slides 4&ndash;6)</span></td></tr>
-        <tr><td class="t">1:10</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(12 min &middot; slides 7&ndash;8)</span></td></tr>
-        <tr><td class="t">1:22</td><td>Specification is the bottleneck <span class="sub">(8 min &middot; slides 9&ndash;10)</span></td></tr>
-        <tr><td class="t">1:30</td><td>&#127919; Your turn &mdash; run it on their own project <span class="sub">(10 min &middot; slide 11)</span></td></tr>
-        <tr><td class="t">1:40</td><td>Wednesday <span class="sub">(5 min &middot; slide 12)</span></td></tr>
+        <tr><td class="t">1:09</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(12 min &middot; slides 7&ndash;8)</span></td></tr>
+        <tr><td class="t">1:21</td><td>Specification is the bottleneck <span class="sub">(7 min &middot; slides 9&ndash;10)</span></td></tr>
+        <tr><td class="t">1:28</td><td>&#128295; Two examples from n8n &mdash; the trigger and the brake <span class="sub">(9 min &middot; slides 11&ndash;13)</span></td></tr>
+        <tr><td class="t">1:37</td><td>&#127919; Your turn, and Wednesday <span class="sub">(8 min &middot; slides 14&ndash;15)</span></td></tr>
     </table>
 
     <h2>The day in one breath</h2>
@@ -80,9 +80,19 @@
         <li>Close it: <i>"the people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely."</i></li>
     </ul>
 
+    <h2>&#128295; n8n &middot; 1:28 &middot; nine minutes, no accounts</h2>
+    <p>Two drawn canvases, not a live demo &mdash; <span class="hl">do not sign in to anything on stage.</span> The point is not the tool, it is the two things their notebook does not have.</p>
+    <table>
+        <tr><td class="t">&#9312;</td><td><b>It runs without you.</b> A <i>New email</i> trigger wakes the workflow at 2am. Point at the green box: "nobody opened a notebook." That is persistence &mdash; the first of your four hard parts &mdash; as one node</td></tr>
+        <tr><td class="t">&#9313;</td><td><b>It asks before it acts.</b> Human Review sits on one specific tool. The agent shows exactly what it wants to send, and it does not fire until somebody clicks approve in Slack. The workflow can sit paused for hours</td></tr>
+    </table>
+    <p><b>The bridge back to what they built:</b> a regular workflow runs nodes in the order you chose; an AI Agent node lets the model decide at runtime which tools to call and in what order. <i>"That is your supervisor, on a canvas."</i></p>
+    <p class="cut"><b>The line that closes it:</b> "Nothing there made the agent smarter. A trigger and a brake &mdash; that is the whole difference between a notebook and something a company would switch on." Then: if they ever have to judge or buy one of these tools, <b>look for the trigger and look for the brake.</b></p>
+    <p class="sub">Mention the free 14-day trial once, as an over-the-break option. Not required, not graded, and do not spend class time on signups two days before their final is due.</p>
+
     <h2>&#128194; What you open today</h2>
     <table>
-        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 12 slides, F for fullscreen</td></tr>
+        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 15 slides, F for fullscreen</td></tr>
         <tr><td class="t">Notebook</td><td>Colab, from the repo. <b>Open it yourself first and run it once</b> &mdash; it takes 30 seconds and it warms the gateway</td></tr>
         <tr><td class="t">Board</td><td>Write the class-pass format up: <span class="mono" style="display:inline;padding:0.1rem 0.3rem">CODE:First L</span></td></tr>
     </table>
@@ -93,7 +103,7 @@
         <li><b>Somebody blows their $2 cap.</b> Unlikely at 8 calls, but the control room can raise it mid-class</li>
         <li><b>Nobody finishes the build by 1:10.</b> Move on anyway. The break-it cell is self-contained and it is the more important half</li>
         <li><b>They are flat</b> &mdash; final project is due Wednesday and they are tired. Lean on "this is useful for Wednesday" rather than on the theory</li>
-        <li><b>Running long at 1:40.</b> Cut your turn. Do <b>not</b> cut the Wednesday block &mdash; the "bring one real problem" rule is new and they need it</li>
+        <li><b>Running long at 1:28.</b> Cut the n8n block to the second canvas only &mdash; the brake is the half that matters. Do <b>not</b> cut the Wednesday block; the "bring one real problem" rule is new and they need it</li>
     </ul>
 
     <h2>Lines to say</h2>
@@ -104,6 +114,8 @@
         <li>"Read the split, not the answer."</li>
         <li>"Same model, same cost. One sentence changed."</li>
         <li>"Orchestration is delegation. You already know how this fails."</li>
+        <li>"Nobody opened a notebook. The email arrived and it woke up."</li>
+        <li>"A trigger and a brake. Nothing there made it smarter."</li>
         <li>"Describe the job precisely. That was the whole semester."</li>
     </ul>
 </div>

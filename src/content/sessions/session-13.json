@@ -64,7 +64,7 @@
     {
       "time": "Mon Dec 7 · 12:45 PM",
       "title": "🛠️ Build It: Supervisor and Workers",
-      "duration": "25 minutes",
+      "duration": "24 minutes",
       "description": "About twenty lines in Colab on your class pass. One agent alone, then a team.",
       "bulletPoints": [
         "First: one business question, one agent, one call. Note how broad and safe the answer is",
@@ -76,7 +76,7 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:10 PM",
+      "time": "Mon Dec 7 · 1:09 PM",
       "title": "💥 Break It",
       "duration": "12 minutes",
       "description": "Change one sentence in the supervisor's instruction and run the identical machine.",
@@ -89,9 +89,9 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:22 PM",
+      "time": "Mon Dec 7 · 1:21 PM",
       "title": "Specification Is the Bottleneck",
-      "duration": "8 minutes",
+      "duration": "7 minutes",
       "description": "Why most multi-agent projects fail, and it is not the AI.",
       "bulletPoints": [
         "Roughly 1 in 12 companies has multi-agent orchestration genuinely working",
@@ -102,24 +102,28 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:30 PM",
-      "title": "🎯 Your Turn",
-      "duration": "10 minutes",
-      "description": "Run it on a real question from your own final project.",
+      "time": "Mon Dec 7 · 1:28 PM",
+      "title": "🔧 Two Examples from n8n",
+      "duration": "9 minutes",
+      "description": "What your notebook is missing, drawn on a canvas: a trigger at the front and a brake before anything irreversible.",
       "bulletPoints": [
-        "Use the question a visitor will actually ask you on Wednesday",
-        "Run it twice: a careless supervisor, then a careful one where you name the three roles yourself",
-        "Keep the better one and know why",
-        "If orchestration does not beat one good prompt for your problem, that is a real finding - say so on Wednesday"
+        "① It runs without you: a New email trigger wakes the workflow at 2am. Nobody opened a notebook. That is 'persistence' as one node",
+        "The AI Agent node is what you already built - a regular workflow runs nodes in the order you chose, an agent node lets the model decide at runtime which tools to call",
+        "② It asks before it acts: Human Review on a specific tool. The agent shows exactly what it wants to do, and it does not fire until a person clicks approve in Slack",
+        "Neither of those made the agent smarter. A trigger and a brake is the whole difference between a notebook and something a company switches on",
+        "If you ever buy one of these tools: look for the trigger, and look for the brake"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:40 PM",
-      "title": "Wednesday",
-      "duration": "5 minutes",
-      "description": "What is due and what to bring.",
+      "time": "Mon Dec 7 · 1:37 PM",
+      "title": "🎯 Your Turn, and Wednesday",
+      "duration": "8 minutes",
+      "description": "Run it on your own project question, and what to bring on Wednesday.",
       "bulletPoints": [
+        "Use the question a visitor will actually ask you on Wednesday",
+        "Run it twice: a careless supervisor, then a careful one where you name the three roles yourself",
+        "Keep the better one and know why",
         "Final project due Wed Dec 9, 11:59 PM - notebook and 1-page brief on Canvas",
         "Demo Fair in class Wednesday: all of you, at your laptops",
         "🎯 Bring one real problem of your own - an email you owe, a spreadsheet you are stuck in, a decision you keep postponing"
@@ -197,7 +201,7 @@
     {
       "title": "Slide Deck · Orchestration (Mon Dec 7)",
       "url": "/session-13/slides-meeting1.html",
-      "description": "Monday's deck: the three products that converged, the supervisor-and-workers pattern, breaking it on purpose, and why specification is the bottleneck.",
+      "description": "Monday's deck: the three products that converged, the supervisor-and-workers pattern, breaking it on purpose, why specification is the bottleneck, and two n8n examples showing the trigger and the brake.",
       "icon": "presentation",
       "badge": "Slides",
       "badgeType": "tool",
