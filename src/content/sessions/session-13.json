@@ -38,8 +38,20 @@
   "agenda": [
     {
       "time": "Mon Dec 7 · 12:30 PM",
+      "title": "✍️ Write Your Three Questions",
+      "duration": "3 minutes",
+      "description": "On paper, before anything is explained. A campus coffee shop is considering a second location in the library. You have three analysts and one day.",
+      "bulletPoints": [
+        "Write the three questions you would assign them. Ninety seconds",
+        "Keep the paper - you are going to run it later and compare it against the model's split",
+        "No theory first on purpose. The point is what you do before you are taught anything"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Dec 7 · 12:33 PM",
       "title": "Three Products, Eight Weeks",
-      "duration": "8 minutes",
+      "duration": "7 minutes",
       "description": "Grok Bot in August, OpenAI's Dots on September 29, Claude Duet on October 21. Same shape three times.",
       "bulletPoints": [
         "Persistent agents, each with its own cloud computer, that sign into your tools and report back",
@@ -49,9 +61,9 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 12:38 PM",
+      "time": "Mon Dec 7 · 12:40 PM",
       "title": "So What Was the Hard Part?",
-      "duration": "7 minutes",
+      "duration": "6 minutes",
       "description": "Not one of the four hard problems is the model.",
       "bulletPoints": [
         "Persistence - keeping going after you close the tab",
@@ -62,23 +74,23 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 12:45 PM",
+      "time": "Mon Dec 7 · 12:46 PM",
       "title": "🛠️ Build It: Supervisor and Workers",
-      "duration": "24 minutes",
+      "duration": "23 minutes",
       "description": "About twenty lines in Colab on your class pass. One agent alone, then a team.",
       "bulletPoints": [
         "First: one business question, one agent, one call. Note how broad and safe the answer is",
         "Then a supervisor that decides what questions need answering - and answers none of them",
         "Three workers answer one each, in parallel, in the time of a single call",
         "The supervisor reads all three and writes the decision. Four calls instead of one",
-        "Read both answers: did the team name a risk the loner missed? That is what you bought - specificity, not speed"
+        "Then type YOUR three questions from the paper into the notebook and run the identical machine on them. Same workers, same cost - only the assignment changed"
       ],
       "isBreak": false
     },
     {
       "time": "Mon Dec 7 · 1:09 PM",
       "title": "💥 Break It",
-      "duration": "12 minutes",
+      "duration": "11 minutes",
       "description": "Change one sentence in the supervisor's instruction and run the identical machine.",
       "bulletPoints": [
         "Careful: 'exactly three sub-questions, one per line, no numbering, no preamble'. Lazy: 'break this into three parts'",
@@ -89,20 +101,20 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:21 PM",
-      "title": "Specification Is the Bottleneck",
+      "time": "Mon Dec 7 · 1:20 PM",
+      "title": "You Cannot Delegate What You Cannot Describe",
       "duration": "7 minutes",
-      "description": "Why most multi-agent projects fail, and it is not the AI.",
+      "description": "The one sentence the whole class was proving - twice.",
       "bulletPoints": [
-        "Roughly 1 in 12 companies has multi-agent orchestration genuinely working",
-        "Across every study of production failures, specification and planning failures dominate",
-        "Orchestration is delegation. A manager who writes vague assignments gets vague work back - you already knew this",
-        "The people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely"
+        "Your split proved it once. The lazy supervisor proved it again",
+        "Roughly 1 in 12 companies has multi-agent orchestration genuinely working, and specification failures dominate every study of why",
+        "This is not a fact about AI. It is a fact about work - you have been handed a vague assignment and had to guess what somebody wanted",
+        "The agent guesses too. It just guesses faster, in parallel, and bills you four times for it"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:28 PM",
+      "time": "Mon Dec 7 · 1:27 PM",
       "title": "🔧 Two Examples from n8n",
       "duration": "9 minutes",
       "description": "What your notebook is missing, drawn on a canvas: a trigger at the front and a brake before anything irreversible.",
@@ -116,9 +128,9 @@
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:37 PM",
+      "time": "Mon Dec 7 · 1:36 PM",
       "title": "🎯 Your Turn, and Wednesday",
-      "duration": "8 minutes",
+      "duration": "9 minutes",
       "description": "Run it on your own project question, and what to bring on Wednesday.",
       "bulletPoints": [
         "Use the question a visitor will actually ask you on Wednesday",

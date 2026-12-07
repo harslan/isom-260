@@ -32,17 +32,23 @@
 
     <h2>Timeline &middot; slide #</h2>
     <table>
-        <tr><td class="t">12:30</td><td>Three products, eight weeks &mdash; Grok Bot, Dots, Duet <span class="sub">(8 min &middot; slides 1&ndash;2)</span></td></tr>
-        <tr><td class="t">12:38</td><td>So what was the hard part? <span class="sub">(7 min &middot; slide 3)</span></td></tr>
-        <tr><td class="t">12:45</td><td class="cut">&#128736;&#65039; BUILD IT &mdash; supervisor and workers, in Colab <span class="sub">(25 min &middot; slides 4&ndash;6)</span></td></tr>
-        <tr><td class="t">1:09</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(12 min &middot; slides 7&ndash;8)</span></td></tr>
-        <tr><td class="t">1:21</td><td>Specification is the bottleneck <span class="sub">(7 min &middot; slides 9&ndash;10)</span></td></tr>
-        <tr><td class="t">1:28</td><td>&#128295; Two examples from n8n &mdash; the trigger and the brake <span class="sub">(9 min &middot; slides 11&ndash;13)</span></td></tr>
-        <tr><td class="t">1:37</td><td>&#127919; Your turn, and Wednesday <span class="sub">(8 min &middot; slides 14&ndash;15)</span></td></tr>
+        <tr><td class="t">12:30</td><td class="cut">&#9997;&#65039; PAPER OUT &mdash; write your three questions, 90 sec <span class="sub">(3 min &middot; slide 2)</span></td></tr>
+        <tr><td class="t">12:33</td><td>Three products, eight weeks &mdash; Grok Bot, Dots, Duet <span class="sub">(7 min &middot; slides 1, 3)</span></td></tr>
+        <tr><td class="t">12:40</td><td>So what was the hard part? <span class="sub">(6 min &middot; slide 4)</span></td></tr>
+        <tr><td class="t">12:46</td><td class="cut">&#128736;&#65039; BUILD IT &mdash; then run <b>their own</b> split <span class="sub">(23 min &middot; slides 5&ndash;7)</span></td></tr>
+        <tr><td class="t">1:09</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(11 min &middot; slides 8&ndash;9)</span></td></tr>
+        <tr><td class="t">1:20</td><td class="cut">THE SENTENCE &mdash; you cannot delegate what you cannot describe <span class="sub">(7 min &middot; slides 10&ndash;11)</span></td></tr>
+        <tr><td class="t">1:27</td><td>&#128295; Two examples from n8n &mdash; the trigger and the brake <span class="sub">(9 min &middot; slides 11&ndash;13)</span></td></tr>
+        <tr><td class="t">1:36</td><td>&#127919; Your turn, and Wednesday <span class="sub">(9 min &middot; slides 15&ndash;16)</span></td></tr>
     </table>
 
-    <h2>The day in one breath</h2>
-    <p>They build the thing three companies are charging $100 a month for, in twenty lines, and then they wreck it by changing one sentence. <span class="hl">The wreck is the lesson, not the build.</span> You talk for 15 minutes at the front, 13 at the end, and they work for the 47 in the middle.</p>
+    <h2>The day in one sentence</h2>
+    <p class="cut" style="font-size:1.05rem"><b>You cannot delegate what you cannot describe.</b></p>
+    <p>Everything today proves that twice: once with <i>their</i> split, once with a lazy one. They write three analyst questions on paper before you explain anything, build the machine, run the model's split, run their own, then watch a careless prompt wreck the identical machine. <span class="hl">The comparison to their own paper is the heart of it</span> - not the build, and not even the wreck.</p>
+
+    <div class="noreport"><b>&#9997;&#65039; 12:30 &mdash; START HERE, BEFORE ANY SLIDE ABOUT ORCHESTRATION.</b><br>
+    "A campus coffee shop is thinking about a second location in the library. You have three analysts and one day. <b>Write down the three questions you would assign them.</b> Ninety seconds. Go."<br>
+    Do not explain why. Do not define orchestration first. <b>The whole hour depends on them committing to something before they are taught anything</b> - same reason the Hugging Face guess worked. Tell them to keep the paper.</div>
 
     <div class="noreport"><b>&#9888;&#65039; BEFORE CLASS &mdash; one command, or the QR is dead:</b><br>
     <span class="mono" style="display:inline;padding:0.1rem 0.3rem">cd ~/projects/isom-260 &amp;&amp; git push</span><br>
@@ -59,7 +65,16 @@
         <li><b>Walk the room during the solo cell.</b> Ask people to read their answer out. They are all broad and safe, which is the setup</li>
         <li><b>The parallel cell is the one to narrate:</b> three calls finish in about the time of one. Say the number out loud when it prints</li>
         <li class="cut"><b>The money question:</b> four calls instead of one. Ask whether it was worth it <i>before</i> you show them the comparison. Some will say no. Good</li>
+        <li class="cut"><b>Then cell 5b &mdash; paper out.</b> They type their own three questions in and run the same machine. <b>This is the moment of the day.</b> Walk the room and ask what they are seeing</li>
     </ul>
+
+    <h2>&#9997;&#65039; Their own split &middot; the three outcomes &middot; all of them are good</h2>
+    <table>
+        <tr><td class="t">Better</td><td><b>Say this out loud when it happens.</b> They know things a generic prompt does not &mdash; when the rush is, whether the library would even allow it. <i>Domain knowledge beats a clever prompt, and they are the ones holding it.</i> This is the best thing a business student can learn today</td></tr>
+        <tr><td class="t">Missed</td><td>Ask <i>what</i> they missed. It is almost always money, or the risk to the thing that already works</td></tr>
+        <tr><td class="t">Same</td><td>Then they have learned the model's split was reasonable &mdash; worth knowing before trusting it with something that matters</td></tr>
+    </table>
+    <p class="sub">When we tested it, a split that asked <i>"would the library even let us?"</i> surfaced a regulatory risk that neither the model's split nor the solo answer ever raised. That kind of thing will happen in the room.</p>
 
     <h2>&#128165; Break it &middot; 1:10 &middot; this is the part that teaches</h2>
     <p>One cell. The lazy supervisor gets <i>"Break this into three parts."</i> Then <b>tell them to read the split, not the answer</b>, and look for these four:</p>
@@ -72,12 +87,13 @@
     <p class="sub">Their outputs will differ from the notebook's write-up; it is phrased as "look for these" rather than "you will see exactly this." If a group gets a <i>good</i> split from the lazy prompt, that is worth saying out loud too - it is luck, and luck is not a plan.</p>
     <p class="cut"><b>The line to land:</b> "Same model. Same four calls. Same money. The only thing that changed was how clearly the work was described."</p>
 
-    <h2>Specification &middot; 1:22 &middot; the two numbers</h2>
+    <h2>The sentence &middot; 1:20 &middot; say it slowly, then stop talking</h2>
+    <p class="cut" style="font-size:1.05rem"><b>"You cannot delegate what you cannot describe."</b></p>
     <ul>
-        <li><b>About 1 in 12</b> companies has multi-agent orchestration genuinely working</li>
-        <li><b>Specification and planning failures dominate</b> every study of production failures &mdash; not model capability</li>
-        <li>Then: <b>orchestration is delegation.</b> They have all been managed badly by someone who wrote a vague assignment. Same mechanism, same cure</li>
-        <li>Close it: <i>"the people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely."</i></li>
+        <li><b>They just proved it twice</b> &mdash; with their own paper, and with the lazy supervisor. Say that</li>
+        <li><b>About 1 in 12</b> companies has multi-agent orchestration genuinely working, and specification failures dominate every study of why</li>
+        <li><b>It is not a fact about AI.</b> It is a fact about work. They have all been handed a vague assignment and had to guess what somebody wanted</li>
+        <li><i>"The agent guesses too. It just guesses faster, in parallel, and bills you four times for it."</i></li>
     </ul>
 
     <h2>&#128295; n8n &middot; 1:28 &middot; nine minutes, no accounts</h2>
@@ -92,14 +108,15 @@
 
     <h2>&#128194; What you open today</h2>
     <table>
-        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 15 slides, F for fullscreen</td></tr>
+        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 16 slides, F for fullscreen</td></tr>
         <tr><td class="t">Notebook</td><td>Colab, from the repo. <b>Open it yourself first and run it once</b> &mdash; it takes 30 seconds and it warms the gateway</td></tr>
         <tr><td class="t">Board</td><td>Write the class-pass format up: <span class="mono" style="display:inline;padding:0.1rem 0.3rem">CODE:First L</span></td></tr>
     </table>
 
     <h2>If&hellip;</h2>
     <ul>
-        <li><b>The gateway is slow with 27 people on it.</b> Each student makes 8 calls across the whole notebook, so it is light &mdash; but if it stalls, have them pair up on one laptop. Pairs worked well for the AtlasCloud session</li>
+        <li class="cut"><b>&#9888;&#65039; Rate limits &mdash; check this before class.</b> The notebook is now about <b>15 calls per student</b>, and three of them fire in parallel. Testing it from one pass tripped a <b>429 Too Many Requests</b>. The notebook now retries automatically with backoff, so it should heal itself, but students will see "(gateway busy, waiting 4s...)" &mdash; <b>tell them that line is normal, not a failure.</b> If you can raise the per-pass rate limit in the control room, do it before 12:30</li>
+        <li><b>It stalls anyway.</b> Have them pair up on one laptop &mdash; halves the load and pairs worked well for the AtlasCloud session</li>
         <li><b>Somebody blows their $2 cap.</b> Unlikely at 8 calls, but the control room can raise it mid-class</li>
         <li><b>Nobody finishes the build by 1:10.</b> Move on anyway. The break-it cell is self-contained and it is the more important half</li>
         <li><b>They are flat</b> &mdash; final project is due Wednesday and they are tired. Lean on "this is useful for Wednesday" rather than on the theory</li>
@@ -116,7 +133,9 @@
         <li>"Orchestration is delegation. You already know how this fails."</li>
         <li>"Nobody opened a notebook. The email arrived and it woke up."</li>
         <li>"A trigger and a brake. Nothing there made it smarter."</li>
-        <li>"Describe the job precisely. That was the whole semester."</li>
+        <li>"Keep that paper. You are going to run it."</li>
+        <li>"Nothing changed except who wrote the three questions."</li>
+        <li>"You cannot delegate what you cannot describe."</li>
     </ul>
 </div>
 
