@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build an Agent That Runs Without You · ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg:#0a0e1a; --card:#141929; --line:rgba(0,229,255,.18); --cyan:#00e5ff; --magenta:#ff006e; --yellow:#ffd600; --green:#00e676; --purple:#b388ff; --text:#e8ecf4; --dim:#8892a8; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; line-height: 1.55;
+  background-image: linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px); background-size: 36px 36px; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 70px; }
+h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.15rem; letter-spacing: -.02em; line-height: 1.15; margin-bottom: .6rem; }
+h2 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: .55rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+h2 .n { font-family: 'JetBrains Mono', monospace; font-size: .9rem; background: rgba(0,230,118,.15); color: var(--green); border-radius: 8px; padding: .1rem .55rem; }
+h2 .t { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--dim); font-weight: 500; }
+.grad { background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: .6rem; }
+p, li { color: var(--dim); font-size: 1.02rem; } p strong, li strong, td strong { color: var(--text); }
+p + p { margin-top: .5rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; margin: 1.1rem 0; }
+.card.hot { border-color: rgba(0,229,255,.5); box-shadow: 0 0 40px rgba(0,229,255,.08); }
+ol, ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .35rem; margin: .4rem 0; }
+pre, code { font-family: 'JetBrains Mono', monospace; }
+pre { background: #05080f; border: 1px solid #263048; border-radius: 10px; padding: .8rem .9rem; font-size: .88rem; color: #cfe8ff; white-space: pre-wrap; margin: .5rem 0; }
+code { background: rgba(0,229,255,.08); color: var(--cyan); border-radius: 5px; padding: .05rem .35rem; font-size: .9em; }
+.btns { display: flex; gap: .6rem; flex-wrap: wrap; margin: .6rem 0; }
+.btn { appearance: none; border: 0; border-radius: 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: .98rem; padding: .75rem 1.05rem; cursor: pointer; text-decoration: none;
+  background: linear-gradient(135deg, var(--cyan), #7cf); color: #06121a; display: inline-flex; align-items: center; gap: .4rem; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid #56628a; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.copyrow { position: relative; } .copyrow .btn { position: absolute; top: .45rem; right: .45rem; padding: .35rem .7rem; font-size: .8rem; }
+.copyrow pre { padding-right: 5.5rem; }
+input[type=text] { width: 100%; font: inherit; font-family: 'JetBrains Mono', monospace; padding: .7rem .8rem; border-radius: 10px; border: 1px solid #3a4666; background: #0b1120; color: var(--text); margin: .3rem 0 .4rem; }
+.note { font-size: .9rem; } .ok { font-size: .9rem; min-height: 1.3rem; }
+.rub { display: flex; flex-direction: column; gap: .45rem; margin: .6rem 0; }
+.rub label { display: flex; gap: .7rem; align-items: flex-start; background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .6rem .8rem; cursor: pointer; color: var(--dim); }
+.rub label strong { color: var(--text); }
+.rub input { margin-top: .3rem; width: 1.15rem; height: 1.15rem; accent-color: var(--green); flex: none; }
+.rub .must { color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not { color: var(--magenta); font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; white-space: nowrap; padding-top: .2rem; }
+.rub .not ~ input, .rub label.bad input { accent-color: var(--magenta); }
+.verdict { border-radius: 12px; padding: .75rem .9rem; font-weight: 700; margin-top: .5rem; font-size: 1.02rem; }
+.v-pass { background: rgba(0,230,118,.12); color: var(--green); border: 1px solid rgba(0,230,118,.4); }
+.v-fail { background: rgba(255,0,110,.1); color: #ff6fa8; border: 1px solid rgba(255,0,110,.4); }
+.v-wait { background: #0f1424; color: var(--dim); border: 1px dashed #3a4666; font-weight: 500; }
+.tabs { display: flex; gap: .4rem; margin-top: .4rem; } .tabs button { flex: 1; }
+.tabs button.on { outline: 2px solid var(--cyan); }
+.score { font-family: 'JetBrains Mono', monospace; font-size: .95rem; color: var(--text); margin-top: .6rem; }
+.map { width: 100%; border-collapse: collapse; margin-top: .4rem; font-size: .95rem; }
+.map td { padding: .45rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--dim); vertical-align: top; }
+.map td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; padding-right: .9rem; }
+details { margin-top: .5rem; } summary { cursor: pointer; color: var(--text); font-weight: 700; }
+.warn { border-color: rgba(255,214,0,.4); } .warn b { color: var(--yellow); }
+.noreport { margin-top: .55rem; border-left: 3px solid var(--yellow); padding: .35rem .75rem; background: rgba(255,214,0,.06); border-radius: 0 10px 10px 0; font-size: .95rem; }
+.noreport a, li a { color: var(--cyan); }
+.idea { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .5rem; }
+.fl { display: block; font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .08em; color: var(--dim); margin-top: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .2rem; }
+.chips button { appearance: none; font: inherit; font-size: .88rem; border-radius: 999px; padding: .3rem .75rem; background: #0f1424; color: var(--text); border: 1px solid #3a4666; cursor: pointer; }
+.chips button:hover { border-color: var(--cyan); }
+.idea div { background: #0f1424; border: 1px solid #263048; border-radius: 12px; padding: .55rem .75rem; font-size: .92rem; color: var(--dim); }
+@media (max-width: 600px) { .idea { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+
+    table.map { table-layout: fixed; width: 100%; }
+    table.map td { word-break: break-word; overflow-wrap: anywhere; }
+    table.map td:first-child { width: 34%; }
+    .mono { overflow-wrap: anywhere; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    @media (max-width: 560px) {
+      table.map, table.map tbody, table.map tr, table.map td { display: block; width: 100% !important; }
+      table.map td:first-child { padding-bottom: 0.15rem; }
+      table.map tr { margin-bottom: 0.75rem; }
+    }
+</style>
+</head><body>
+<div class="wrap">
+  <div class="kicker">ISOM 260 · Session 13 · optional, not graded, ~20 minutes</div>
+  <h1>Build the thing that <span class="grad">reads the news while you sleep.</span></h1>
+  <p>In class you built an orchestration that runs when you press play. This one runs <strong>when you are not there</strong> - which, as we said, is the difference between a notebook and something a company would actually switch on.</p>
+  <p>Four boxes. No code. <strong>No API key</strong> - you will use your class pass, the same one your agent already uses.</p>
+
+  <div class="noreport"><b>What you will have at the end:</b> every morning at 7am, without you doing anything, a workflow wakes up, reads a news feed, has an AI summarise it into three bullets, and flags anything about AI. You close your laptop and it still happens.</div>
+
+  <div class="card hot">
+    <h2><span class="n">1</span> Get n8n <span class="t">3 min</span></h2>
+    <p>n8n is a canvas where each box is one step of a job. The free trial is <strong>14 days and asks for no credit card</strong>.</p>
+    <div class="btns"><a class="btn" href="https://n8n.io/" target="_blank" rel="noopener">Start the free trial</a></div>
+    <p class="note" style="margin-top:.6rem">There is no permanent free cloud tier, so when the trial ends the workspace goes away. Download anything you want to keep. (You can also self-host it free forever, but that needs a server and is a different afternoon.)</p>
+  </div>
+
+  <div class="card hot">
+    <h2><span class="n">2</span> Give it your class pass <span class="t">3 min</span></h2>
+    <p>This is the step that saves you needing an API key of your own. n8n thinks it is talking to OpenAI. It is actually talking to our gateway.</p>
+    <table class="map">
+      <tr><td><strong>Add a credential</strong></td><td>Search credentials for <strong>OpenAI</strong> and create a new one</td></tr>
+      <tr><td><strong>API Key</strong></td><td>Your class pass, exactly as you type it in Colab: <code>CODE:First L</code></td></tr>
+      <tr><td><strong>Base URL</strong></td><td><code>https://sawyer-ai-sandbox.vercel.app/api/openai/v1</code></td></tr>
+    </table>
+    <p class="note" style="margin-top:.6rem">The Base URL field is the whole trick. It is usually tucked under an "additional options" or "advanced" toggle on the credential screen. Everything our gateway does - your budget, the per-minute limit, the cost tracking - still applies.</p>
+    <div class="noreport"><b>Sanity check:</b> when you later add the model node, its model dropdown should offer <code>gemini-3.5-flash-lite</code>. If it does, the credential works. If the dropdown is empty, the Base URL has a typo.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span> Four boxes <span class="t">8 min</span></h2>
+    <p>Build left to right. Click <strong>+</strong>, search the node name, drop it, connect it.</p>
+    <table class="map">
+      <tr><td><strong>① Schedule Trigger</strong></td><td>Set it to run <strong>every day</strong>. Pick 7am. This is the box that makes the whole thing matter</td></tr>
+      <tr><td><strong>② RSS Read</strong></td><td>Paste a feed URL. Try <code>https://feeds.bbci.co.uk/news/technology/rss.xml</code> - no login, no key, it just works</td></tr>
+      <tr><td><strong>③ Basic LLM Chain</strong></td><td>Pick the OpenAI credential you just made, then <code>gemini-3.5-flash-lite</code>. Prompt below</td></tr>
+      <tr><td><strong>④ Look at it</strong></td><td>Hit <strong>Execute workflow</strong> and read what comes out the end</td></tr>
+    </table>
+    <p style="margin-top:.8rem"><strong>The prompt for box ③:</strong></p>
+    <div class="mono" style="white-space:pre-wrap">You are my morning briefing.
+
+Here are today's headlines:
+{{ $json.title }}
+
+Give me three bullets, under 15 words each.
+Then one line: anything here about AI? If yes, which story and why it matters.</div>
+    <p class="note" style="margin-top:.6rem">The <code>{{ $json.title }}</code> part is how one box hands its output to the next. That is the entire data model of n8n and you have now learned it.</p>
+  </div>
+
+  <div class="card hot">
+    <h2><span class="n">4</span> 🌙 The part worth doing <span class="t">10 seconds</span></h2>
+    <p>Top right of the canvas there is a toggle that says <strong>Inactive</strong>. Click it so it says <strong>Active</strong>.</p>
+    <p><strong>Now close your laptop.</strong></p>
+    <p>Tomorrow at 7am it runs anyway. Not on your machine - on theirs. You can check the <strong>Executions</strong> tab afterwards and see it happened without you.</p>
+    <p class="note">That is the thing Dots and Duet and Grok Bot charge $100 a month for. You just did it in twenty minutes with a free trial and a class pass.</p>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Then make it actually yours</h2>
+    <p>The version above is a demo. The version that is worth something is the one about <em>your</em> life. Swap box ② and the prompt:</p>
+    <ul>
+      <li><b>Your field, not tech news.</b> Most publications have an RSS feed - try adding <code>/rss</code> or <code>/feed</code> to a site you read. Marketing, finance, a sport, a company you want to work for</li>
+      <li><b>Job postings.</b> Many job boards publish feeds. Have it flag only the ones matching what you actually want</li>
+      <li><b>Send it somewhere.</b> Add a Gmail or Slack box at the end and it arrives in your inbox instead of sitting on the canvas</li>
+      <li><b>Add the brake.</b> If it ever does something irreversible - posting, emailing someone else, spending - put a <strong>Wait</strong> or <strong>Human review</strong> box before that step. We showed why in class</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <h2>⚠️ If it will not work</h2>
+    <ul>
+      <li><b>Model dropdown is empty.</b> The Base URL is wrong. It needs the <code>/api/openai/v1</code> on the end and nothing after it</li>
+      <li><b>"Unauthorized".</b> Your class pass is mistyped. It is <code>CODE:First L</code> - the course code, a colon, your first name, a space, your last initial</li>
+      <li><b>"Too many requests".</b> You ran it too many times in a row. Wait a minute. Same limit as the notebook</li>
+      <li><b>RSS node returns nothing.</b> That feed is dead. Try a different one - feeds break all the time, which is its own lesson about automation</li>
+      <li><b>It still will not go.</b> Leave it. This is optional and ungraded, and you have a final project due</li>
+    </ul>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:1.4rem">Got it running? <strong>Show me.</strong> I would like to see what you pointed it at.</p>
+</div>
+</body>
+</html>

@@ -124,7 +124,8 @@
         "② A customer wants a refund. The agent reads it, finds the order, checks the policy, drafts the reply - then stops and asks a manager in Slack: '$340 on order #1182, arrived damaged, policy section 4 covers it. Approve or deny?'",
         "Nobody was there for the first, and that was fine - answering a form is reversible. Somebody had to be there for ten seconds on the second, because refunds are not",
         "Which steps run unattended and which one needs a human is the judgment, and it is yours, not the model's",
-        "Nothing there made the agent smarter. A trigger at the front and a brake before anything irreversible. If you are ever asked to judge or buy one of these tools: find the trigger, find the brake"
+        "Nothing there made the agent smarter. A trigger at the front and a brake before anything irreversible. If you are ever asked to judge or buy one of these tools: find the trigger, find the brake",
+        "There is a 20-minute walkthrough on the session page if you want to build one over the break - it uses your class pass as the API key, so you need no key of your own"
       ],
       "isBreak": false
     },
@@ -228,6 +229,15 @@
       "badge": "Colab",
       "badgeType": "tool",
       "linkText": "Open in Colab"
+    },
+    {
+      "title": "🌙 Build an Agent That Runs Without You",
+      "url": "/session-13/n8n-tutorial.html",
+      "description": "Optional, ungraded, about twenty minutes. Four boxes in n8n that wake up every morning, read a news feed and summarise it - using your class pass instead of an API key of your own. Then flip it to Active and close your laptop.",
+      "icon": "moon",
+      "badge": "Optional",
+      "badgeType": "tool",
+      "linkText": "Open the walkthrough"
     },
     {
       "title": "🎪 The Demo Fair · open this on your phone",
