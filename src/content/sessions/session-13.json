@@ -222,7 +222,7 @@
     },
     {
       "title": "🛠️ Orchestration Notebook",
-      "url": "https://colab.research.google.com/github/harslan/isom-260/blob/4dfb0a5f061654ea81b62bf9b097a231318362ee/public/session-13/ISOM260_Session13_Orchestration.ipynb",
+      "url": "https://colab.research.google.com/github/harslan/isom-260/blob/a8db024a05c44518c279af3fc1c9a092429d07df/public/session-13/ISOM260_Session13_Orchestration.ipynb",
       "description": "Build a supervisor-and-workers orchestration in about twenty lines on your class pass, run your own split against it, then break it by making the supervisor lazy. Nothing to install.",
       "icon": "code",
       "badge": "Colab",
