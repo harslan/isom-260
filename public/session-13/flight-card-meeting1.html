@@ -115,8 +115,9 @@
 
     <h2>If&hellip;</h2>
     <ul>
-        <li class="cut"><b>&#9888;&#65039; Rate limits &mdash; check this before class.</b> The notebook is now about <b>15 calls per student</b>, and three of them fire in parallel. Testing it from one pass tripped a <b>429 Too Many Requests</b>. The notebook now retries automatically with backoff, so it should heal itself, but students will see "(gateway busy, waiting 4s...)" &mdash; <b>tell them that line is normal, not a failure.</b> If you can raise the per-pass rate limit in the control room, do it before 12:30</li>
-        <li><b>It stalls anyway.</b> Have them pair up on one laptop &mdash; halves the load and pairs worked well for the AtlasCloud session</li>
+        <li><b>Rate limits &mdash; nothing to do, but know the shape.</b> The gateway allows <b>30 calls per student per minute</b>, and it is counted <i>per student</i>, so 27 of them do not add up against each other. The notebook is ~15 calls spread over twenty minutes of reading, so a normal run is nowhere near it</li>
+        <li><b>Where it can bite:</b> someone who hits Run-all twice in a row, or re-runs the parallel cell over and over in the "your turn" block. They will see <span class="mono" style="display:inline;padding:0.1rem 0.3rem">(gateway busy - waiting 60s, this is normal)</span> and it resumes by itself. <b>Say that line is expected before they start</b>, or three hands go up at once</li>
+        <li><b>It stalls for other reasons.</b> Have them pair up on one laptop &mdash; halves the load, and pairs worked well for the AtlasCloud session</li>
         <li><b>Somebody blows their $2 cap.</b> Unlikely at 8 calls, but the control room can raise it mid-class</li>
         <li><b>Nobody finishes the build by 1:10.</b> Move on anyway. The break-it cell is self-contained and it is the more important half</li>
         <li><b>They are flat</b> &mdash; final project is due Wednesday and they are tired. Lean on "this is useful for Wednesday" rather than on the theory</li>
