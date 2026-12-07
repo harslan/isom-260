@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Card · Session 13, Meeting 1 | ISOM 260</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #f4f2ec; color: #1a1a1a; padding: 1.2rem; font-size: 13px; line-height: 1.45; }
+    .card { max-width: 820px; margin: 0 auto; background: #fff; border: 2px solid #1a1a1a; border-radius: 10px; padding: 1.4rem 1.6rem; }
+    h1 { font-family: 'Sora', sans-serif; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 2px solid #1a1a1a; padding-bottom: 0.5rem; margin-bottom: 0.8rem; }
+    h1 .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 400; color: #666; text-align: right; }
+    h2 { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b3003e; margin: 0.9rem 0 0.35rem; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 0.18rem 0.5rem 0.18rem 0; vertical-align: top; }
+    td.t { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem; white-space: nowrap; width: 4.2rem; }
+    .cut { color: #b3003e; font-weight: 700; }
+    .hl { background: #fff3b8; padding: 0 0.25rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; background: #f4f2ec; border: 1px solid #ccc; border-radius: 6px; padding: 0.5rem 0.65rem; white-space: pre-wrap; margin: 0.25rem 0; }
+    ul { list-style: none; }
+    li { padding-left: 1rem; position: relative; margin-bottom: 0.22rem; }
+    li::before { content: "▸"; position: absolute; left: 0; color: #b3003e; }
+    .rule { margin-top: 0.9rem; border-top: 2px solid #1a1a1a; padding-top: 0.6rem; font-weight: 700; }
+    @media print { body { background: #fff; padding: 0; } .card { border: none; } }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>SESSION 13 &middot; MEETING 1 &middot; ORCHESTRATION <span class="sub">MON DEC 7 &middot; 12:30&ndash;1:45 &middot; 73 TREMONT 5065<br>DEMO FAIR WED DEC 9 (ALL STUDENTS) &middot; FINAL PROJECT WED DEC 9, 11:59 PM</span></h1>
+
+    <h2>Timeline &middot; slide #</h2>
+    <table>
+        <tr><td class="t">12:30</td><td>Three products, eight weeks &mdash; Grok Bot, Dots, Duet <span class="sub">(8 min &middot; slides 1&ndash;2)</span></td></tr>
+        <tr><td class="t">12:38</td><td>So what was the hard part? <span class="sub">(7 min &middot; slide 3)</span></td></tr>
+        <tr><td class="t">12:45</td><td class="cut">&#128736;&#65039; BUILD IT &mdash; supervisor and workers, in Colab <span class="sub">(25 min &middot; slides 4&ndash;6)</span></td></tr>
+        <tr><td class="t">1:10</td><td class="cut">&#128165; BREAK IT &mdash; make the supervisor lazy <span class="sub">(12 min &middot; slides 7&ndash;8)</span></td></tr>
+        <tr><td class="t">1:22</td><td>Specification is the bottleneck <span class="sub">(8 min &middot; slides 9&ndash;10)</span></td></tr>
+        <tr><td class="t">1:30</td><td>&#127919; Your turn &mdash; run it on their own project <span class="sub">(10 min &middot; slide 11)</span></td></tr>
+        <tr><td class="t">1:40</td><td>Wednesday <span class="sub">(5 min &middot; slide 12)</span></td></tr>
+    </table>
+
+    <h2>The day in one breath</h2>
+    <p>They build the thing three companies are charging $100 a month for, in twenty lines, and then they wreck it by changing one sentence. <span class="hl">The wreck is the lesson, not the build.</span> You talk for 15 minutes at the front, 13 at the end, and they work for the 47 in the middle.</p>
+
+    <div class="noreport"><b>&#9888;&#65039; BEFORE CLASS &mdash; one command, or the QR is dead:</b><br>
+    <span class="mono" style="display:inline;padding:0.1rem 0.3rem">cd ~/projects/isom-260 &amp;&amp; git push</span><br>
+    You have <b>13 unpushed commits</b>. The notebook QR on slide 4 points at GitHub via Colab, so without the push it 404s for all 27 of them. Then scan it yourself once to confirm.</p></div>
+
+    <h2>&#128176; The opening &middot; 12:30 &middot; let the convergence land before you explain it</h2>
+    <p>Put the three up and read the dates out: <b>Grok Bot in August. Dots on September 29. Duet on October 21.</b> Then the shared shape: persistent, own cloud computer, signs into your tools, reports back, asks before acting. All $100 to $120 a month.</p>
+    <p><b>Then ask them:</b> <i>"Three competitors, independently, in eight weeks. What does that tell you about where the hard problem was?"</i> Take two or three answers before slide 3.</p>
+    <p class="sub">The answer you are steering to: none of the four hard parts is the model. They all already had one. Persistence, its own computer, logging into your apps safely, and knowing when to stop and ask - every one of those is a trust problem, not an intelligence problem.</p>
+
+    <h2>&#128736;&#65039; Build it &middot; 12:45&ndash;1:10 &middot; what to watch for</h2>
+    <ul>
+        <li><b>Everyone needs their class pass</b> in cell 1, in the form <span class="mono" style="display:inline;padding:0.1rem 0.3rem">CODE:First L</span>. This is the single most likely stall - put yours on the board</li>
+        <li><b>Walk the room during the solo cell.</b> Ask people to read their answer out. They are all broad and safe, which is the setup</li>
+        <li><b>The parallel cell is the one to narrate:</b> three calls finish in about the time of one. Say the number out loud when it prints</li>
+        <li class="cut"><b>The money question:</b> four calls instead of one. Ask whether it was worth it <i>before</i> you show them the comparison. Some will say no. Good</li>
+    </ul>
+
+    <h2>&#128165; Break it &middot; 1:10 &middot; this is the part that teaches</h2>
+    <p>One cell. The lazy supervisor gets <i>"Break this into three parts."</i> Then <b>tell them to read the split, not the answer</b>, and look for these four:</p>
+    <table>
+        <tr><td class="t">1</td><td><b>A preamble became a task.</b> "Here is the question broken into three parts:" gets handed to an analyst as work. This one shows up nearly every run</td></tr>
+        <tr><td class="t">2</td><td><b>Two workers got the same question</b>, reworded. One wasted</td></tr>
+        <tr><td class="t">3</td><td><b>Money got dropped.</b> The careful split had a whole analyst on costs</td></tr>
+        <tr><td class="t">4</td><td><b>Who / What / Where</b> &mdash; a breakdown of the sentence, not of the work</td></tr>
+    </table>
+    <p class="sub">Their outputs will differ from the notebook's write-up; it is phrased as "look for these" rather than "you will see exactly this." If a group gets a <i>good</i> split from the lazy prompt, that is worth saying out loud too - it is luck, and luck is not a plan.</p>
+    <p class="cut"><b>The line to land:</b> "Same model. Same four calls. Same money. The only thing that changed was how clearly the work was described."</p>
+
+    <h2>Specification &middot; 1:22 &middot; the two numbers</h2>
+    <ul>
+        <li><b>About 1 in 12</b> companies has multi-agent orchestration genuinely working</li>
+        <li><b>Specification and planning failures dominate</b> every study of production failures &mdash; not model capability</li>
+        <li>Then: <b>orchestration is delegation.</b> They have all been managed badly by someone who wrote a vague assignment. Same mechanism, same cure</li>
+        <li>Close it: <i>"the people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely."</i></li>
+    </ul>
+
+    <h2>&#128194; What you open today</h2>
+    <table>
+        <tr><td class="t">Deck</td><td><span class="mono" style="display:inline;padding:0.1rem 0.3rem">/session-13/slides-meeting1.html</span> &mdash; 12 slides, F for fullscreen</td></tr>
+        <tr><td class="t">Notebook</td><td>Colab, from the repo. <b>Open it yourself first and run it once</b> &mdash; it takes 30 seconds and it warms the gateway</td></tr>
+        <tr><td class="t">Board</td><td>Write the class-pass format up: <span class="mono" style="display:inline;padding:0.1rem 0.3rem">CODE:First L</span></td></tr>
+    </table>
+
+    <h2>If&hellip;</h2>
+    <ul>
+        <li><b>The gateway is slow with 27 people on it.</b> Each student makes 8 calls across the whole notebook, so it is light &mdash; but if it stalls, have them pair up on one laptop. Pairs worked well for the AtlasCloud session</li>
+        <li><b>Somebody blows their $2 cap.</b> Unlikely at 8 calls, but the control room can raise it mid-class</li>
+        <li><b>Nobody finishes the build by 1:10.</b> Move on anyway. The break-it cell is self-contained and it is the more important half</li>
+        <li><b>They are flat</b> &mdash; final project is due Wednesday and they are tired. Lean on "this is useful for Wednesday" rather than on the theory</li>
+        <li><b>Running long at 1:40.</b> Cut your turn. Do <b>not</b> cut the Wednesday block &mdash; the "bring one real problem" rule is new and they need it</li>
+    </ul>
+
+    <h2>Lines to say</h2>
+    <ul>
+        <li>"Three competitors, eight weeks, same product. What does that tell you?"</li>
+        <li>"The supervisor answers nothing. It only decides what needs answering."</li>
+        <li>"Three calls, in the time of one."</li>
+        <li>"Read the split, not the answer."</li>
+        <li>"Same model, same cost. One sentence changed."</li>
+        <li>"Orchestration is delegation. You already know how this fails."</li>
+        <li>"Describe the job precisely. That was the whole semester."</li>
+    </ul>
+</div>
+
+</body>
+</html>

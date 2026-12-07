@@ -1,8 +1,8 @@
 {
   "number": 13,
   "slug": "session-13",
-  "title": "Demo Day",
-  "subtitle": "The Demo Fair. Classmates come to your laptop, watch your agent run, then try it themselves and vote.",
+  "title": "Orchestration, then Demo Day",
+  "subtitle": "Monday: three companies shipped the same agent product in eight weeks - build it yourself, then break it. Wednesday: the Demo Fair, all of you, with a real problem in your pocket.",
   "heroTitle": "The Demo <span class=\"bg-gradient-to-br from-accent-cyan to-accent-purple bg-clip-text text-transparent\">Fair</span>",
   "duration": "2 meetings · 75 min",
   "meetings": [
@@ -38,123 +38,146 @@
   "agenda": [
     {
       "time": "Mon Dec 7 · 12:30 PM",
-      "title": "Set Up Your Station",
+      "title": "Three Products, Eight Weeks",
       "duration": "8 minutes",
-      "description": "Laptops out, agents running. How the fair works.",
+      "description": "Grok Bot in August, OpenAI's Dots on September 29, Claude Duet on October 21. Same shape three times.",
       "bulletPoints": [
-        "🎯 Bring one real problem with you - an email you owe, a spreadsheet you are stuck in, a decision you keep postponing. You try it on every agent you visit",
-        "Presenters: open the fair page, type the code on the board, register your station",
-        "Everyone else: open the same page and get ready to vote",
-        "Wave A presents first. Wave B visits, then you switch"
+        "Persistent agents, each with its own cloud computer, that sign into your tools and report back",
+        "$100 to $120 a month, from all three",
+        "When competitors converge that hard inside eight weeks, it tells you what the hard problem was"
       ],
       "isBreak": false
     },
     {
       "time": "Mon Dec 7 · 12:38 PM",
-      "title": "🎪 Wave A Presents",
-      "duration": "22 minutes",
-      "description": "Groups of about three move from station to station every five minutes.",
+      "title": "So What Was the Hard Part?",
+      "duration": "7 minutes",
+      "description": "Not one of the four hard problems is the model.",
       "bulletPoints": [
-        "Presenters: first sentence, one run, then hand them the keyboard",
-        "Visitors: type one message they didn't write, ask your question, vote",
-        "Move when the chime sounds"
+        "Persistence - keeping going after you close the tab",
+        "Its own computer, so it runs while you sleep",
+        "Signing into your apps without wrecking anything - the genuinely scary one",
+        "Knowing when to stop and ask you. They each already had a good model; that was never the competition"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:00 PM",
-      "title": "Switch",
-      "duration": "3 minutes",
-      "description": "Wave A packs up, Wave B sets up.",
+      "time": "Mon Dec 7 · 12:45 PM",
+      "title": "🛠️ Build It: Supervisor and Workers",
+      "duration": "25 minutes",
+      "description": "About twenty lines in Colab on your class pass. One agent alone, then a team.",
       "bulletPoints": [
-        "Wave A: you're visitors now"
+        "First: one business question, one agent, one call. Note how broad and safe the answer is",
+        "Then a supervisor that decides what questions need answering - and answers none of them",
+        "Three workers answer one each, in parallel, in the time of a single call",
+        "The supervisor reads all three and writes the decision. Four calls instead of one",
+        "Read both answers: did the team name a risk the loner missed? That is what you bought - specificity, not speed"
       ],
       "isBreak": false
     },
     {
-      "time": "Mon Dec 7 · 1:03 PM",
-      "title": "🎪 Wave B Presents",
-      "duration": "22 minutes",
-      "description": "Same thing, the other half of the room.",
-      "bulletPoints": [
-        "Presenters: first sentence, one run, then hand them the keyboard",
-        "Visitors: a message they didn't write, your question, your vote"
-      ],
-      "isBreak": false
-    },
-    {
-      "time": "Mon Dec 7 · 1:25 PM",
-      "title": "🏆 Spotlight",
+      "time": "Mon Dec 7 · 1:10 PM",
+      "title": "💥 Break It",
       "duration": "12 minutes",
-      "description": "The top three by vote, on the big screen.",
+      "description": "Change one sentence in the supervisor's instruction and run the identical machine.",
       "bulletPoints": [
-        "Three minutes each: the problem, the agent running, the test it still fails",
-        "The room asks the questions"
+        "Careful: 'exactly three sub-questions, one per line, no numbering, no preamble'. Lazy: 'break this into three parts'",
+        "Watch what the workers get handed. A preamble becomes a task. Two workers get the same question. Nobody is asked about money",
+        "The 'biggest risk' comes back as a platitude - four API calls for a sentence you could have written cold",
+        "Same model, same architecture, same cost. Only the instruction changed"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Dec 7 · 1:22 PM",
+      "title": "Specification Is the Bottleneck",
+      "duration": "8 minutes",
+      "description": "Why most multi-agent projects fail, and it is not the AI.",
+      "bulletPoints": [
+        "Roughly 1 in 12 companies has multi-agent orchestration genuinely working",
+        "Across every study of production failures, specification and planning failures dominate",
+        "Orchestration is delegation. A manager who writes vague assignments gets vague work back - you already knew this",
+        "The people who get good at this will not be the best programmers. They will be the ones who can describe a job precisely"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Mon Dec 7 · 1:30 PM",
+      "title": "🎯 Your Turn",
+      "duration": "10 minutes",
+      "description": "Run it on a real question from your own final project.",
+      "bulletPoints": [
+        "Use the question a visitor will actually ask you on Wednesday",
+        "Run it twice: a careless supervisor, then a careful one where you name the three roles yourself",
+        "Keep the better one and know why",
+        "If orchestration does not beat one good prompt for your problem, that is a real finding - say so on Wednesday"
       ],
       "isBreak": false
     },
     {
       "time": "Mon Dec 7 · 1:40 PM",
-      "title": "Wrap",
+      "title": "Wednesday",
       "duration": "5 minutes",
-      "description": "Wednesday, and what's left.",
+      "description": "What is due and what to bring.",
       "bulletPoints": [
-        "Wed Dec 9: the other half of the class presents",
-        "Final Project due Wed Dec 9, 11:59 PM: notebook and 1-page brief on Canvas"
+        "Final project due Wed Dec 9, 11:59 PM - notebook and 1-page brief on Canvas",
+        "Demo Fair in class Wednesday: all of you, at your laptops",
+        "🎯 Bring one real problem of your own - an email you owe, a spreadsheet you are stuck in, a decision you keep postponing"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 9 · 12:30 PM",
       "title": "Set Up Your Station",
-      "duration": "8 minutes",
-      "description": "Last names I–Z. Same fair, new agents.",
+      "duration": "6 minutes",
+      "description": "Laptops open, agent running, recording in a tab as your backup.",
       "bulletPoints": [
-        "🎯 Bring one real problem with you - an email you owe, a spreadsheet you are stuck in, a decision you keep postponing. You try it on every agent you visit",
-        "Presenters: fair page, the code on the board, register your station",
-        "Monday's presenters are today's visitors"
+        "Your first sentence on the screen: the problem, and whose it is",
+        "If the wifi dies at your station, play your HW #11 recording instead",
+        "🎯 Everyone also has one real problem of their own to try on the agents they visit"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 9 · 12:38 PM",
-      "title": "🎪 Wave A Presents",
-      "duration": "22 minutes",
-      "description": "Groups of about three, five minutes per station.",
+      "time": "Wed Dec 9 · 12:36 PM",
+      "title": "🎪 Round 1 - Group A Presents",
+      "duration": "24 minutes",
+      "description": "Half the room presents, half visits. Nobody stands at an empty station.",
       "bulletPoints": [
-        "First sentence, one run, then hand them the keyboard",
-        "Visitors: a message they didn't write, your question, your vote"
+        "Group A at their laptops. Group B walks, tries each agent on their own real problem, asks a question, votes",
+        "Visitors: the question is not 'was that impressive'. It is 'did that help me with my actual thing?'",
+        "Presenters: hand over the keyboard. Let them break it"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 9 · 1:00 PM",
-      "title": "Switch",
+      "title": "Swap",
       "duration": "3 minutes",
-      "description": "Wave A packs up, Wave B sets up.",
+      "description": "Groups change places.",
       "bulletPoints": [
-        "Wave A: you're visitors now"
+        "Group B to their laptops, Group A up and walking"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 9 · 1:03 PM",
-      "title": "🎪 Wave B Presents",
-      "duration": "22 minutes",
-      "description": "The last stations of the semester.",
+      "title": "🎪 Round 2 - Group B Presents",
+      "duration": "24 minutes",
+      "description": "Same again, reversed. Everyone both presents and visits.",
       "bulletPoints": [
-        "First sentence, one run, then hand them the keyboard",
-        "Visitors: a message they didn't write, your question, your vote"
+        "Group B at their laptops, Group A visiting with their real problems",
+        "Same four-question vote on the phone page"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 9 · 1:25 PM",
+      "time": "Wed Dec 9 · 1:27 PM",
       "title": "🏆 Spotlight",
-      "duration": "12 minutes",
-      "description": "The top three by vote, on the big screen.",
+      "duration": "10 minutes",
+      "description": "The three with the most votes run it once on the big screen.",
       "bulletPoints": [
-        "Three minutes each, then the room's questions"
+        "Two minutes each. First sentence, one run, one question from the room"
       ],
       "isBreak": false
     },
@@ -162,16 +185,33 @@
       "time": "Wed Dec 9 · 1:37 PM",
       "title": "What You Did This Semester",
       "duration": "8 minutes",
-      "description": "September to December, in one slide.",
+      "description": "The closing.",
       "bulletPoints": [
-        "Session 1 you asked what AI is. Today a stranger used something you built",
-        "Final Project due Wed Dec 9, 11:59 PM on Canvas",
-        "Thank you. Go build something"
+        "You built agents, broke each other's, ran a model with the wifi off, and published one to Hugging Face",
+        "And you learned the thing most people arguing about AI have not: the moat is never the model"
       ],
       "isBreak": false
     }
   ],
   "resources": [
+    {
+      "title": "Slide Deck · Orchestration (Mon Dec 7)",
+      "url": "/session-13/slides-meeting1.html",
+      "description": "Monday's deck: the three products that converged, the supervisor-and-workers pattern, breaking it on purpose, and why specification is the bottleneck.",
+      "icon": "presentation",
+      "badge": "Slides",
+      "badgeType": "tool",
+      "linkText": "Open the deck"
+    },
+    {
+      "title": "🛠️ Orchestration Notebook",
+      "url": "https://colab.research.google.com/github/harslan/isom-260/blob/master/public/session-13/ISOM260_Session13_Orchestration.ipynb",
+      "description": "Build a supervisor-and-workers orchestration in about twenty lines on your class pass, then break it by making the supervisor lazy. Nothing to install.",
+      "icon": "code",
+      "badge": "Colab",
+      "badgeType": "tool",
+      "linkText": "Open in Colab"
+    },
     {
       "title": "🎪 The Demo Fair · open this on your phone",
       "url": "/session-13/demo-fair.html",
