@@ -9,3 +9,6 @@ dist/
 *.textClipping
 .vercel
 smoke-out/
+
+# scratch copies dropped here by Claude sessions - not served
+Claude outputs/
