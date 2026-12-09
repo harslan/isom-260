@@ -245,7 +245,7 @@ label { display: block; font-family: 'JetBrains Mono', monospace; font-size: .72
       const qs = v.filter((x) => x.question).map((x) => `<div class="item">${esc(x.question)}</div>`).join("");
       $("my-votes").innerHTML = `<div class="top"><span>Your station is open</span><b>${n} visit${n === 1 ? "" : "s"}</b></div>
         <div class="stat"><div><b>${avg("works")}</b><span>works</span></div><div><b>${avg("real")}</b><span>real</span></div>
-        <div><b>${avg("trust")}</b><span>trust</span></div><div><b>${avg("compelling")}</b><span>compelling</span></div></div>
+        <div><b>${avg("trust")}</b><span>trust</span></div><div><b>${avg("compelling")}</b><span>helped</span></div></div>
         ${qs ? `<div class="top" style="margin-top:.6rem"><span>Lines people left you</span></div><div class="list">${qs}</div>` : ""}`;
       $("b-save").textContent = "Update my station";
     } catch (e) { err("e-present", e.message); }

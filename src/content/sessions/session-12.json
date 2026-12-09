@@ -68,7 +68,7 @@
       "description": "Now that you've seen it: two things to submit, one demo, five dates.",
       "bulletPoints": [
         "Submit: your notebook and a 1-page brief (problem, real user, your agent, test results, reflection)",
-        "Demo Day is a Demo Fair: classmates come to your laptop, try your agent and vote. A–H Mon Dec 7, I–Z Wed Dec 9",
+        "Demo Day is a Demo Fair: classmates come to your laptop, try your agent and leave you a line. Everyone, Wed Dec 9",
         "Full credit is a real agent you understand, not a perfect one. A failed test, written down honestly, counts"
       ],
       "isBreak": false
@@ -251,7 +251,7 @@
     {
       "title": "Final Project · Build Your Agent",
       "url": "/project",
-      "description": "Everything for the finish line: what to submit, the five paragraphs of the 1-page brief, and the Demo Fair (your day, your wave, the voting rubric). Notebook and brief due Wed Dec 9, 11:59 PM on Canvas.",
+      "description": "Everything for the finish line: what to submit, the five paragraphs of the 1-page brief, and the Demo Fair (how a station works, what to do when you visit). Notebook and brief due Wed Dec 9, 11:59 PM on Canvas.",
       "icon": "rocket",
       "badge": "Project",
       "badgeType": "reference",
@@ -296,7 +296,7 @@
     {
       "title": "🎪 The Demo Fair · how Demo Day works",
       "url": "/project#demo-day",
-      "description": "Your day and wave, what happens at your station, the schedule for both days, and the four questions classmates will vote on. A–H Mon Dec 7, I–Z Wed Dec 9.",
+      "description": "What happens at your station, what to do when you visit, and the schedule. Everyone presents Wed Dec 9.",
       "icon": "award",
       "badge": "Demo Day",
       "badgeType": "reference",

@@ -14,21 +14,21 @@
     "Demo Day",
     "Demo Fair",
     "Live Demos",
-    "Peer Voting",
+    "Class Map",
     "Celebration"
   ],
   "objectives": [
     {
       "title": "Run Your Station",
-      "description": "Your laptop, your agent, running. Small groups come to you every five minutes. Your first sentence, one run, then you hand them the keyboard."
+      "description": "Your laptop, your agent, running. Classmates come to you through your whole wave. Your first sentence, one run, then you hand them the keyboard."
     },
     {
       "title": "Let Strangers Break It",
       "description": "A classmate types a message you didn't write. Whatever happens is real evidence, and it beats any rehearsed demo."
     },
     {
-      "title": "Judge Four Things",
-      "description": "At every station you visit: does it work, is the problem real, would you trust it, is the demo compelling. You vote on your phone."
+      "title": "Leave Them a Line",
+      "description": "At every station you visit, try the agent on a real problem of your own, then tell the builder how it went. Four quick ratings go only to the builder and Prof. Arslan. Your line goes on their card on the class map. Nothing is ranked."
     },
     {
       "title": "Finish the Semester",
@@ -150,7 +150,8 @@
       "duration": "6 minutes",
       "description": "Laptops open, agent running, recording in a tab as your backup.",
       "bulletPoints": [
-        "Your first sentence on the screen: the problem, and whose it is",
+        "Prof. Arslan gives you your wave, A or B, before you register",
+        "Open the fair on your phone, type the code from the board, and set up your station with your first sentence: the problem, and whose it is",
         "If the wifi dies at your station, play your HW #11 recording instead",
         "🎯 Everyone also has one real problem of their own to try on the agents they visit"
       ],
@@ -158,13 +159,15 @@
     },
     {
       "time": "Wed Dec 9 · 12:36 PM",
-      "title": "🎪 Round 1 - Group A Presents",
+      "title": "🎪 Round 1 - Wave A Presents",
       "duration": "24 minutes",
       "description": "Half the room presents, half visits. Nobody stands at an empty station.",
       "bulletPoints": [
-        "Group A at their laptops. Group B walks, tries each agent on their own real problem, asks a question, votes",
+        "Wave A at their laptops. Wave B walks, tries each agent on their own real problem, and leaves the builder a line",
         "Visitors: the question is not 'was that impressive'. It is 'did that help me with my actual thing?'",
-        "Presenters: hand over the keyboard. Let them break it"
+        "Your line goes on the builder's card on the class map, with your name. Write the thing they would want to keep",
+        "Presenters: hand over the keyboard. Let them break it",
+        "You will not reach every station. Five visited properly beats ten rushed"
       ],
       "isBreak": false
     },
@@ -172,41 +175,64 @@
       "time": "Wed Dec 9 · 1:00 PM",
       "title": "Swap",
       "duration": "3 minutes",
-      "description": "Groups change places.",
+      "description": "Waves change places.",
       "bulletPoints": [
-        "Group B to their laptops, Group A up and walking"
+        "Wave B to their laptops, Wave A up and walking"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 9 · 1:03 PM",
-      "title": "🎪 Round 2 - Group B Presents",
+      "title": "🎪 Round 2 - Wave B Presents",
       "duration": "24 minutes",
       "description": "Same again, reversed. Everyone both presents and visits.",
       "bulletPoints": [
-        "Group B at their laptops, Group A visiting with their real problems",
-        "Same four-question vote on the phone page"
+        "Wave B at their laptops, Wave A visiting with their real problems",
+        "The map on the wall keeps filling: every agent in the class, and what classmates wrote about each one"
       ],
       "isBreak": false
     },
     {
       "time": "Wed Dec 9 · 1:27 PM",
-      "title": "🏆 Spotlight",
-      "duration": "10 minutes",
-      "description": "The three with the most votes run it once on the big screen.",
+      "title": "✍️ Last Lines",
+      "duration": "2 minutes",
+      "description": "Nobody leaves with an empty card.",
       "bulletPoints": [
-        "Two minutes each. First sentence, one run, one question from the room"
+        "If you visited someone and skipped the line, open their station again and leave one now",
+        "Nothing today is ranked and nobody wins. Everyone ends the same way: their name on the wall and a classmate's sentence under it"
       ],
       "isBreak": false
     },
     {
-      "time": "Wed Dec 9 · 1:37 PM",
+      "time": "Wed Dec 9 · 1:29 PM",
+      "title": "What Should We All See?",
+      "duration": "7 minutes",
+      "description": "The room decides, not a scoreboard.",
+      "bulletPoints": [
+        "Name a classmate's agent the rest of us should see. They run it once: first sentence, one run, one question",
+        "Two or three, as time allows"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:36 PM",
       "title": "What You Did This Semester",
-      "duration": "8 minutes",
+      "duration": "3 minutes",
       "description": "The closing.",
       "bulletPoints": [
         "You built agents, broke each other's, ran a model with the wifi off, and published one to Hugging Face",
         "And you learned the thing most people arguing about AI have not: the moat is never the model"
+      ],
+      "isBreak": false
+    },
+    {
+      "time": "Wed Dec 9 · 1:39 PM",
+      "title": "🎬 Credits",
+      "duration": "6 minutes",
+      "description": "The last thing on the wall.",
+      "bulletPoints": [
+        "Every agent in the class, one at a time on the big screen: who built it, the problem it takes on, and a line a classmate left",
+        "Then open 'my station' on your phone. Every line people wrote for you is there"
       ],
       "isBreak": false
     }
@@ -242,7 +268,7 @@
     {
       "title": "🎪 The Demo Fair · open this on your phone",
       "url": "/session-13/demo-fair.html",
-      "description": "Register your station, see who's presenting, and vote at every station you visit. Type the fair code from the board. First name and last initial only.",
+      "description": "Set up your station, see who's presenting, and leave a line at every station you visit. Type the fair code from the board. First name and last initial only.",
       "icon": "zap",
       "badge": "Live",
       "badgeType": "interactive",
@@ -251,7 +277,7 @@
     {
       "title": "Final Project · Build Your Agent",
       "url": "/project",
-      "description": "The Demo Fair section has your day and wave, how a station works, and the voting rubric. Notebook and 1-page brief due Wed Dec 9, 11:59 PM on Canvas.",
+      "description": "The Demo Fair section has how a station works and what to do when you visit. Notebook and 1-page brief due Wed Dec 9, 11:59 PM on Canvas.",
       "icon": "rocket",
       "badge": "Project",
       "badgeType": "reference",
@@ -281,7 +307,7 @@
       "number": 1,
       "icon": "play-circle",
       "title": "Run Your Station",
-      "description": "Your wave, about 22 minutes, four or five groups:",
+      "description": "Your wave, 24 minutes:",
       "steps": [
         {
           "title": "Your first sentence",
@@ -300,8 +326,8 @@
     {
       "number": 2,
       "icon": "users",
-      "title": "Visit and Vote",
-      "description": "The other wave, about 22 minutes:",
+      "title": "Visit and Leave a Line",
+      "description": "The other wave, 24 minutes:",
       "steps": [
         {
           "title": "Watch it run",
@@ -309,31 +335,31 @@
         },
         {
           "title": "Try it yourself",
-          "description": "Type one message the builder didn't write. Ordinary, odd, or a little sneaky."
+          "description": "Give it the real problem you walked in with, or type one message the builder didn't write."
         },
         {
-          "title": "Ask, then vote",
-          "description": "One question, then four scores on your phone: works, real, trust, compelling."
+          "title": "Tell them how it went",
+          "description": "Four quick ratings on your phone, then one line for the builder. The line goes on their card on the class map, with your name."
         }
       ]
     },
     {
       "number": 3,
-      "icon": "award",
-      "title": "Spotlight",
-      "description": "The last 12 minutes of each day:",
+      "icon": "heart",
+      "title": "Credits",
+      "description": "The last 18 minutes:",
       "steps": [
         {
-          "title": "The top three by vote",
-          "description": "Three minutes each on the big screen."
+          "title": "Last lines",
+          "description": "Nobody leaves with an empty card. If you skipped the line at a station you visited, go back and leave one."
         },
         {
-          "title": "Show the failure too",
-          "description": "The problem, the agent running, and the test it still fails."
+          "title": "What should we all see?",
+          "description": "The room names two or three agents everyone should see. No scoreboard decides it."
         },
         {
-          "title": "The room asks",
-          "description": "Everyone has already tried these agents, so the questions are real."
+          "title": "Credits",
+          "description": "Every agent in the class, one at a time on the big screen: who built it, what it does, and a line a classmate left."
         }
       ]
     }
