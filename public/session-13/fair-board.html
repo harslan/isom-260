@@ -24,7 +24,10 @@ input:focus { outline: none; border-color: var(--cyan); }
 .map { position: relative; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.3rem 1.3rem; min-height: 60vh;
   background: radial-gradient(ellipse at 50% 30%, rgba(0,229,255,.07), transparent 65%); }
 .map .thread { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
-.map .maphead { margin-bottom: 1.1rem; position: relative; z-index: 2; }
+.map .maphead { margin-bottom: 1.1rem; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: flex-end; justify-content: space-between; }
+.mapjoin { font-family: 'JetBrains Mono', monospace; font-size: .95rem; color: var(--dim); }
+.mapjoin b { color: var(--text); font-weight: 500; }
+.mapjoin .mc { font-size: 1.7rem; font-weight: 700; letter-spacing: .14em; color: var(--cyan); margin-left: .3rem; }
 .map .maphead h3 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; }
 .map .cols { column-width: 250px; column-gap: 1.1rem; position: relative; z-index: 2; }
 .node { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 1.1rem; position: relative;
@@ -40,6 +43,23 @@ input:focus { outline: none; border-color: var(--cyan); }
 .note span { color: var(--dim); white-space: nowrap; }
 .map .empty2 { color: var(--dim); text-align: center; padding: 14vh 0; }
 @keyframes pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+.credits { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; text-align: center;
+  padding: 6vh 7vw; overflow: hidden; cursor: pointer; background: #070a14;
+  background-image: radial-gradient(ellipse at 50% 45%, rgba(0,229,255,.11), transparent 62%); }
+.credits.on { display: flex; }
+.credit { max-width: 1100px; width: 100%; animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+.credit .ck { font-family: 'JetBrains Mono', monospace; font-size: clamp(.8rem, 1.3vw, 1.05rem); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); }
+.credit .cn { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 9vw, 7rem); line-height: 1.03; letter-spacing: -.03em; margin: .22em 0 .2em; overflow-wrap: anywhere; }
+.credit .cn.small { font-size: clamp(1.9rem, 5.2vw, 4rem); letter-spacing: -.02em; }
+.credit .cw { font-size: clamp(1.15rem, 2.6vw, 2.1rem); color: var(--dim); max-width: 900px; margin: 0 auto; overflow-wrap: anywhere; }
+.credit .cq { margin: 1.3em auto 0; max-width: 860px; text-align: left; font-size: clamp(1.05rem, 2.3vw, 1.8rem); line-height: 1.35; color: var(--text);
+  border-left: 4px solid var(--yellow); background: rgba(255,214,0,.07); border-radius: 0 14px 14px 0; padding: .7em 1em; overflow-wrap: anywhere; }
+.credit .cq span { display: block; color: var(--dim); font-size: .72em; margin-top: .35em; }
+.credits .bar2 { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--cyan), var(--magenta)); transition: width .6s linear; }
+.credits .hint2 { position: absolute; right: 18px; bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: #56628a; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.hid { opacity: .4; text-decoration: line-through; }
+.hbtn { appearance: none; border: 1px dashed #56628a; background: transparent; color: var(--dim); border-radius: 999px; font-size: .68rem; padding: .08rem .5rem; margin-left: .4rem; cursor: pointer; text-decoration: none; }
 .joinbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
   background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.5rem; margin-bottom: 1rem; }
 .joinurl { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--text); word-break: break-all; margin-top: .25rem; }
@@ -100,6 +120,7 @@ tr.top3 td:first-child { font-weight: 800; }
         <select id="pick-day" class="pill mono" style="background:var(--card);color:var(--text);border:1px solid var(--line)"></select>
         <button class="btn ghost" id="viewmode">Map view</button>
         <button class="btn ghost" id="keepsake" title="Download the whole map, every line included, as one page">Save keepsake</button>
+        <button class="btn ghost" id="roll" title="Every student, one at a time, full screen. The last thing on the wall.">Roll credits</button>
         <button class="btn warm" id="toggle">Close voting</button>
         <button class="btn ghost" id="refresh">↻</button>
       </div>
@@ -140,12 +161,27 @@ tr.top3 td:first-child { font-weight: 800; }
   </div>
 
 </div>
+<div class="credits" id="credits"><div id="credit-stage"></div><div class="bar2" id="credit-bar"></div><div class="hint2">space pause &middot; &larr; &rarr; &middot; esc</div></div>
 <script>
 (function () {
   const FN = "https://nviixixjwvlttylyrzkd.supabase.co/functions/v1/demo-fair";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let admin = "", day = "", open = true, timer = null, autoPicked = false, view = "room";
+
+  // Things you have taken off the wall (a leftover test station, a line that
+  // should not be up). Kept in this browser only; nothing is deleted anywhere.
+  let hidden = new Set();
+  const hk = () => "fair_hidden_" + day;
+  function loadHidden() { try { hidden = new Set(JSON.parse(localStorage.getItem(hk()) || "[]")); } catch (e) { hidden = new Set(); } }
+  function saveHidden() { try { localStorage.setItem(hk(), JSON.stringify([...hidden])); } catch (e) {} }
+  const stKey = (s) => "s|" + s.id;
+  const noteKey = (q) => "n|" + q.station + "|" + (q.asked_by || "") + "|" + q.question;
+  const visibleStations = (d) => d.stations.filter((s) => !hidden.has(stKey(s)));
+  function visibleNotes(d) {
+    const names = new Set(visibleStations(d).map((s) => s.name));
+    return (d.questions || []).filter((q) => names.has(q.station) && !hidden.has(noteKey(q)));
+  }
 
   async function call(body) {
     const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -203,13 +239,14 @@ tr.top3 td:first-child { font-weight: 800; }
     const el = $("map");
     const az = stations.slice().sort((a, b) => a.name.localeCompare(b.name));
     const by = notesBy(notes);
-    const sig = az.map((s) => s.id + ":" + (by[s.name] || []).length).join(",") + "|" + el.clientWidth;
+    const sig = az.map((s) => s.id + ":" + (by[s.name] || []).length).join(",") + "|" + el.clientWidth + "|" + (last ? last.code + last.open : "");
     if (sig === mapSig) return;            // nothing new: leave the wall alone
     mapSig = sig;
 
     const n = az.length, m = (notes || []).length;
-    const head = `<div class="maphead"><div class="kicker">ISOM 260 &middot; what this class built</div>
-      <h3>${n} agent${n === 1 ? "" : "s"}, ${n} real problem${n === 1 ? "" : "s"}${m ? `, ${m} line${m === 1 ? "" : "s"} from classmates` : ""}</h3></div>`;
+    const head = `<div class="maphead"><div><div class="kicker">ISOM 260 &middot; what this class built</div>
+      <h3>${n} agent${n === 1 ? "" : "s"}, ${n} real problem${n === 1 ? "" : "s"}${m ? `, ${m} line${m === 1 ? "" : "s"} from classmates` : ""}</h3></div>
+      ${last && last.open ? `<div class="mapjoin">join at <b>isom-260.vercel.app/session-13/demo-fair.html</b> &middot; code<span class="mc">${esc(last.code)}</span></div>` : ""}</div>`;
 
     if (!n) { el.innerHTML = head + `<div class="empty2">The map fills in as people register their station.</div>`; return; }
 
@@ -247,9 +284,11 @@ tr.top3 td:first-child { font-weight: 800; }
   // self-contained page that opens anywhere. Built in this browser from what is
   // already loaded; nothing is sent anywhere.
   function keepsakeHTML(d) {
-    const az = d.stations.slice().sort((a, b) => a.name.localeCompare(b.name));
-    const by = notesBy(d.questions);
-    const n = az.length, m = (d.questions || []).length;
+    const az = visibleStations(d).sort((a, b) => a.name.localeCompare(b.name));
+    const notes = visibleNotes(d);
+    const by = notesBy(notes);
+    const n = az.length, m = notes.length;
+    const when = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     const cards = az.map((s) => `
       <article>
         <h2>${esc(s.name)}</h2>
@@ -288,7 +327,7 @@ footer span{color:#6b7690;font-size:.85rem}
 <div class="cols">${cards}</div>
 <footer>
   <b>You cannot delegate what you cannot describe.</b>
-  <span>${esc(d.label)} &middot; Sawyer Business School, Suffolk University</span>
+  <span>${esc(when)} &middot; Sawyer Business School, Suffolk University</span>
 </footer>
 </div></body></html>`;
   }
@@ -301,6 +340,84 @@ footer span{color:#6b7690;font-size:.85rem}
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
+
+  // THE CREDITS. The last thing on the wall. Every student gets the whole
+  // screen, alone, for the same few seconds: their name, the problem they
+  // took on, and one line a classmate left them. Alphabetical. Nobody is first.
+  const cr = { cards: [], i: 0, t: null, paused: false };
+
+  function pickLine(lines) {
+    if (!lines.length) return null;
+    const says = lines.filter((q) => !/\?\s*$/.test(q.question) && q.question.trim().length >= 12);
+    const pool = says.length ? says : lines;        // prefer a statement over a question
+    return pool.slice().sort((a, b) => Math.min(b.question.length, 160) - Math.min(a.question.length, 160))[0];
+  }
+
+  function buildCredits(d) {
+    const az = visibleStations(d).sort((a, b) => a.name.localeCompare(b.name));
+    const notes = visibleNotes(d);
+    const by = notesBy(notes);
+    const n = az.length, m = notes.length;
+    const cards = [{ ms: 4500, html: `<div class="ck">ISOM 260 &middot; AI for Business &middot; Fall 2026</div>
+      <div class="cn grad">What we built</div>
+      <div class="cw">${n} agent${n === 1 ? "" : "s"} &middot; ${n} real problem${n === 1 ? "" : "s"}${m ? ` &middot; ${m} line${m === 1 ? "" : "s"} for each other` : ""}</div>` }];
+    az.forEach((s) => {
+      const q = pickLine(by[s.name] || []);
+      cards.push({ ms: q ? 6000 : 4000, html: `<div class="ck">an agent by</div>
+        <div class="cn">${esc(s.name)}</div>
+        <div class="cw">${esc(s.sentence) || "&mdash;"}</div>
+        ${q ? `<div class="cq">&ldquo;${esc(q.question)}&rdquo;<span>&mdash; ${esc(q.asked_by) || "a classmate"}</span></div>` : ""}` });
+    });
+    // people who visited but did not have a station of their own
+    const have = new Set(az.map((s) => s.name.trim().toLowerCase())), seen = new Set(), also = [];
+    (d.voters || []).forEach((v) => {
+      const nm = (v.name || "").trim(), key = nm.toLowerCase();
+      if (nm && !have.has(key) && !seen.has(key)) { seen.add(key); also.push(nm); }
+    });
+    if (also.length) cards.push({ ms: 5000, html: `<div class="ck">and in the room, trying every one of them</div>
+      <div class="cw" style="color:var(--text);margin-top:1em">${also.map(esc).join(" &middot; ")}</div>` });
+    cards.push({ ms: 0, html: `<div class="cn small">You cannot delegate what you cannot describe.</div>
+      <div class="cw" style="margin-top:1em">Thank you. &middot; ISOM 260 &middot; Fall 2026</div>` });
+    return cards;
+  }
+
+  function showCredit(i) {
+    cr.i = Math.max(0, Math.min(cr.cards.length - 1, i));
+    const c = cr.cards[cr.i];
+    $("credit-stage").innerHTML = `<div class="credit">${c.html}</div>`;
+    $("credit-bar").style.width = ((cr.i + 1) / cr.cards.length * 100) + "%";
+    clearTimeout(cr.t);
+    if (c.ms && !cr.paused) cr.t = setTimeout(() => showCredit(cr.i + 1), c.ms);
+  }
+  function rollCredits() {
+    if (!last || !visibleStations(last).length) return;
+    cr.cards = buildCredits(last); cr.paused = false;
+    $("credits").classList.add("on");
+    try { const f = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (f && f.catch) f.catch(() => {}); } catch (e) {}
+    showCredit(0);
+  }
+  function endCredits() {
+    clearTimeout(cr.t);
+    $("credits").classList.remove("on");
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  }
+  $("roll").onclick = rollCredits;
+  $("credits").onclick = () => showCredit(cr.i + 1);
+  document.addEventListener("keydown", (e) => {
+    if (!$("credits").classList.contains("on")) return;
+    if (e.key === "Escape") endCredits();
+    else if (e.key === "ArrowRight") showCredit(cr.i + 1);
+    else if (e.key === "ArrowLeft") showCredit(cr.i - 1);
+    else if (e.key === " ") { e.preventDefault(); cr.paused = !cr.paused; showCredit(cr.i); }
+  });
+
+  // hide / show something on the wall (My view only draws these buttons)
+  document.addEventListener("click", (e) => {
+    const k = e.target && e.target.dataset ? e.target.dataset.hk : null;
+    if (!k) return;
+    hidden.has(k) ? hidden.delete(k) : hidden.add(k);
+    saveHidden(); mapSig = ""; render();
+  });
 
   async function load() {
     const d = await call({ action: "board", admin, day });
@@ -319,6 +436,14 @@ footer span{color:#6b7690;font-size:.85rem}
     }
 
     day = (d.day || "").slice(0, 10); open = d.open;
+    loadHidden();
+    render();
+  }
+
+  // Draw whichever view is showing, from the data already loaded.
+  function render() {
+    const d = last;
+    if (!d) return;
     $("day-label").textContent = d.label;
     $("fair-code").textContent = d.code;
     $("fair-code-big").textContent = d.code;
@@ -331,13 +456,15 @@ footer span{color:#6b7690;font-size:.85rem}
     }
     $("pick-day").value = day;
 
-    const st = d.stations;
+    const all = d.stations;
+    const st = visibleStations(d);
+    const notes = visibleNotes(d);
     const visits = st.reduce((a, s) => a + s.votes, 0);
     $("n-stations").textContent = st.length;
     $("n-votes").textContent = visits;
 
     if (view === "map") {
-      drawMap(st, d.questions);
+      drawMap(st, notes);
     } else if (view === "room") {
       // ---- ROOM VIEW: on the projector all period. No ranks, no scores, no
       // totals, no names flagged. A directory of what the room built, A-Z.
@@ -351,7 +478,7 @@ footer span{color:#6b7690;font-size:.85rem}
 
       $("voters-title").textContent = "How we are doing";
       const deep = d.voters.filter((v) => v.stations >= 4).length;
-      const qs = d.voters.reduce((a, v) => a + v.questions, 0);
+      const qs = notes.length;
       $("voters").innerHTML = `
         <div class="who"><b>${d.voters.length}</b><span>people have visited a station</span></div>
         <div class="who"><b>${deep}</b><span>have visited four or more</span></div>
@@ -361,9 +488,9 @@ footer span{color:#6b7690;font-size:.85rem}
       // ---- MY VIEW: for him, for participation. Never on the projector.
       $("rows-title").textContent = "Standings";
       $("rows-head").innerHTML = `<tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>helped</th><th>total</th></tr>`;
-      $("rows").innerHTML = st.length ? st.map((s, i) => `
+      $("rows").innerHTML = all.length ? all.map((s, i) => `
         <tr class="${i < 3 && s.votes ? "top3" : ""}">
-          <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
+          <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm ${hidden.has(stKey(s)) ? "hid" : ""}">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><button class="hbtn" data-hk="${esc(stKey(s))}">${hidden.has(stKey(s)) ? "show on the wall" : "hide from the wall"}</button><span class="sent">${esc(s.sentence)}</span></td>
           <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
           <td class="tot">${s.total ?? "–"}</td>
         </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
@@ -374,9 +501,12 @@ footer span{color:#6b7690;font-size:.85rem}
         : `<div class="empty">Nobody has voted yet.</div>`;
     }
 
-    $("questions").innerHTML = d.questions.length ? d.questions.map((q) => `
-      <div class="q"><b>${esc(q.station)}</b> · ${esc(q.asked_by) || "someone"}<br>${esc(q.question)}</div>`).join("")
-      : `<div class="empty">No lines yet.</div>`;
+    // the room sees only what is on the wall; My view sees every line, with a hide control
+    const shown = view === "mine" ? (d.questions || []) : notes;
+    $("questions").innerHTML = shown.length ? shown.map((q) => {
+      const k = noteKey(q), off = hidden.has(k);
+      return `<div class="q"><b>${esc(q.station)}</b> · ${esc(q.asked_by) || "someone"}${view === "mine" ? `<button class="hbtn" data-hk="${esc(k)}">${off ? "show" : "hide"}</button>` : ""}<br><span class="${off ? "hid" : ""}">${esc(q.question)}</span></div>`;
+    }).join("") : `<div class="empty">No lines yet.</div>`;
   }
 
   try { const a = sessionStorage.getItem("fair_admin"); if (a) $("admin").value = a; } catch (e) {}
