@@ -21,6 +21,14 @@ input:focus { outline: none; border-color: var(--cyan); }
 .btn { appearance: none; border: 0; border-radius: 14px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1rem; padding: .85rem 1.2rem; cursor: pointer; color: #06121a; background: linear-gradient(135deg, var(--cyan), #7cf); }
 .btn.ghost { background: transparent; color: var(--dim); border: 1px dashed #56628a; font-weight: 600; }
 .btn.warm { background: var(--yellow); }
+.joinbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.5rem; margin-bottom: 1rem; }
+.joinurl { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--text); word-break: break-all; margin-top: .25rem; }
+.bigcode { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 3.4rem; line-height: 1; letter-spacing: .16em; margin-top: .2rem;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.closedflag { display: none; font-family: 'Sora', sans-serif; font-weight: 800; color: #06121a; background: var(--yellow); border-radius: 999px; padding: .3rem .9rem; font-size: .9rem; }
+.closedflag.on { display: inline-block; }
+@media (max-width: 760px) { .bigcode { font-size: 2.4rem; } .joinurl { font-size: 1rem; } }
 .bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .pill { font-family: 'JetBrains Mono', monospace; font-size: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; color: var(--dim); }
 .pill b { color: var(--text); }
@@ -76,6 +84,17 @@ tr.top3 td:first-child { font-weight: 800; }
       </div>
     </div>
 
+    <div class="joinbar">
+      <div>
+        <div class="kicker">students join at</div>
+        <div class="joinurl">isom-260.vercel.app/session-13/demo-fair.html</div>
+      </div>
+      <div style="text-align:right">
+        <div class="kicker">fair code <span class="closedflag" id="closed-flag">voting closed</span></div>
+        <div class="bigcode" id="fair-code-big">····</div>
+      </div>
+    </div>
+
     <div class="grid">
       <div class="panel">
         <h2>Standings <span class="kicker" id="auto">auto-refresh 20s</span></h2>
@@ -103,7 +122,7 @@ tr.top3 td:first-child { font-weight: 800; }
   const FN = "https://nviixixjwvlttylyrzkd.supabase.co/functions/v1/demo-fair";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let admin = "", day = "", open = true, timer = null;
+  let admin = "", day = "", open = true, timer = null, autoPicked = false;
 
   async function call(body) {
     const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -134,9 +153,24 @@ tr.top3 td:first-child { font-weight: 800; }
 
   async function load() {
     const d = await call({ action: "board", admin, day });
+
+    // On first open the function hands back the EARLIEST fair for this admin
+    // code, which is last week's. If there is a fair for today, show that one.
+    if (!autoPicked) {
+      autoPicked = true;
+      const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
+      const hasToday = (d.days || []).some((x) => String(x.day).slice(0, 10) === today);
+      if (hasToday && String(d.day || "").slice(0, 10) !== today) {
+        day = today;
+        return load();
+      }
+    }
+
     day = (d.day || "").slice(0, 10); open = d.open;
     $("day-label").textContent = d.label;
     $("fair-code").textContent = d.code;
+    $("fair-code-big").textContent = d.code;
+    $("closed-flag").classList.toggle("on", !open);
     $("toggle").textContent = open ? "Close voting" : "Open voting";
     $("toggle").style.background = open ? "" : "var(--green)";
 
