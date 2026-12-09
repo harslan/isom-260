@@ -21,22 +21,25 @@ input:focus { outline: none; border-color: var(--cyan); }
 .btn { appearance: none; border: 0; border-radius: 14px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1rem; padding: .85rem 1.2rem; cursor: pointer; color: #06121a; background: linear-gradient(135deg, var(--cyan), #7cf); }
 .btn.ghost { background: transparent; color: var(--dim); border: 1px dashed #56628a; font-weight: 600; }
 .btn.warm { background: var(--yellow); }
-.map { position: relative; min-height: 70vh; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, rgba(0,229,255,.07), transparent 65%); }
-.map .thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.map .maphead { position: absolute; top: 1.1rem; left: 1.4rem; z-index: 3; }
+.map { position: relative; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.3rem 1.3rem; min-height: 60vh;
+  background: radial-gradient(ellipse at 50% 30%, rgba(0,229,255,.07), transparent 65%); }
+.map .thread { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.map .maphead { margin-bottom: 1.1rem; position: relative; z-index: 2; }
 .map .maphead h3 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; }
-.node { position: absolute; width: 232px; min-height: 86px; transform: translate(-50%, -50%); z-index: 2;
-  background: rgba(20,25,41,.92); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem;
-  animation: pop .5s cubic-bezier(.2,.9,.3,1.3) both; }
+.map .cols { column-width: 250px; column-gap: 1.1rem; position: relative; z-index: 2; }
+.node { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 1.1rem; position: relative;
+  background: rgba(20,25,41,.94); border: 1px solid var(--line); border-radius: 14px; padding: .75rem .9rem; }
+.node.pop, .note.pop { animation: pop .55s cubic-bezier(.2,.9,.3,1.25) both; }
 .node .dot { width: .5rem; height: .5rem; border-radius: 50%; display: inline-block; margin-right: .4rem; vertical-align: middle;
   background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 .node.b .dot { background: var(--magenta); box-shadow: 0 0 10px var(--magenta); }
-.node .who2 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: .95rem; }
-.node .what { color: var(--dim); font-size: .78rem; margin-top: .25rem; line-height: 1.35;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.map .empty2 { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: var(--dim); text-align: center; }
-@keyframes pop { from { opacity: 0; transform: translate(-50%,-50%) scale(.82); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.node .who2 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: .98rem; overflow-wrap: anywhere; }
+.node .what { color: var(--dim); font-size: .8rem; margin-top: .25rem; line-height: 1.35; overflow-wrap: anywhere; }
+.note { margin-top: .5rem; padding: .4rem .6rem; border-left: 2px solid var(--yellow); background: rgba(255,214,0,.07);
+  border-radius: 0 9px 9px 0; font-size: .8rem; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.note span { color: var(--dim); white-space: nowrap; }
+.map .empty2 { color: var(--dim); text-align: center; padding: 14vh 0; }
+@keyframes pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
 .joinbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
   background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.5rem; margin-bottom: 1rem; }
 .joinurl { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--text); word-break: break-all; margin-top: .25rem; }
@@ -59,9 +62,9 @@ tr.top3 td { background: rgba(0,229,255,.07); }
 tr.top3 td:first-child { font-weight: 800; }
 .rank { font-family: 'JetBrains Mono', monospace; color: var(--dim); }
 .nm { font-family: 'Sora', sans-serif; font-weight: 700; }
-.sent { display: block; font-size: .83rem; color: var(--dim); max-width: 460px; }
+.sent { display: block; font-size: .83rem; color: var(--dim); max-width: 460px;  overflow-wrap: anywhere; }
 .tot { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--cyan); }
-.q { font-size: .9rem; color: var(--dim); border-left: 2px solid rgba(0,229,255,.4); padding-left: .6rem; margin-bottom: .55rem; }
+.q { font-size: .9rem; color: var(--dim); border-left: 2px solid rgba(0,229,255,.4); padding-left: .6rem; margin-bottom: .55rem;  overflow-wrap: anywhere; }
 .q b { color: var(--text); }
 .who { display: flex; justify-content: space-between; font-size: .9rem; padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
 .who span { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: .82rem; white-space: nowrap; }
@@ -96,6 +99,7 @@ tr.top3 td:first-child { font-weight: 800; }
         <span class="pill"><b id="n-stations">0</b> stations · <b id="n-votes">0</b> visits</span>
         <select id="pick-day" class="pill mono" style="background:var(--card);color:var(--text);border:1px solid var(--line)"></select>
         <button class="btn ghost" id="viewmode">Map view</button>
+        <button class="btn ghost" id="keepsake" title="Download the whole map, every line included, as one page">Save keepsake</button>
         <button class="btn warm" id="toggle">Close voting</button>
         <button class="btn ghost" id="refresh">↻</button>
       </div>
@@ -128,7 +132,7 @@ tr.top3 td:first-child { font-weight: 800; }
           <div id="voters"></div>
         </div>
         <div class="panel">
-          <h2>Questions asked</h2>
+          <h2>Lines for each other</h2>
           <div id="questions"></div>
         </div>
       </div>
@@ -174,6 +178,7 @@ tr.top3 td:first-child { font-weight: 800; }
     $("joinbar").style.display = view === "map" ? "none" : "";
     load().catch((e) => alert(e.message));
   };
+  $("keepsake").onclick = saveKeepsake;
   $("refresh").onclick = () => load().catch((e) => alert(e.message));
   $("pick-day").onchange = () => { day = $("pick-day").value; load().catch((e) => alert(e.message)); };
   $("toggle").onclick = async () => {
@@ -181,77 +186,125 @@ tr.top3 td:first-child { font-weight: 800; }
     load();
   };
 
-  // One card per student, all the same size, arranged in a loose scatter with a
-  // single faint thread running through every one of them. Nothing here ranks
-  // anybody: no scores, no order but the alphabet.
-  const seeded = (n) => { const x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); };
-  let mapSig = "";
+  // THE MAP. One card per student, alphabetical, joined by a single thread.
+  // Each card collects the lines classmates leave for it. Nothing here ranks
+  // anybody: no scores, no counts, no order but the alphabet.
+  let mapSig = "", last = null;
+  const seenCards = new Set(), seenNotes = new Set();
+  const LIVE_NOTES = 3;   // the wall shows the latest few; the keepsake carries every one
 
-  function drawMap(stations) {
+  function notesBy(notes) {
+    const by = {};
+    (notes || []).forEach((q) => { (by[q.station] = by[q.station] || []).push(q); });
+    return by;
+  }
+
+  function drawMap(stations, notes) {
     const el = $("map");
     const az = stations.slice().sort((a, b) => a.name.localeCompare(b.name));
-    const sig = az.map((s) => s.id).join(",") + "|" + el.clientWidth;
-    if (sig === mapSig) return;           // don't re-animate on every refresh
+    const by = notesBy(notes);
+    const sig = az.map((s) => s.id + ":" + (by[s.name] || []).length).join(",") + "|" + el.clientWidth;
+    if (sig === mapSig) return;            // nothing new: leave the wall alone
     mapSig = sig;
 
+    const n = az.length, m = (notes || []).length;
     const head = `<div class="maphead"><div class="kicker">ISOM 260 &middot; what this class built</div>
-      <h3>${az.length} agent${az.length === 1 ? "" : "s"}, ${az.length} real problem${az.length === 1 ? "" : "s"}</h3></div>`;
+      <h3>${n} agent${n === 1 ? "" : "s"}, ${n} real problem${n === 1 ? "" : "s"}${m ? `, ${m} line${m === 1 ? "" : "s"} from classmates` : ""}</h3></div>`;
 
-    if (!az.length) {
-      el.innerHTML = head + `<div class="empty2">The map fills in as people register their station.</div>`;
-      return;
-    }
+    if (!n) { el.innerHTML = head + `<div class="empty2">The map fills in as people register their station.</div>`; return; }
 
-    // Lay out on a grid whose spacing is derived from the card size, then jitter
-    // by strictly less than the slack. Cards cannot overlap at any class size.
-    const NODE_W = 232, NODE_H = 86, GAP_X = 26, GAP_Y = 22, PAD = 22, TOP = 96;
-    const W = Math.max(el.clientWidth, 480);
-    const cols = Math.max(1, Math.min(az.length, Math.floor((W - PAD * 2) / (NODE_W + GAP_X))));
-    const rows = Math.ceil(az.length / cols);
+    const cards = az.map((s) => {
+      const fresh = !seenCards.has(s.id); seenCards.add(s.id);
+      const show = (by[s.name] || []).slice(-LIVE_NOTES);
+      return `<div class="node ${s.wave === "B" ? "b" : ""} ${fresh ? "pop" : ""}">
+        <div class="who2"><span class="dot"></span>${esc(s.name)}</div>
+        <div class="what">${esc(s.sentence) || "&mdash;"}</div>
+        ${show.map((q) => {
+          const k = s.id + "|" + q.asked_by + "|" + q.question;
+          const isNew = !seenNotes.has(k); seenNotes.add(k);
+          return `<div class="note ${isNew ? "pop" : ""}">&ldquo;${esc(q.question)}&rdquo; <span>&mdash; ${esc(q.asked_by) || "a classmate"}</span></div>`;
+        }).join("")}
+      </div>`;
+    }).join("");
 
-    el.style.minHeight = Math.max(TOP + rows * (NODE_H + GAP_Y) + PAD, Math.round(window.innerHeight * 0.62)) + "px";
-    const H = Math.max(el.clientHeight, TOP + rows * (NODE_H + GAP_Y) + PAD);
+    el.innerHTML = head + `<svg class="thread"></svg><div class="cols">${cards}</div>`;
 
-    const spanX = W - PAD * 2 - NODE_W;
-    const cw = cols > 1 ? spanX / (cols - 1) : 0;
-    const ch = (H - TOP - PAD - NODE_H) / Math.max(1, rows - 1 || 1);
-    const jx = Math.max(0, (cw - NODE_W - GAP_X) / 2);
-    const jy = Math.max(0, Math.min((ch - NODE_H - GAP_Y) / 2, 26));
-
-    // jitter can push an outer card past the frame, so clamp after applying it
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    const pts = az.map((s, i) => {
-      const r = Math.floor(i / cols), c = i % cols;
-      const x = PAD + NODE_W / 2 + (cols > 1 ? c * cw : spanX / 2) + (seeded(s.id) - 0.5) * 2 * jx;
-      const y = TOP + NODE_H / 2 + (rows > 1 ? r * ch : (H - TOP - PAD - NODE_H) / 2) + (seeded(s.id * 7 + 3) - 0.5) * 2 * jy;
-      return {
-        x: Math.round(clamp(x, PAD + NODE_W / 2, W - PAD - NODE_W / 2)),
-        y: Math.round(Math.max(y, TOP + NODE_H / 2)),
-        s };
+    // the thread: measured after layout, so it follows wherever the cards landed
+    requestAnimationFrame(() => {
+      const box = el.getBoundingClientRect();
+      const pts = [...el.querySelectorAll(".node")].map((c) => {
+        const r = c.getBoundingClientRect();
+        return Math.round(r.left - box.left + r.width / 2) + "," + Math.round(r.top - box.top + 22);
+      });
+      const svg = el.querySelector(".thread");
+      if (!svg) return;
+      svg.setAttribute("width", el.clientWidth); svg.setAttribute("height", el.scrollHeight);
+      svg.innerHTML = `<polyline points="${pts.join(" ")}" fill="none" stroke="rgba(0,229,255,.2)" stroke-width="1.5" stroke-linejoin="round"/>`;
     });
+  }
 
-    const line = `<svg class="thread" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-      <polyline points="${pts.map((p) => p.x + "," + p.y).join(" ")}"
-        fill="none" stroke="rgba(0,229,255,.22)" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  // THE KEEPSAKE. Everything on the map, every line included, frozen into one
+  // self-contained page that opens anywhere. Built in this browser from what is
+  // already loaded; nothing is sent anywhere.
+  function keepsakeHTML(d) {
+    const az = d.stations.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const by = notesBy(d.questions);
+    const n = az.length, m = (d.questions || []).length;
+    const cards = az.map((s) => `
+      <article>
+        <h2>${esc(s.name)}</h2>
+        <p class="what">${esc(s.sentence) || "&mdash;"}</p>
+        ${(by[s.name] || []).map((q) => `<blockquote>&ldquo;${esc(q.question)}&rdquo;<cite>${esc(q.asked_by) || "a classmate"}</cite></blockquote>`).join("")}
+      </article>`).join("");
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What we built &middot; ISOM 260 &middot; Fall 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f6f1e4;color:#14213d;font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;padding:2.2rem 1.2rem 3rem}
+.wrap{max-width:1180px;margin:0 auto}
+header{text-align:center;border-bottom:3px solid #14213d;padding-bottom:1.4rem;margin-bottom:1.8rem}
+.k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#9a7b1c;font-weight:700}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.02em;margin:.35rem 0 .5rem}
+header p{color:#3d4a63;font-size:1.05rem}
+.cols{column-width:290px;column-gap:1.2rem}
+article{break-inside:avoid;display:inline-block;width:100%;overflow-wrap:anywhere;margin:0 0 1.2rem;background:#fff;border:1.5px solid #14213d;border-radius:14px;padding:1rem 1.1rem;box-shadow:4px 4px 0 #e2b93b}
+h2{font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem}
+.what{color:#3d4a63;margin-top:.2rem}
+blockquote{margin-top:.7rem;padding:.5rem .7rem;border-left:3px solid #e2b93b;background:#fbf6e6;border-radius:0 9px 9px 0;font-size:.93rem}
+cite{display:block;font-style:normal;color:#6b7690;font-size:.8rem;margin-top:.15rem}
+cite::before{content:"\\2014\\00a0"}
+footer{text-align:center;margin-top:2rem;padding-top:1.4rem;border-top:3px solid #14213d}
+footer b{font-family:'Sora',sans-serif;font-size:1.25rem;display:block;margin-bottom:.4rem}
+footer span{color:#6b7690;font-size:.85rem}
+@media print{body{background:#fff;padding:0}article{box-shadow:none}}
+</style></head><body><div class="wrap">
+<header>
+  <div class="k">ISOM 260 &middot; AI for Business &middot; Fall 2026</div>
+  <h1>What we built</h1>
+  <p>${n} agent${n === 1 ? "" : "s"}, ${n} real problem${n === 1 ? "" : "s"}${m ? `, and ${m} line${m === 1 ? "" : "s"} we left for each other` : ""}.</p>
+</header>
+<div class="cols">${cards}</div>
+<footer>
+  <b>You cannot delegate what you cannot describe.</b>
+  <span>${esc(d.label)} &middot; Sawyer Business School, Suffolk University</span>
+</footer>
+</div></body></html>`;
+  }
 
-    el.innerHTML = head + line + pts.map((p, i) => `
-      <div class="node ${p.s.wave === "B" ? "b" : ""}" style="left:${p.x}px;top:${p.y}px;animation-delay:${Math.min(i * 45, 900)}ms">
-        <div class="who2"><span class="dot"></span>${esc(p.s.name)}</div>
-        <div class="what">${esc(p.s.sentence) || "&mdash;"}</div>
-      </div>`).join("");
-
-    // Cards are as tall as the text makes them, so trust the measurement, not
-    // the estimate: grow the frame until the lowest card sits inside it.
-    const frame = el.getBoundingClientRect();
-    let lowest = 0;
-    el.querySelectorAll(".node").forEach((n) => {
-      lowest = Math.max(lowest, n.getBoundingClientRect().bottom - frame.top);
-    });
-    if (lowest + PAD > el.clientHeight) el.style.minHeight = Math.ceil(lowest + PAD) + "px";
+  function saveKeepsake() {
+    if (!last) return;
+    const url = URL.createObjectURL(new Blob([keepsakeHTML(last)], { type: "text/html" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "ISOM260-what-we-built.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
   async function load() {
     const d = await call({ action: "board", admin, day });
+    last = d;
 
     // On first open the function hands back the EARLIEST fair for this admin
     // code, which is last week's. If there is a fair for today, show that one.
@@ -284,7 +337,7 @@ tr.top3 td:first-child { font-weight: 800; }
     $("n-votes").textContent = visits;
 
     if (view === "map") {
-      drawMap(st);
+      drawMap(st, d.questions);
     } else if (view === "room") {
       // ---- ROOM VIEW: on the projector all period. No ranks, no scores, no
       // totals, no names flagged. A directory of what the room built, A-Z.
@@ -303,7 +356,7 @@ tr.top3 td:first-child { font-weight: 800; }
         <div class="who"><b>${d.voters.length}</b><span>people have visited a station</span></div>
         <div class="who"><b>${deep}</b><span>have visited four or more</span></div>
         <div class="who"><b>${visits}</b><span>agents tried on a real problem</span></div>
-        <div class="who"><b>${qs}</b><span>questions asked</span></div>`;
+        <div class="who"><b>${qs}</b><span>lines left for each other</span></div>`;
     } else {
       // ---- MY VIEW: for him, for participation. Never on the projector.
       $("rows-title").textContent = "Standings";
@@ -323,7 +376,7 @@ tr.top3 td:first-child { font-weight: 800; }
 
     $("questions").innerHTML = d.questions.length ? d.questions.map((q) => `
       <div class="q"><b>${esc(q.station)}</b> · ${esc(q.asked_by) || "someone"}<br>${esc(q.question)}</div>`).join("")
-      : `<div class="empty">No questions yet.</div>`;
+      : `<div class="empty">No lines yet.</div>`;
   }
 
   try { const a = sessionStorage.getItem("fair_admin"); if (a) $("admin").value = a; } catch (e) {}
