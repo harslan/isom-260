@@ -77,8 +77,9 @@ tr.top3 td:first-child { font-weight: 800; }
       </div>
       <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
         <span class="pill">fair code <b id="fair-code"></b></span>
-        <span class="pill"><b id="n-stations">0</b> stations · <b id="n-votes">0</b> votes</span>
+        <span class="pill"><b id="n-stations">0</b> stations · <b id="n-votes">0</b> visits</span>
         <select id="pick-day" class="pill mono" style="background:var(--card);color:var(--text);border:1px solid var(--line)"></select>
+        <button class="btn ghost" id="viewmode">My view</button>
         <button class="btn warm" id="toggle">Close voting</button>
         <button class="btn ghost" id="refresh">↻</button>
       </div>
@@ -97,15 +98,15 @@ tr.top3 td:first-child { font-weight: 800; }
 
     <div class="grid">
       <div class="panel">
-        <h2>Standings <span class="kicker" id="auto">auto-refresh 20s</span></h2>
+        <h2><span id="rows-title">What the room built</span> <span class="kicker" id="auto">auto-refresh 20s</span></h2>
         <table>
-          <thead><tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>helped</th><th>total</th></tr></thead>
+          <thead id="rows-head"></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
       <div>
         <div class="panel" style="margin-bottom:1rem">
-          <h2>Who has voted <span class="kicker">for participation</span></h2>
+          <h2><span id="voters-title">How we are doing</span> <span class="kicker">for participation</span></h2>
           <div id="voters"></div>
         </div>
         <div class="panel">
@@ -122,7 +123,7 @@ tr.top3 td:first-child { font-weight: 800; }
   const FN = "https://nviixixjwvlttylyrzkd.supabase.co/functions/v1/demo-fair";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let admin = "", day = "", open = true, timer = null, autoPicked = false;
+  let admin = "", day = "", open = true, timer = null, autoPicked = false, roomView = true;
 
   async function call(body) {
     const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -143,6 +144,12 @@ tr.top3 td:first-child { font-weight: 800; }
       timer = setInterval(() => load().catch(() => {}), 20000);
     } catch (e) { err(e.message); }
     $("go").disabled = false;
+  };
+  $("viewmode").onclick = () => {
+    roomView = !roomView;
+    $("viewmode").textContent = roomView ? "My view" : "Room view";
+    $("viewmode").classList.toggle("warm", !roomView);
+    load().catch((e) => alert(e.message));
   };
   $("refresh").onclick = () => load().catch((e) => alert(e.message));
   $("pick-day").onchange = () => { day = $("pick-day").value; load().catch((e) => alert(e.message)); };
@@ -180,18 +187,45 @@ tr.top3 td:first-child { font-weight: 800; }
     $("pick-day").value = day;
 
     const st = d.stations;
+    const visits = st.reduce((a, s) => a + s.votes, 0);
     $("n-stations").textContent = st.length;
-    $("n-votes").textContent = st.reduce((a, s) => a + s.votes, 0);
-    $("rows").innerHTML = st.length ? st.map((s, i) => `
-      <tr class="${i < 3 && s.votes ? "top3" : ""}">
-        <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
-        <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
-        <td class="tot">${s.total ?? "–"}</td>
-      </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
+    $("n-votes").textContent = visits;
 
-    $("voters").innerHTML = d.voters.length ? d.voters.map((v) => `
-      <div class="who"><b>${esc(v.name) || "(no name)"}</b><span class="${v.stations < 4 ? "lo" : ""}">${v.stations} voted · ${v.questions} q</span></div>`).join("")
-      : `<div class="empty">Nobody has voted yet.</div>`;
+    if (roomView) {
+      // ---- ROOM VIEW: on the projector all period. No ranks, no scores, no
+      // totals, no names flagged. A directory of what the room built, A-Z.
+      $("rows-title").textContent = "What the room built";
+      $("rows-head").innerHTML = "";
+      const az = st.slice().sort((a, b) => a.name.localeCompare(b.name));
+      $("rows").innerHTML = az.length ? az.map((s) => `
+        <tr>
+          <td><span class="nm">${esc(s.name)}</span> <span class="kicker">wave ${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
+        </tr>`).join("") : `<tr><td class="empty">No stations yet. Type the fair code on your phone.</td></tr>`;
+
+      $("voters-title").textContent = "How we are doing";
+      const deep = d.voters.filter((v) => v.stations >= 4).length;
+      const qs = d.voters.reduce((a, v) => a + v.questions, 0);
+      $("voters").innerHTML = `
+        <div class="who"><b>${d.voters.length}</b><span>people have visited a station</span></div>
+        <div class="who"><b>${deep}</b><span>have visited four or more</span></div>
+        <div class="who"><b>${visits}</b><span>agents tried on a real problem</span></div>
+        <div class="who"><b>${qs}</b><span>questions asked</span></div>`;
+    } else {
+      // ---- MY VIEW: for him, for participation. Never on the projector.
+      $("rows-title").textContent = "Standings";
+      $("rows-head").innerHTML = `<tr><th>Station</th><th>votes</th><th>works</th><th>real</th><th>trust</th><th>helped</th><th>total</th></tr>`;
+      $("rows").innerHTML = st.length ? st.map((s, i) => `
+        <tr class="${i < 3 && s.votes ? "top3" : ""}">
+          <td><span class="rank">${s.votes ? i + 1 : "–"}</span> <span class="nm">${esc(s.name)}</span> <span class="kicker">w${esc(s.wave)}</span><span class="sent">${esc(s.sentence)}</span></td>
+          <td>${s.votes}</td><td>${s.works ?? "–"}</td><td>${s.real ?? "–"}</td><td>${s.trust ?? "–"}</td><td>${s.compelling ?? "–"}</td>
+          <td class="tot">${s.total ?? "–"}</td>
+        </tr>`).join("") : `<tr><td colspan="7" class="empty">No stations yet.</td></tr>`;
+
+      $("voters-title").textContent = "Who has voted";
+      $("voters").innerHTML = d.voters.length ? d.voters.map((v) => `
+        <div class="who"><b>${esc(v.name) || "(no name)"}</b><span class="${v.stations < 4 ? "lo" : ""}">${v.stations} voted · ${v.questions} q</span></div>`).join("")
+        : `<div class="empty">Nobody has voted yet.</div>`;
+    }
 
     $("questions").innerHTML = d.questions.length ? d.questions.map((q) => `
       <div class="q"><b>${esc(q.station)}</b> · ${esc(q.asked_by) || "someone"}<br>${esc(q.question)}</div>`).join("")
